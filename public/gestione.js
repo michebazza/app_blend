@@ -1,9 +1,15 @@
-// Gestione degli esauriti. Il PIN resta solo in memoria (si chiede di nuovo a ogni apertura)
-// e viaggia solo verso il server del sito. Niente innerHTML: il testo resta sempre testo.
+// Gestione degli esauriti. Il PIN non viene mai salvato: resta in memoria solo finché la pagina è aperta.
+// Con "Ricorda questo tablet" il server dà un pass firmato (valido un anno, scade se il PIN cambia)
+// che resta sul tablet al posto del PIN. Niente innerHTML: il testo resta sempre testo.
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
   let pin = "";
+  const PASS_KEY = "blend-gestione-tablet-v1";
+  const loadPass = () => { try { return localStorage.getItem(PASS_KEY) || ""; } catch (e) { return ""; } };
+  const savePass = (p) => { try { localStorage.setItem(PASS_KEY, p); } catch (e) { /* niente */ } };
+  const clearPass = () => { try { localStorage.removeItem(PASS_KEY); } catch (e) { /* niente */ } };
+  let pass = loadPass();
   let catalog = [];
   let sold = new Set();
   let saveTimer = null, saving = false, pending = false;
@@ -26,7 +32,7 @@
     const res = await fetch("/api/gestione", {
       method: "POST", credentials: "same-origin", cache: "no-store",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.assign({ pin }, body))
+      body: JSON.stringify(Object.assign(pin ? { pin } : { pass }, body))
     });
     if (res.status === 429) throw new Error("Troppi tentativi: aspetta un minuto.");
     const d = await res.json().catch(() => ({}));
@@ -85,15 +91,33 @@
       status("Salvato ✓ Il sito è aggiornato", "ok");
     } catch (e) {
       status(e.message + " Le modifiche non sono salvate.", "err");
-      if (e.status === 401) logout();
+      if (e.status === 401) { logout(); showLoginError(e.message); }
     } finally {
       saving = false;
       if (pending) { pending = false; save(); }
     }
   }
 
+  function passUntil() {
+    const exp = Number((pass || "").split(".")[0]);
+    return exp ? new Date(exp).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) : "";
+  }
+
+  function openPanel(d) {
+    catalog = Array.isArray(d.catalog) ? d.catalog : [];
+    sold = new Set(Array.isArray(d.ids) ? d.ids : []);
+    $("admLogin").hidden = true;
+    $("admPanel").hidden = false;
+    $("admPin").value = "";
+    $("admOut").textContent = pass ? "Esci e dimentica questo tablet" : "Esci";
+    status(pass ? `Tablet ricordato fino al ${passUntil()}` : "");
+    render();
+  }
+
   function logout() {
     pin = "";
+    pass = "";
+    clearPass();
     catalog = [];
     sold = new Set();
     $("admPanel").hidden = true;
@@ -107,16 +131,18 @@
     const err = $("admLoginError");
     err.hidden = true;
     pin = $("admPin").value;
+    pass = "";
     $("admEnter").disabled = true;
     try {
-      const d = await call({});
-      catalog = Array.isArray(d.catalog) ? d.catalog : [];
-      sold = new Set(Array.isArray(d.ids) ? d.ids : []);
-      $("admLogin").hidden = true;
-      $("admPanel").hidden = false;
-      $("admPin").value = "";
-      status("");
-      render();
+      const d = await call({ ricorda: $("admRemember").checked });
+      if (typeof d.pass === "string" && d.pass) {
+        pass = d.pass;
+        savePass(pass);
+        pin = "";                                // da qui in poi basta il pass: il PIN esce dalla memoria
+      } else {
+        clearPass();
+      }
+      openPanel(d);
     } catch (ex) {
       pin = "";
       err.textContent = ex.message;
@@ -125,6 +151,21 @@
       $("admEnter").disabled = false;
     }
   });
+  function showLoginError(text) {
+    const err = $("admLoginError");
+    err.textContent = text;
+    err.hidden = false;
+  }
+
+  // Tablet ricordato: si entra da soli, senza PIN
+  if (pass) {
+    $("admEnter").disabled = true;
+    call({}).then(openPanel).catch((ex) => {
+      if (ex.status === 401) { pass = ""; clearPass(); }
+      showLoginError(ex.message);
+    }).finally(() => { $("admEnter").disabled = false; });
+  }
+
   $("admSearch").addEventListener("input", render);
   let confirmAll = false;
   $("admAll").addEventListener("click", (e) => {

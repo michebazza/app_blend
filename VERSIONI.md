@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.5 – 10 dicembre 2026
+- Pagina gestione: "Ricorda questo tablet per un anno". Il PIN non viene salvato: il tablet tiene un pass firmato dal server, che scade dopo un anno o subito se il PIN cambia. "Esci e dimentica questo tablet" lo cancella.
+
 ## 1.4 – 10 dicembre 2026
 - Messaggio WhatsApp aperto con api.whatsapp.com invece di wa.me: da computer le emoji arrivavano come "?".
 

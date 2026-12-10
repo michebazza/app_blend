@@ -1,6 +1,8 @@
 // Gestione del locale: segnare i prodotti esauriti. Protetta da un PIN che sta solo su Cloudflare (Secret)
 // (variabile BLEND_GESTIONE_PIN), con limite di tentativi e controllo dell'origine.
-import { json, fromOwnSite, hmac, sameBytes, ENV } from "../lib/sicurezza.mjs";
+// "Ricorda questo tablet": dopo il PIN giusto il server può dare un pass firmato valido un anno.
+// Il pass non contiene il PIN; smette di valere se il PIN cambia o alla scadenza.
+import { json, fromOwnSite, hmac, sameBytes, b64url, ENV } from "../lib/sicurezza.mjs";
 import { CATALOG, CATALOG_IDS } from "../lib/catalogo.mjs";
 import { readSoldOut, writeSoldOut } from "../lib/esauriti.mjs";
 
@@ -9,6 +11,47 @@ import { readSoldOut, writeSoldOut } from "../lib/esauriti.mjs";
 let SALT = null;
 const salt = () => (SALT ??= crypto.getRandomValues(new Uint8Array(32)));
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+const PASS_DAYS = 365;
+const DAY_MS = 24 * 3600 * 1000;
+const PASS_RE = /^(\d{13})\.([A-Za-z0-9_-]{43})$/;
+const TABLET_KEY = "chiave-tablet";
+let tabletKeyCache = null;
+
+// Chiave segreta per firmare i pass: BLEND_SIGNING_KEY se c'è, altrimenti una chiave casuale
+// creata una volta e tenuta nell'archivio KV (mai mandata a nessuno).
+async function tabletKey() {
+  const fixed = String(ENV.BLEND_SIGNING_KEY || "");
+  if (fixed.length >= 32) return fixed;
+  if (tabletKeyCache) return tabletKeyCache;
+  if (!ENV.KV || typeof ENV.KV.get !== "function") throw new Error("archivio BLEND_KV non collegato");
+  let k = await ENV.KV.get(TABLET_KEY);
+  if (!k || k.length < 64) {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    k = [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+    await ENV.KV.put(TABLET_KEY, k);
+  }
+  return (tabletKeyCache = k);
+}
+
+async function passSig(exp) {
+  return b64url(await hmac(await tabletKey(), `blend-tablet|${exp}|${ENV.BLEND_GESTIONE_PIN || ""}`));
+}
+
+async function makePass() {
+  const exp = Date.now() + PASS_DAYS * DAY_MS;
+  return { pass: `${exp}.${await passSig(exp)}`, until: exp };
+}
+
+async function passOk(given) {
+  if (typeof given !== "string" || given.length > 80) return false;
+  const m = PASS_RE.exec(given);
+  if (!m) return false;
+  const exp = Number(m[1]), now = Date.now();
+  if (!(exp > now && exp <= now + (PASS_DAYS + 1) * DAY_MS)) return false;
+  const enc = new TextEncoder();
+  return sameBytes(enc.encode(await passSig(exp)), enc.encode(m[2]));
+}
 
 async function pinOk(given) {
   const real = ENV.BLEND_GESTIONE_PIN || "";
@@ -32,15 +75,27 @@ export default async function gestione(req) {
   } catch { return json({ error: "Richiesta non valida." }, 400); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Richiesta non valida." }, 400);
 
-  if (!(await pinOk(body.pin))) {
-    console.warn("gestione: PIN errato");
+  const viaPass = body.pass !== undefined;
+  let ok = false;
+  try {
+    ok = viaPass ? await passOk(body.pass) : await pinOk(body.pin);
+  } catch (e) {
+    console.error("gestione:", e && e.message);
+    return json({ error: "Accesso non riuscito, riprova tra poco." }, 502);
+  }
+  if (!ok) {
+    console.warn(viaPass ? "gestione: pass del tablet non valido o scaduto" : "gestione: PIN errato");
     await wait(600);                                  // rallenta chi prova i PIN a caso
-    return json({ error: "PIN non corretto." }, 401);
+    return json(viaPass
+      ? { error: "Accesso scaduto o PIN cambiato: inserisci di nuovo il PIN.", pass: "scaduto" }
+      : { error: "PIN non corretto." }, 401);
   }
 
   try {
     if (body.ids === undefined) {                     // accesso: elenco e stato attuale
-      return json({ ids: await readSoldOut(), catalog: CATALOG });
+      const out = { ids: await readSoldOut(), catalog: CATALOG };
+      if (!viaPass && body.ricorda === true) Object.assign(out, await makePass());
+      return json(out);
     }
     const ids = body.ids;
     if (!Array.isArray(ids) || ids.length > 500 || !ids.every(x => typeof x === "string" && CATALOG_IDS.has(x)) || new Set(ids).size !== ids.length) {
