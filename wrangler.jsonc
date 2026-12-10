@@ -1,0 +1,33 @@
+{
+  // Configurazione del sito BLEND su Cloudflare Workers.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "blend-ordini",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+
+  // Pagine e file del sito: escono direttamente da public/; il server parte solo per /api/…
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+
+  // Archivio dei prodotti esauriti. L'id si legge in Cloudflare → Storage → KV dopo averlo creato.
+  "kv_namespaces": [
+    { "binding": "BLEND_KV", "id": "INSERIRE_ID_KV" }
+  ],
+
+  // Limiti di richieste per indirizzo IP, ogni 60 secondi
+  "ratelimits": [
+    { "name": "RL_CREA", "namespace_id": "4201", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_VERIFICA", "namespace_id": "4202", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RL_ESAURITI", "namespace_id": "4203", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_GESTIONE", "namespace_id": "4204", "simple": { "limit": 8, "period": 60 } }
+  ],
+
+  // I segreti (chiavi della banca, PIN) NON vanno qui: si inseriscono nel pannello di Cloudflare,
+  // Settings → Variables and Secrets: AXERVE_SHOP_LOGIN, AXERVE_API_KEY, AXERVE_ENV,
+  // BLEND_SIGNING_KEY, BLEND_GESTIONE_PIN, e facoltativo SITE_URL (dominio proprio).
+  "observability": { "enabled": true }
+}

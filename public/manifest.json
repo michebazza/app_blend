@@ -1,0 +1,16 @@
+{
+  "name": "BLEND Marina di Pisa",
+  "short_name": "BLEND",
+  "description": "Ordina online Poké, Burgers, Brunch e Caffetteria",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf8f5",
+  "theme_color": "#255946",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

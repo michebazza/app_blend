@@ -1,0 +1,25 @@
+# Versioni del sito BLEND
+
+Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
+così si vede subito quale versione è online.
+
+## 1.2 – 10 dicembre 2026
+- Passaggio a Cloudflare: pagine in `public/`, server in `worker/`, configurazione in `wrangler.jsonc`.
+- Server riscritto con le funzioni standard del web (Web Crypto); stessi controlli di sicurezza.
+- Esauriti nell'archivio KV di Cloudflare; limiti di richieste con il limitatore di Cloudflare.
+- Tutte le prove ripetute: 49 attacchi ai pagamenti e 26 alla gestione respinti, funzionamento invariato.
+
+## 1.1 – 9 dicembre 2026
+- Messaggio WhatsApp: ingredienti della poké nell'ordine BASI, VEGGY, PROTEINE, CONDIMENTI, SALSE, TOPPING (solo nel messaggio; nell'app l'ordine resta com'era).
+
+## 1.0 – 9 dicembre 2026
+- Allergeni di ogni prodotto dal menu del locale, con vegano, vegetariano, piccante e "può essere surgelato".
+- Filtri del menu: vegetariano, vegano, senza glutine, senza latte.
+- "Riordina" l'ultimo ordine (solo i prodotti, 90 giorni).
+- Prodotti esauriti con un tocco dalla pagina gestione.html (PIN su Netlify).
+- Sezione "Dove siamo" e anteprima del link condiviso.
+- Messaggio WhatsApp: ingredienti della poké uno per riga sotto BASI, PROTEINE, VEGGY, SALSE, TOPPING, CONDIMENTI.
+- Testo sempre bianco sui pulsanti verdi; sezione toccata sempre verde.
+- Tolto il tema scuro; animazioni di aggiunta al carrello più fluide.
+- Ciotola che si riempie, prodotti che volano nel carrello, schermata di benvenuto istantanea con caricamento vero.
+- Controllo di sicurezza completo (pagamenti, gestione, protezioni del browser).

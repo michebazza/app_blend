@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BLEND Marina di Pisa – Ordina Online</title>
+  <meta name="description" content="Ordina online da BLEND Marina di Pisa: poké, burger, brunch e caffetteria. L'ordine si invia su WhatsApp.">
+  <!-- Anteprima quando il link si condivide (WhatsApp, Instagram, Facebook…).
+       Se il sito cambia indirizzo, aggiornare i due indirizzi qui sotto. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BLEND Marina di Pisa">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="BLEND Marina di Pisa – Ordina online">
+  <meta property="og:description" content="Poké, brunch e caffetteria: crea il tuo Blend e ordina in un minuto. Ritiro, tavolo o consegna.">
+  <meta property="og:url" content="https://wondrous-pixie-3fa07f.netlify.app/">
+  <meta property="og:image" content="https://wondrous-pixie-3fa07f.netlify.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BLEND Marina di Pisa, ordina online">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#255946">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BLEND">
+  <!-- Schermata di benvenuto: il suo stile sta qui, così appare subito, prima di tutto il resto -->
+  <style>
+html{background:#faf8f5;color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0}
+.splash,.splash *{box-sizing:border-box;margin:0;padding:0}
+.splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
+background:radial-gradient(120% 80% at 50% 0%,#f3f8f5 0%,#faf8f5 60%),#faf8f5;
+font-family:ui-rounded,"SF Pro Rounded","Nunito","Quicksand","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antialiased;animation:sp-out .5s ease 12s forwards}
+.splash{padding:24px}
+.no-splash .splash{display:none}
+.splash.is-leaving{animation:sp-leave .45s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+.splash-inner{max-width:320px}
+.splash-ring-wrap{position:relative;width:172px;height:172px;margin:0 auto 26px!important;animation:sp-pop .6s cubic-bezier(.22,1,.36,1) both}
+.splash-ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:#cfe0d8;stroke-width:4;opacity:.7}
+.ring-fill{fill:none;stroke:#255946;stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:97}
+.splash-disc{position:absolute;inset:14px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(37,89,70,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.splash-logo{max-width:116px;max-height:84px;width:auto;height:auto;object-fit:contain}
+.splash-logo-fallback{display:none;font-size:1.6rem;font-weight:700;letter-spacing:.08em;color:#255946}
+.splash.logo-missing .splash-logo{display:none}
+.splash.logo-missing .splash-logo-fallback{display:block}
+.splash-title{font-size:1.45rem;font-weight:600;color:#1a4032;letter-spacing:.01em;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .15s both}
+.splash-text{margin-top:6px;font-size:1rem;color:#646b66;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .3s both}
+.splash-loading{margin-top:18px;font-size:.82rem;color:#646b66;letter-spacing:.08em;font-variant-numeric:tabular-nums;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .4s both}
+@keyframes sp-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sp-leave{from{opacity:1}to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.splash-ring-wrap,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}
+  </style>
+  <script>try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
+  <link rel="preload" href="styles.css" as="style">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- SCHERMATA DI BENVENUTO -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-ring-wrap">
+        <svg class="splash-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+          <circle class="ring-fill" cx="60" cy="60" r="54" pathLength="100"></circle>
+        </svg>
+        <div class="splash-disc">
+          <img class="splash-logo" src="logo.png" alt="" width="120" height="60">
+          <span class="splash-logo-fallback">BLEND</span>
+        </div>
+      </div>
+      <p class="splash-title">Grazie per averci scelto</p>
+      <p class="splash-text">Promettiamo il servizio più efficiente possibile.</p>
+      <p class="splash-loading"><span class="splash-pct" id="splashPct">2</span>%</p>
+    </div>
+  </div>
+  <script>
+(function () {
+  // Anello di caricamento VERO: avanza quando arrivano davvero pagina, stile, codice, logo e avvio del menu.
+  var d = document, s = d.getElementById("splash");
+  if (!s || d.documentElement.classList.contains("no-splash")) return;
+  s.style.animation = "none";
+  var fill = s.querySelector(".ring-fill"), pct = d.getElementById("splashPct"), logo = s.querySelector(".splash-logo");
+  var W = { pagina: 10, stile: 20, codice: 45, logo: 10, avvio: 15 }, ok = {}, target = 0, shown = 2;
+  var t0 = performance.now(), last = t0, ended = false, MIN = 1000, MAX = 12000;
+  function mark(k) { if (ok[k]) return; ok[k] = 1; target = 0; for (var x in W) if (ok[x]) target += W[x]; }
+  mark("pagina");
+  try {
+    new PerformanceObserver(function (list) {
+      list.getEntries().forEach(function (e) {
+        var n = e.name.split("?")[0];
+        if (/\/styles\.css$/.test(n)) mark("stile");
+        else if (/\/app\.js$/.test(n)) mark("codice");
+      });
+    }).observe({ type: "resource", buffered: true });
+  } catch (e) { /* browser senza questa funzione: bastano gli eventi qui sotto */ }
+  function logoDone() { if (logo && logo.naturalWidth === 0) s.classList.add("logo-missing"); mark("logo"); }
+  if (!logo || logo.complete) logoDone(); else { logo.addEventListener("load", logoDone); logo.addEventListener("error", logoDone); }
+  d.addEventListener("DOMContentLoaded", function () { mark("stile"); mark("codice"); });
+  addEventListener("load", function () { mark("stile"); mark("codice"); mark("logo"); });
+  window.blendSplashReady = function () { mark("avvio"); };
+  function leave(complete) {
+    if (ended) return;
+    ended = true;
+    if (complete) { fill.style.strokeDashoffset = "0"; pct.textContent = "100"; }
+    try { sessionStorage.setItem("blend-splash-visto", "1"); } catch (e) { /* niente */ }
+    s.classList.add("is-leaving");
+    setTimeout(function () { s.remove(); d.dispatchEvent(new Event("blend:splash-finita")); }, 460);
+  }
+  function frame(now) {
+    if (ended) return;
+    var dt = Math.min(64, now - last); last = now;
+    // Sale svelto fino al valore vero; tra un traguardo e l'altro avanza piano, senza superare il prossimo
+    var behind = shown < target, goal = behind ? target : Math.min(target >= 100 ? 100 : 99, target + 7);
+    shown += (goal - shown) * (1 - Math.exp(-dt / (behind ? 140 : 1600)));
+    if (target >= 100 && shown > 99.3) shown = 100;
+    fill.style.strokeDashoffset = String(100 - shown);
+    pct.textContent = Math.floor(shown);
+    if (shown >= 100 && now - t0 >= MIN) return leave(true);
+    if (now - t0 > MAX) return leave(false);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  s.addEventListener("click", function () { leave(false); }); // un tocco la salta
+})();
+  </script>
+  <!-- Il resto della grafica arriva dopo: intanto la schermata di benvenuto è già visibile -->
+  <link rel="stylesheet" href="styles.css">
+
+  <a class="skip-link" href="#main">Vai al menu</a>
+
+  <div class="sticky-top" id="stickyTop">
+    <header class="site-header">
+      <div class="logo-wrap">
+        <img id="logoImg" src="logo.png" alt="BLEND Marina di Pisa" width="160" height="62">
+        <div id="logoFallback" class="logo-fallback" hidden>BLEND</div>
+        <p class="logo-sub">Ordina online · invio su WhatsApp</p>
+      </div>
+      <button type="button" class="install-btn" id="installAppBtn">📲 Installa l'app</button>
+    </header>
+    <nav class="cat-nav" id="catNav" aria-label="Sezioni del menu"></nav>
+  </div>
+
+  <div class="closed-banner" id="closedBanner" role="status" hidden></div>
+
+  <main id="main">
+
+    <!-- RIORDINA L'ULTIMO ORDINE (compare solo se c'è) -->
+    <div id="reorderBox" hidden></div>
+
+    <!-- CREA IL TUO BLEND -->
+    <section id="sec-crea-blend" class="menu-section" aria-labelledby="t-crea">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="t-crea"><span class="sec-icon" aria-hidden="true">🥗</span>Crea il tuo Blend</h2>
+        <p class="sec-sub">Componi la tua poké in tre passaggi</p>
+      </div>
+
+      <div class="builder-card">
+        <div class="step reveal" data-step="1">
+          <div class="step-head"><span class="step-num">1</span><h3 class="step-title" id="lbl-mode">Come la vuoi?</h3></div>
+          <div class="pill-row" role="group" aria-labelledby="lbl-mode" id="builderModes"></div>
+          <p class="mode-hint" id="builderModeHint" hidden></p>
+        </div>
+
+        <div class="step reveal" data-step="2">
+          <div class="step-head"><span class="step-num">2</span><h3 class="step-title" id="lbl-size">Misura e posate</h3></div>
+          <div class="size-grid" id="sizeGrid" role="group" aria-labelledby="lbl-size"></div>
+          <div class="pill-row" role="group" aria-label="Posate">
+            <button type="button" class="opt-pill" data-cutlery="Posate" aria-pressed="true">🍴 Posate</button>
+            <button type="button" class="opt-pill" data-cutlery="Bacchette" aria-pressed="false">🥢 Bacchette</button>
+          </div>
+        </div>
+
+        <div class="step reveal" data-step="3">
+          <div class="step-head"><span class="step-num" id="step3Num">3</span><h3 class="step-title">Scegli gli ingredienti</h3></div>
+          <div class="bowl-row">
+            <!-- La ciotola si riempie con gli ingredienti scelti (solo decorativa) -->
+            <svg class="poke-bowl" id="pokeBowl" viewBox="0 0 120 92" aria-hidden="true" focusable="false">
+              <ellipse class="bowl-shadow" cx="60" cy="87" rx="40" ry="3.5"></ellipse>
+              <ellipse class="bowl-inner" cx="60" cy="44" rx="50" ry="12"></ellipse>
+              <path class="bowl-base is-empty" id="bowlBase" d="M13 46 C20 29 42 21 60 21 C78 21 100 29 107 46 Z"></path>
+              <g id="bowlPieces"></g>
+              <g id="bowlSauce"></g>
+              <g id="bowlTopping"></g>
+              <path class="bowl-body" d="M10 44 A50 12 0 0 0 110 44 C108 68 88 84 60 84 C32 84 12 68 10 44 Z"></path>
+              <path class="bowl-shine" d="M22 56 C27 67 36 74 46 78"></path>
+            </svg>
+            <p class="step-intro" id="builderIntro"></p>
+          </div>
+          <p class="builder-allergens">⚠️ Gli ingredienti della poké comprendono tutti i 14 allergeni principali: se hai allergie indicale nel carrello.</p>
+          <div id="ingredientsContainer"></div>
+        </div>
+
+        <p class="form-error" id="pokeError" role="alert" hidden></p>
+
+        <div class="builder-footer">
+          <div class="poke-total-box">
+            <span>Prezzo della tua poké</span>
+            <strong id="pokeLivePrice" aria-live="polite">€ 12,00</strong>
+            <span class="price-note" id="pokePriceNote" hidden></span>
+          </div>
+          <button type="button" class="btn-primary" id="addPokeBtn">+ Aggiungi al carrello</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU (generato da app.js) -->
+    <div id="menuContainer"></div>
+
+    <!-- ALLERGENI -->
+    <section id="sec-allergeni" class="menu-section" aria-labelledby="t-allergeni">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="t-allergeni"><span class="sec-icon" aria-hidden="true">⚠️</span>Allergeni</h2>
+      </div>
+      <div class="info-card reveal" id="allergenInfo"></div>
+    </section>
+
+    <!-- DOVE SIAMO -->
+    <section id="sec-contatti" class="menu-section" aria-labelledby="t-contatti">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="t-contatti"><span class="sec-icon" aria-hidden="true">📍</span>Dove siamo</h2>
+      </div>
+      <div class="info-card reveal" id="contactInfo"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer reveal" id="siteFooter"></footer>
+
+  <!-- BARRA CARRELLO -->
+  <button type="button" class="cart-bar" id="cartBar" hidden>
+    <span class="cart-bar-left">
+      <span class="cart-bag" aria-hidden="true">🛍️<span class="cart-count" id="cartCount">0</span></span>
+      <span>Vedi carrello e ordina</span>
+    </span>
+    <span class="cart-bar-total"><span id="cartBarTotal">€ 0,00</span><span class="cart-chev" aria-hidden="true">›</span></span>
+  </button>
+
+  <!-- FINESTRA: CARRELLO E CHECKOUT -->
+  <dialog class="sheet" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="sheet-inner">
+      <div class="modal-head">
+        <h3 id="cartTitle">Il tuo ordine</h3>
+        <button type="button" class="close-btn" data-close aria-label="Chiudi il carrello">×</button>
+      </div>
+
+      <div class="form-block">
+        <h4 class="block-title">🛒 Prodotti</h4>
+        <div id="cartItemsList"></div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <div class="form-block">
+          <h4 class="block-title" id="lbl-cart-mode">📦 Modalità</h4>
+          <div class="mode-switch" role="group" aria-labelledby="lbl-cart-mode" id="cartModes"></div>
+        </div>
+
+        <div class="form-block">
+          <h4 class="block-title">👤 I tuoi dati</h4>
+          <div class="field">
+            <label for="custName">Nome e cognome *</label>
+            <input type="text" id="custName" autocomplete="name" maxlength="60" placeholder="Es. Marco Rossi">
+          </div>
+          <div class="field" id="tableField" hidden>
+            <label for="custTable">N° tavolo (facoltativo)</label>
+            <input type="text" id="custTable" inputmode="numeric" maxlength="10" placeholder="Es. 4">
+          </div>
+          <div id="deliveryFields" hidden>
+            <div class="field" id="zoneField" hidden>
+              <label for="custZone">Zona di consegna *</label>
+              <select id="custZone"></select>
+            </div>
+            <div class="field">
+              <label for="custAddress">Indirizzo di consegna *</label>
+              <input type="text" id="custAddress" autocomplete="street-address" maxlength="120" placeholder="Via e numero civico">
+            </div>
+            <div class="field">
+              <label for="custBell">Citofono, scala, piano (facoltativo)</label>
+              <input type="text" id="custBell" maxlength="60">
+            </div>
+            <p class="field-hint" id="minOrderHint" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="form-block">
+          <legend class="block-title">🕒 Orario</legend>
+          <label class="radio-row"><input type="radio" name="when" value="asap" checked> Prima possibile</label>
+          <label class="radio-row"><input type="radio" name="when" value="time"> Scelgo un orario</label>
+          <input type="time" id="custTime" step="900" aria-label="Orario richiesto" hidden>
+          <p class="field-hint" id="hoursHint" hidden></p>
+        </fieldset>
+
+        <fieldset class="form-block" id="paymentBlock">
+          <legend class="block-title">💳 Pagamento *</legend>
+          <p class="field-hint pay-hint" id="paymentHint"></p>
+          <div id="paymentOptions"></div>
+          <div class="field" id="emailField" hidden>
+            <label for="custEmail">Email per la ricevuta del pagamento *</label>
+            <input type="email" id="custEmail" autocomplete="email" inputmode="email" maxlength="50" placeholder="nome@esempio.it">
+          </div>
+          <div class="field" id="cashField" hidden>
+            <label for="custCash">Paghi con una banconota? (facoltativo)</label>
+            <input type="text" id="custCash" inputmode="decimal" maxlength="8" placeholder="Es. 50, così il rider porta il resto">
+          </div>
+        </fieldset>
+
+        <fieldset class="form-block" id="allergyBlock">
+          <legend class="block-title">⚠️ Allergie o intolleranze *</legend>
+          <label class="radio-row"><input type="radio" name="allergy" value="no"> Nessuna</label>
+          <label class="radio-row"><input type="radio" name="allergy" value="yes"> Sì, le indico qui sotto</label>
+          <textarea id="custAllergies" rows="2" maxlength="200" aria-label="Allergie o intolleranze" placeholder="Es. frutta a guscio, glutine" hidden></textarea>
+          <label class="check-row" id="healthConsentRow" hidden>
+            <input type="checkbox" id="healthConsent">
+            <span>Acconsento all'uso di queste informazioni sulla salute solo per preparare il mio ordine in sicurezza.</span>
+          </label>
+        </fieldset>
+
+        <div class="form-block">
+          <h4 class="block-title">📝 Note</h4>
+          <div class="field">
+            <label for="custNotes" class="visually-hidden">Note per il locale (facoltative)</label>
+            <textarea id="custNotes" rows="2" maxlength="300" placeholder="Es. senza cipolla, liquore per il caffè corretto"></textarea>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <label class="check-row" id="ageRow" hidden>
+            <input type="checkbox" id="ageConfirm">
+            <span>Confermo di essere maggiorenne. L'ordine contiene alcolici: al ritiro o alla consegna può essere chiesto un documento.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="privacyConfirm">
+            <span>Ho letto l'<button type="button" class="link-btn" data-open-privacy>informativa privacy</button> *</span>
+          </label>
+        </div>
+
+        <div class="summary">
+          <div class="summary-row"><span>Subtotale</span><span id="sumSubtotal">€ 0,00</span></div>
+          <div class="summary-row" id="eatInRow" hidden><span id="eatInLabel">Consumo al tavolo</span><span id="sumEatIn">€ 0,00</span></div>
+          <div class="summary-row" id="deliveryFeeRow" hidden><span>Consegna a domicilio</span><span id="sumDelivery">€ 0,00</span></div>
+          <div class="summary-total"><span>Totale</span><span id="modalTotal">€ 0,00</span></div>
+          <p class="summary-note">Il locale conferma importo e orario rispondendo al tuo messaggio su WhatsApp.</p>
+        </div>
+
+        <p class="form-error" id="checkoutError" role="alert" hidden></p>
+
+        <button type="submit" class="wa-btn" id="submitBtn">Invia l'ordine su WhatsApp</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- FINESTRA: PRODOTTO (varianti, scelta, togli e aggiungi) -->
+  <dialog class="sheet" id="prodDialog" aria-labelledby="prodTitle">
+    <div class="sheet-inner">
+      <div class="modal-head">
+        <h3 id="prodTitle"></h3>
+        <button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
+      </div>
+      <div id="prodBody"></div>
+      <div class="sheet-footer">
+        <p class="custom-summary" id="prodSummary" aria-live="polite" hidden></p>
+        <div class="prod-actions">
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" id="prodMinus" aria-label="Uno in meno">−</button>
+            <output id="prodQty" aria-live="polite">1</output>
+            <button type="button" class="qty-btn" id="prodPlus" aria-label="Uno in più">+</button>
+          </div>
+          <button type="button" class="btn-primary" id="prodConfirm">Aggiungi</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FINESTRA: PAGAMENTO RIUSCITO -->
+  <dialog class="sheet" id="paidDialog" aria-labelledby="paidTitle">
+    <div class="sheet-inner sent-inner">
+      <div class="sent-icon" aria-hidden="true">✓</div>
+      <h3 id="paidTitle">Pagamento riuscito!</h3>
+      <p>Hai pagato <strong id="paidAmount"></strong> per l'ordine <strong id="paidCode"></strong>.</p>
+      <p><strong>Ultimo passo:</strong> invia l'ordine al locale su WhatsApp, così iniziamo a prepararlo.</p>
+      <button type="button" class="wa-btn" id="paidSend">Invia l'ordine su WhatsApp</button>
+    </div>
+  </dialog>
+
+  <!-- FINESTRA: ORDINE APERTO SU WHATSAPP -->
+  <dialog class="sheet" id="sentDialog" aria-labelledby="sentTitle">
+    <div class="sheet-inner sent-inner">
+      <div class="sent-icon" aria-hidden="true">✓</div>
+      <h3 id="sentTitle">Hai inviato il messaggio?</h3>
+      <p>Abbiamo aperto WhatsApp con l'ordine <strong id="sentCode"></strong>. L'ordine è valido solo dopo che premi <strong>Invia</strong> su WhatsApp e il locale ti risponde.</p>
+      <button type="button" class="btn-primary btn-block" id="sentYes">Sì, l'ho inviato: svuota il carrello</button>
+      <button type="button" class="btn-secondary btn-block" id="sentNo">No, torna al carrello</button>
+    </div>
+  </dialog>
+
+  <!-- FINESTRA: INSTALLA L'APP -->
+  <dialog class="sheet" id="installDialog" aria-labelledby="installTitle">
+    <div class="sheet-inner">
+      <div class="modal-head">
+        <h3 id="installTitle">📲 Installa l'app BLEND</h3>
+        <button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
+      </div>
+      <p class="muted">Aggiungi BLEND Marina di Pisa alla schermata Home per ordinare con un tocco.</p>
+      <div class="install-step"><strong>iPhone, con Safari:</strong> tocca <strong>Condividi</strong> (il quadrato con la freccia), poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
+      <div class="install-step"><strong>iPhone, con Chrome o Firefox:</strong> apri il menu del browser, tocca <strong>Condividi</strong>, poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
+      <div class="install-step"><strong>Android, con Chrome:</strong> tocca i <strong>3 puntini ⋮</strong> in alto a destra, poi <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</div>
+      <button type="button" class="btn-primary btn-block" data-close>Ho capito</button>
+    </div>
+  </dialog>
+
+  <!-- FINESTRA: INFORMATIVA PRIVACY -->
+  <dialog class="sheet" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="sheet-inner">
+      <div class="modal-head">
+        <h3 id="privacyTitle">Informativa privacy</h3>
+        <button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
+      </div>
+      <div id="privacyText" class="privacy-text"></div>
+      <button type="button" class="btn-primary btn-block" data-close>Chiudi</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Per ordinare online attiva JavaScript nel browser.</p></noscript>
+</body>
+</html>

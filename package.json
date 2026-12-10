@@ -1,0 +1,13 @@
+{
+  "name": "blend-ordini",
+  "private": true,
+  "description": "Sito di ordini online di BLEND Marina di Pisa (Cloudflare Workers)",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

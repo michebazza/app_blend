@@ -1,0 +1,94 @@
+# Sito ordini online BLEND Marina di Pisa
+
+Il sito vive su **GitHub** (questo repository) e va online con **Cloudflare**:
+ogni modifica caricata su GitHub viene pubblicata da sola in circa un minuto.
+In fondo al sito c'è scritto il numero di versione: così si vede subito quale è online
+(l'elenco delle modifiche è in `VERSIONI.md`).
+
+## Com'è fatto
+
+| Cartella o file | A cosa serve |
+|---|---|
+| `public/` | Le pagine e i file del sito (escono così come sono) |
+| `public/_headers` | Protezioni del browser per tutte le pagine |
+| `public/gestione.html` | Pagina del locale per segnare i prodotti esauriti (con PIN) |
+| `worker/` | Il "server": pagamento online, verifica, esauriti, gestione |
+| `wrangler.jsonc` | Configurazione di Cloudflare (indirizzi del server, archivio, limiti) |
+
+Il codice del server e le istruzioni stanno fuori da `public/`: non sono scaricabili dal sito.
+
+## Prima messa online su Cloudflare (una volta sola)
+
+1. Creare un account su **dash.cloudflare.com** (gratuito) e attivare la **verifica in due passaggi**.
+2. **Workers & Pages → Create → Import a repository** → collegare GitHub → scegliere `michebazza/app_blend`
+   e il ramo **cloudflare** (quando tutto funziona lo si porta su `main`). Lasciare il comando di
+   pubblicazione proposto (`npx wrangler deploy`).
+3. **Archivio esauriti:** Storage & Databases → **KV** → Create → nome `blend-esauriti`.
+   Copiare il suo **ID** e darlo a Claude, che lo scrive in `wrangler.jsonc` al posto di `INSERIRE_ID_KV`.
+4. **Segreti:** nel Worker `blend-ordini` → Settings → **Variables and Secrets** → aggiungere come *Secret*:
+   - `BLEND_GESTIONE_PIN`: PIN della gestione esauriti, almeno 8 cifre, non una data né una sequenza.
+   - (per il pagamento online, quando arrivano da Banca Sella) `AXERVE_SHOP_LOGIN`, `AXERVE_API_KEY`,
+     `AXERVE_ENV` (`test` per le prove, poi `live`), `BLEND_SIGNING_KEY` (frase casuale di almeno 40 caratteri).
+   - Facoltativo: `SITE_URL` con il dominio proprio (es. `https://www.blendmarinadipisa.it`).
+   I segreti non vanno mai scritti nel codice, in chat o su WhatsApp.
+5. Aprire l'indirizzo che Cloudflare assegna (`blend-ordini.<nome-account>.workers.dev`) e controllare:
+   - in fondo alla pagina c'è la versione giusta;
+   - `…/gestione.html` chiede il PIN;
+   - `…/wrangler.jsonc` e `…/worker/index.mjs` danno "Pagina non trovata".
+6. Quando il sito ha il suo indirizzo definitivo, aggiornare in `public/index.html` le righe `og:url` e
+   `og:image` (anteprima del link condiviso). Lo fa Claude.
+
+## Aggiornamenti
+
+Claude prepara le modifiche, le prova e le carica su GitHub con un nuovo numero di versione.
+Cloudflare le pubblica da solo. Per tornare a una versione precedente: Cloudflare → Worker →
+Deployments → scegliere la versione → Rollback.
+
+## Prodotti esauriti
+
+Il locale apre `INDIRIZZO-DEL-SITO/gestione.html`, inserisce il PIN e tocca i prodotti (o le singole varianti,
+o gli ingredienti delle poké) finiti. Sul sito compaiono come "Esaurito" e non si possono ordinare; il
+pagamento online li rifiuta. Una modifica può impiegare fino a circa un minuto per arrivare a tutti.
+Se l'archivio non risponde, il menu resta tutto ordinabile.
+
+## Pagamento online con Banca Sella (Apple Pay, Google Pay, carte)
+
+1. Chiedere a Banca Sella: Axerve Ecommerce Solutions con API REST e pagina di pagamento standard,
+   Apple Pay e Google Pay, ambiente di prova (sandbox) con carte di prova, accesso al back office,
+   email di avviso per ogni pagamento, condizioni economiche.
+2. Inserire su Cloudflare i segreti `AXERVE_…` e `BLEND_SIGNING_KEY` (punto 4 sopra).
+3. Chiedere a Claude di accendere il pagamento online (`onlinePayment.enabled: true` in `public/app.js`).
+4. Prove con `AXERVE_ENV = test`: pagamento riuscito, annullato, carta rifiutata, Apple Pay e Google Pay.
+   Nel messaggio compare "(PROVA, non valido)".
+5. Pagamenti veri: chiavi vere, `AXERVE_ENV = live`, un ordine piccolo vero poi rimborsato dal back office.
+
+Ogni giorno: un ordine "PAGATO ONLINE" si prepara solo dopo averlo trovato nel back office di Banca Sella
+con lo stesso codice ordine e lo stesso importo.
+
+## Protezioni attive
+
+- Totale ricalcolato dal server dal listino; codice ordine creato dal server; ricevuta firmata per la
+  verifica; conta solo l'importo esatto; solo la pagina di Banca Sella come destinazione.
+- Limiti di richieste per indirizzo IP: 10/min per aprire un pagamento, 30/min per verificarlo,
+  60/min per l'elenco esauriti, 8/min per i tentativi di PIN (con risposta rallentata).
+- Le funzioni accettano solo richieste dalle pagine del sito, in formato JSON e di dimensione limitata.
+- Pagine protette da CSP con Trusted Types; niente codice inserito nella pagina; testo del cliente ripulito
+  (anche da caratteri invisibili) e mai in grado di imitare le righe ufficiali del messaggio.
+- Sul telefono restano solo il carrello (12 ore, senza dati personali), l'ordine in attesa di pagamento
+  (3 ore) e i prodotti dell'ultimo ordine per "Riordina" (90 giorni, mai dati personali).
+
+## Cosa nessun sito può impedire
+
+- Il cliente può modificare il messaggio WhatsApp prima di inviarlo: ricontrollare il totale sul listino
+  e i pagamenti nel back office della banca.
+- Ordini scherzo: per quelli sospetti richiamare il cliente.
+- Siti copia: usare un dominio proprio e indicarlo sempre (social, vetrina, scontrini).
+- Account: la sicurezza dipende da chi entra in GitHub, Cloudflare, email e back office della banca.
+  Verifica in due passaggi ovunque e accesso a pochissime persone.
+
+## Dati da completare (in `public/app.js`, sezione CONFIGURAZIONE)
+
+Ragione sociale, partita IVA, indirizzo, telefono, Instagram, orari e giorni di chiusura, zone di consegna
+e ordine minimo, conservazione dei messaggi per l'informativa privacy, allergeni dei prodotti che nel menu
+del locale mancano. Prezzi e piatti si cambiano in `public/app.js`; Claude riallinea anche il listino del
+server (`worker/lib/listino.mjs`), altrimenti il pagamento online si blocca per sicurezza.

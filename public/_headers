@@ -1,0 +1,18 @@
+# Intestazioni di sicurezza delle pagine del sito (Cloudflare le applica a tutti i file di public/)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-cPMvbrpLMA4qnj66Uots5F6/txPTDzLzEyFDtziR6Mo=' 'sha256-K4doQMawiNqko1fwgRbJncK9Uk9cY6YKweVV2aQ2lPo='; style-src 'self' 'sha256-oZs935CY+zD0hdqs9xfpatc7qvyS+UIQ7QK63gr47y4='; img-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types blend
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# Questi file devono essere sempre ricontrollati, così gli aggiornamenti arrivano subito
+/sw.js
+  Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+/styles.css
+  Cache-Control: no-cache

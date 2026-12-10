@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#255946">
+  <title>Gestione BLEND · Esauriti</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="gestione.js" defer></script>
+</head>
+<body class="adm-body">
+  <main class="adm-wrap">
+    <header class="adm-head">
+      <p class="adm-brand">BLEND</p>
+      <h1 class="adm-title">Prodotti esauriti</h1>
+      <p class="adm-sub">Tocca un prodotto per segnarlo esaurito: sul sito si aggiorna subito.</p>
+    </header>
+
+    <form class="adm-login info-card" id="admLogin" autocomplete="off">
+      <label class="field" for="admPin">
+        <span>PIN della gestione</span>
+        <input type="password" id="admPin" inputmode="numeric" autocomplete="off" maxlength="64" required>
+      </label>
+      <button type="submit" class="btn-primary" id="admEnter">Entra</button>
+      <p class="form-error" id="admLoginError" role="alert" hidden></p>
+    </form>
+
+    <section id="admPanel" hidden>
+      <div class="adm-bar">
+        <input type="search" id="admSearch" class="adm-search" placeholder="Cerca un prodotto…" aria-label="Cerca un prodotto">
+        <p class="adm-status" id="admStatus" role="status" aria-live="polite"></p>
+      </div>
+      <p class="adm-count" id="admCount"></p>
+      <div id="admList"></div>
+      <div class="adm-foot">
+        <button type="button" class="btn-secondary" id="admAll">Rimetti tutto disponibile</button>
+        <button type="button" class="btn-secondary" id="admOut">Esci</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
