@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.2";
+  const APP_VERSION = "1.3";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -1862,7 +1862,7 @@
           const chosen = it.selected[key] || [];
           if (!chosen.length) return;
           lines.push(`*${POKE_WA_HEAD[key]}*`);
-          chosen.forEach(i => lines.push(i));
+          chosen.forEach(i => lines.push(`• ${i}`));             // un puntino per ingrediente
         });
         lines.push("");
       } else {

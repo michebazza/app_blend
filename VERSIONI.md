@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.3 – 10 dicembre 2026
+- Messaggio WhatsApp: ogni ingrediente della poké su una riga con il suo puntino (•).
+- Sito online su Cloudflare: app-blend.michebazza.workers.dev; archivio esauriti collegato.
+
 ## 1.2 – 10 dicembre 2026
 - Passaggio a Cloudflare: pagine in `public/`, server in `worker/`, configurazione in `wrangler.jsonc`.
 - Server riscritto con le funzioni standard del web (Web Crypto); stessi controlli di sicurezza.
