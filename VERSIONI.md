@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.4 – 10 dicembre 2026
+- Messaggio WhatsApp aperto con api.whatsapp.com invece di wa.me: da computer le emoji arrivavano come "?".
+
 ## 1.3 – 10 dicembre 2026
 - Messaggio WhatsApp: ogni ingrediente della poké su una riga con il suo puntino (•).
 - Sito online su Cloudflare: app-blend.michebazza.workers.dev; archivio esauriti collegato.

@@ -39,7 +39,7 @@
     ],
 
     // Pagamento online con Banca Sella (Axerve): carta, Apple Pay, Google Pay.
-    // Mettere enabled: true SOLO dopo aver inserito in Netlify le variabili
+    // Mettere enabled: true SOLO dopo aver inserito in Cloudflare (come Secret) le variabili
     // AXERVE_SHOP_LOGIN, AXERVE_API_KEY e AXERVE_ENV (vedi LEGGIMI-PAGAMENTI).
     onlinePayment: {
       enabled: false,
@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.3";
+  const APP_VERSION = "1.4";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -1905,9 +1905,11 @@
     setTimeout(() => openDialog($("sentDialog")), DIALOG_OUT_MS + 40);
   }
 
-  // Link con noopener: la pagina aperta non può controllare questa
+  // Link con noopener: la pagina aperta non può controllare questa.
+  // Indirizzo lungo api.whatsapp.com e non wa.me: il passaggio da wa.me rovina le emoji
+  // (arrivano come "?"), soprattutto da computer.
   function openWhatsApp(text) {
-    const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
     const a = h("a", { href: url, target: "_blank", rel: "noopener noreferrer", hidden: true });
     document.body.append(a);
     a.click();
@@ -1915,7 +1917,7 @@
   }
 
   // ===================================================================
-  //  PAGAMENTO ONLINE (Banca Sella / Axerve, tramite le funzioni Netlify)
+  //  PAGAMENTO ONLINE (Banca Sella / Axerve, tramite il server su Cloudflare)
   // ===================================================================
   const PAY_KEY = "blend-pagamento-v2";
   const PENDING_MAX_MS = 3 * 3600 * 1000;   // nome, indirizzo e allergie restano sul telefono al massimo 3 ore
