@@ -5,6 +5,9 @@
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
 
+  // Serve a Cloudflare per le versioni di prova dei rami diversi da quello principale.
+  "previews": {},
+
   // Pagine e file del sito: escono direttamente da public/; il server parte solo per /api/…
   "assets": {
     "directory": "./public",
