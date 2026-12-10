@@ -1,16 +1,19 @@
-// Gestione del locale: segnare i prodotti esauriti. Protetta da un PIN che sta solo su Netlify
+// Gestione del locale: segnare i prodotti esauriti. Protetta da un PIN che sta solo su Cloudflare (Secret)
 // (variabile BLEND_GESTIONE_PIN), con limite di tentativi e controllo dell'origine.
 import { json, fromOwnSite, hmac, sameBytes, ENV } from "../lib/sicurezza.mjs";
 import { CATALOG, CATALOG_IDS } from "../lib/catalogo.mjs";
 import { readSoldOut, writeSoldOut } from "../lib/esauriti.mjs";
 
-const SALT = crypto.getRandomValues(new Uint8Array(32));   // solo per confrontare in tempo costante
+// Chiave casuale per confrontare il PIN in tempo costante: creata alla prima richiesta,
+// perché Cloudflare non permette valori casuali all'avvio del Worker.
+let SALT = null;
+const salt = () => (SALT ??= crypto.getRandomValues(new Uint8Array(32)));
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
 async function pinOk(given) {
   const real = ENV.BLEND_GESTIONE_PIN || "";
   if (typeof given !== "string" || given.length > 64) return false;
-  return sameBytes(await hmac(SALT, given), await hmac(SALT, real));
+  return sameBytes(await hmac(salt(), given), await hmac(salt(), real));
 }
 
 export default async function gestione(req) {
