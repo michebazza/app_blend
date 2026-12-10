@@ -16,12 +16,10 @@
     "not_found_handling": "404-page"
   },
 
-  // Archivio dei prodotti esauriti: si attiva togliendo le // qui sotto e mettendo l'id
-  // (Cloudflare → Storage & Databases → KV → blend-esauriti). Finché manca, il menu resta tutto
-  // ordinabile e la pagina gestione risponde che il salvataggio non è riuscito.
-  // "kv_namespaces": [
-  //   { "binding": "BLEND_KV", "id": "ID_DEL_KV" }
-  // ],
+  // Archivio dei prodotti esauriti (Cloudflare → Storage & Databases → KV).
+  "kv_namespaces": [
+    { "binding": "BLEND_KV", "id": "45fceb5948a248b6ac55c82d853fb9a3" }
+  ],
 
   // Limiti di richieste per indirizzo IP, ogni 60 secondi
   "ratelimits": [
