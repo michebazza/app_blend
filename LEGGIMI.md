@@ -25,13 +25,13 @@ Il codice del server e le istruzioni stanno fuori da `public/`: non sono scarica
    pubblicazione proposto (`npx wrangler deploy`).
 3. **Archivio esauriti:** Storage & Databases → **KV** → Create → nome `blend-esauriti`.
    Copiare il suo **ID** e darlo a Claude, che lo scrive in `wrangler.jsonc` al posto di `INSERIRE_ID_KV`.
-4. **Segreti:** nel Worker `blend-ordini` → Settings → **Variables and Secrets** → aggiungere come *Secret*:
+4. **Segreti:** nel Worker `app-blend` → Settings → **Variables and Secrets** → aggiungere come *Secret*:
    - `BLEND_GESTIONE_PIN`: PIN della gestione esauriti, almeno 8 cifre, non una data né una sequenza.
    - (per il pagamento online, quando arrivano da Banca Sella) `AXERVE_SHOP_LOGIN`, `AXERVE_API_KEY`,
      `AXERVE_ENV` (`test` per le prove, poi `live`), `BLEND_SIGNING_KEY` (frase casuale di almeno 40 caratteri).
    - Facoltativo: `SITE_URL` con il dominio proprio (es. `https://www.blendmarinadipisa.it`).
    I segreti non vanno mai scritti nel codice, in chat o su WhatsApp.
-5. Aprire l'indirizzo che Cloudflare assegna (`blend-ordini.<nome-account>.workers.dev`) e controllare:
+5. Aprire l'indirizzo che Cloudflare assegna (`app-blend.<nome-account>.workers.dev`) e controllare:
    - in fondo alla pagina c'è la versione giusta;
    - `…/gestione.html` chiede il PIN;
    - `…/wrangler.jsonc` e `…/worker/index.mjs` danno "Pagina non trovata".

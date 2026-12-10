@@ -1,5 +1,5 @@
 {
-  "name": "blend-ordini",
+  "name": "app-blend",
   "private": true,
   "description": "Sito di ordini online di BLEND Marina di Pisa (Cloudflare Workers)",
   "type": "module",
