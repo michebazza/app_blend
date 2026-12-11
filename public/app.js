@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.7.1";
+  const APP_VERSION = "1.7.2";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -165,9 +165,9 @@
         { name: "Ripieno", price: 1.30 },
         { name: "Vegano", price: 1.50 },
         { name: "Pain au chocolat", price: 1.60 },
-        { name: "Treccia", price: 1.50 },
-        { name: "Budino", price: 1.50 }
+        { name: "Treccia", price: 1.50 }
       ]},
+      { name: "Budino", price: 1.50, desc: "Budino da pasticceria." },
       { name: "Muffin", desc: "Classico o mini, scegli il gusto.", options: [
         { name: "Mini muffin", price: 2.00, choose: { label: "Gusto", values: ["Red Velvet", "Cioccolato", "Mirtilli", "Albicocca", "Pistacchio"] } },
         { name: "Muffin", price: 3.00, choose: { label: "Gusto", values: ["Pistacchio", "Mirtilli", "Red Velvet", "Cioccolato cuore bianco", "3 Cioccolati"] } }
@@ -284,6 +284,7 @@
     "Croissant salato": "G L U P",
     "Cornetti e pezzi dolci": "G L F U A S SE SN SS SO LU",
     "Cornetti e pezzi dolci|Vegano": "G F A S SE SN SS SO LU",
+    "Budino": "G L F U A S SE SN SS SO LU",
     "Muffin": "G L F U",
     "Pasticciotto pugliese::Crema": "G L F U A S SS LU",
     "Pasticciotto pugliese::Ricotta e cioccolato": "G L F U A S SN SS",
@@ -304,7 +305,7 @@
     "Fuze Tea": "", "Succhi": "", "Bibite Acheo": "",
     "Birre": "G", "Birre artigianali": "G"
   };
-  const SURGELATI = new Set(["Venerade", "Mini panini colorati", "Croissant salato", "Cornetti e pezzi dolci",
+  const SURGELATI = new Set(["Venerade", "Mini panini colorati", "Croissant salato", "Cornetti e pezzi dolci", "Budino",
     "Muffin", "Pasticciotto pugliese", "Pancake (1 pz)"]);
   const PICCANTI = new Set(["Elicous", "Salmon Lebon"]);
   const DIETA = {

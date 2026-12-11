@@ -80,9 +80,9 @@ export const MENU_SECTIONS = [
         { name: "Ripieno", price: 1.30 },
         { name: "Vegano", price: 1.50 },
         { name: "Pain au chocolat", price: 1.60 },
-        { name: "Treccia", price: 1.50 },
-        { name: "Budino", price: 1.50 }
+        { name: "Treccia", price: 1.50 }
       ]},
+      { name: "Budino", price: 1.50, desc: "Budino da pasticceria." },
       { name: "Muffin", desc: "Classico o mini, scegli il gusto.", options: [
         { name: "Mini muffin", price: 2.00, choose: { label: "Gusto", values: ["Red Velvet", "Cioccolato", "Mirtilli", "Albicocca", "Pistacchio"] } },
         { name: "Muffin", price: 3.00, choose: { label: "Gusto", values: ["Pistacchio", "Mirtilli", "Red Velvet", "Cioccolato cuore bianco", "3 Cioccolati"] } }

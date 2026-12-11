@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.7.2 – 11 dicembre 2026
+- Budino come prodotto a sé (1,50 €), non più tra le varianti dei cornetti.
+
 ## 1.7.1 – 11 dicembre 2026
 - Cappuccino d'orzo e al ginseng di nuovo a 1,80 €.
 
