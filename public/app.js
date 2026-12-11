@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.7.4";
+  const APP_VERSION = "1.7.5";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -1541,6 +1541,7 @@
   let cartListTimer = 0;
   function renderCart(opts) {
     const t = getTotals();
+    try { renderReorder(); } catch (e) { /* all'avvio la sezione Riordina non è ancora pronta */ }
 
     // Barra in basso
     const bar = $("cartBar");
@@ -1967,6 +1968,7 @@
     const code = orderCode();
     state.lastOrderCode = code;
     if (isOnline() && !CONFIG.demo) { startOnlinePayment(); return; }
+    saveLastOrder();                     // per "Riordina": basta aprire WhatsApp, senza aspettare la conferma
     openWhatsApp(buildMessage(code));
     closeDialog($("cartDialog"));
     $("sentCode").textContent = code;
@@ -2103,6 +2105,7 @@
     $("paidSend").addEventListener("click", () => {
       const p = loadPending();
       if (!p) { closeDialog($("paidDialog")); return; }
+      saveLastOrder();
       openWhatsApp(p.msg);
       closeDialog($("paidDialog"));
       $("sentCode").textContent = p.code;
@@ -2248,7 +2251,10 @@
     const box = $("reorderBox");
     if (!box) return;
     const items = loadLastOrder();
-    if (!items) { box.replaceChildren(); box.hidden = true; return; }
+    // niente "Riordina" se il carrello contiene già proprio quell'ordine (evita di raddoppiarlo)
+    const sig = (list) => list.map(it => (it.type === "poke"
+      ? "p|" + it.size + "|" + it.cutlery + "|" + JSON.stringify(it.selected) : it.id) + "×" + it.qty).sort().join("§");
+    if (!items || (state.cart.length && sig(state.cart) === sig(items))) { box.replaceChildren(); box.hidden = true; return; }
     const names = items.map(it => (it.qty > 1 ? it.qty + "× " : "") + itemTitle(it));
     const total = round2(items.reduce((s, it) => s + unitPrice(it) * it.qty, 0));
     box.hidden = false;

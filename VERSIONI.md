@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.7.5 – 11 dicembre 2026
+- "Riordina": l'ultimo ordine viene ricordato appena si apre WhatsApp, non più solo dopo aver premuto "Sì, l'ho inviato". Il riquadro si nasconde se il carrello contiene già proprio quell'ordine, così non si raddoppia.
+
 ## 1.7.4 – 11 dicembre 2026
 - Allergeni corretti: Manushi + pesce; Venerade + uova; Insaladario + uova; Salmon Lebon + soia; Ton Cruise + glutine e uova.
 
