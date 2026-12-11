@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.6 – 11 dicembre 2026 (in preparazione)
+- Colazione: focaccine, mini panini, toast e croissant salato diventano prodotti separati (niente più scelta della variante).
+- Prezzi: toast 4,00 €, fetta di torta 3,00 €, tè e tisane 3,00 €, Specialty Coffee 2,50 €, latte macchiato 2,00 €, cappuccino classico 1,70 €.
+- Cornetti dolci solo formato grande (1,20 €), tolti i mignon.
+- Pancake: nuova variante con frutta (+1,50 €).
+
 ## 1.5 – 10 dicembre 2026
 - Pagina gestione: "Ricorda questo tablet per un anno". Il PIN non viene salvato: il tablet tiene un pass firmato dal server, che scade dopo un anno o subito se il PIN cambia. "Esci e dimentica questo tablet" lo cancella.
 

@@ -71,23 +71,21 @@ export const MENU_SECTIONS = [
       ]}
     ]},
     { id: "colazione-dolci", title: "🥐 Colazione & Dolci", items: [
-      { name: "Salato", desc: "Per una colazione o una pausa salata.", options: [
-        { name: "Focaccine mignon", price: 2.50, desc: "Focaccine mignon." },
-        { name: "Mini panini colorati", price: 3.00, desc: "Panini colorati farciti." },
-        { name: "Toast classico", price: 3.50, desc: "Toast classico caldo." },
-        { name: "Croissant salato", price: 4.00, desc: "Cornetto salato farcito." }
-      ]},
-      { name: "Pezzi dolci", desc: "Pasticceria da colazione.", options: [
-        { name: "Mini", price: 0.80 },
-        { name: "Classici", price: 1.20 }
-      ]},
+      { name: "Focaccine mignon", price: 2.50, desc: "Focaccine mignon, per una colazione o una pausa salata." },
+      { name: "Mini panini colorati", price: 3.00, desc: "Panini colorati farciti." },
+      { name: "Toast classico", price: 4.00, desc: "Toast classico caldo." },
+      { name: "Croissant salato", price: 4.00, desc: "Cornetto salato farcito." },
+      { name: "Cornetti e pezzi dolci", price: 1.20, desc: "Pasticceria da colazione, formato grande." },
       { name: "Muffin", desc: "Classico o mini, scegli il gusto.", options: [
         { name: "Mini muffin", price: 2.00, choose: { label: "Gusto", values: ["Red Velvet", "Cioccolato", "Mirtilli", "Albicocca", "Pistacchio"] } },
         { name: "Muffin", price: 3.00, choose: { label: "Gusto", values: ["Pistacchio", "Mirtilli", "Red Velvet", "Cioccolato cuore bianco", "3 Cioccolati"] } }
       ]},
       { name: "Pasticciotto pugliese", price: 3.00, desc: "Scegli il ripieno.", choose: { label: "Ripieno", values: ["Crema", "Ricotta e cioccolato"] } },
-      { name: "Pancake (1 pz)", price: 2.00, desc: "Scegli la farcitura.", choose: { label: "Farcitura", values: ["Nutella", "Sciroppo d'acero", "Miele", "Marmellata frutti di bosco", "Marmellata albicocche"] } },
-      { name: "Fetta di torta del giorno", price: 2.50, desc: "Torta artigianale del giorno." }
+      { name: "Pancake (1 pz)", desc: "Classico o con frutta, scegli la farcitura.", options: [
+        { name: "Classico", price: 2.00, choose: { label: "Farcitura", values: ["Nutella", "Sciroppo d'acero", "Miele", "Marmellata frutti di bosco", "Marmellata albicocche"] } },
+        { name: "Con frutta", price: 3.50, desc: "Con frutta fresca (+1,50 €).", choose: { label: "Farcitura", values: ["Nutella", "Sciroppo d'acero", "Miele", "Marmellata frutti di bosco", "Marmellata albicocche"] } }
+      ]},
+      { name: "Fetta di torta del giorno", price: 3.00, desc: "Torta artigianale del giorno." }
     ]},
     { id: "caffetteria", title: "☕ Caffetteria & Specialty", items: [
       { name: "Caffè", desc: "Espresso Pasticceri e le sue varianti.", options: [
@@ -99,7 +97,7 @@ export const MENU_SECTIONS = [
         { name: "Americano", price: 2.50, desc: "Double shot espresso allungato con acqua calda." }
       ]},
       { name: "Cappuccino", desc: "Espresso 100% arabica e latte biologico Maremma.", options: [
-        { name: "Classico", price: 1.60 },
+        { name: "Classico", price: 1.70 },
         { name: "Senza lattosio", price: 1.70, desc: "Con latte senza lattosio." },
         { name: "Di soia", price: 1.70, desc: "Con bevanda vegetale di soia bio." },
         { name: "D'orzo", price: 1.80 },
@@ -110,12 +108,12 @@ export const MENU_SECTIONS = [
         { name: "Freddo", price: 2.50, desc: "Caffè freddo con crema di latte montato a freddo." }
       ]},
       { name: "Latte e caffè", desc: "Per chi lo vuole più lungo.", options: [
-        { name: "Latte macchiato", price: 1.80, desc: "250ml di latte montato ed espresso." },
+        { name: "Latte macchiato", price: 2.00, desc: "250ml di latte montato ed espresso." },
         { name: "Caffè e latte", price: 1.80, desc: "Espresso con latte fresco intero Bio." },
         { name: "Marocchino", price: 2.50, desc: "Cioccolata calda, espresso, latte e cacao." }
       ]},
       { name: "Specialty", desc: "Caffè speciali e caffè freddi.", options: [
-        { name: "Specialty Coffee", price: 2.00, desc: "Il nostro specialty della settimana, 100% arabica." },
+        { name: "Specialty Coffee", price: 2.50, desc: "Il nostro specialty della settimana, 100% arabica." },
         { name: "Cold Brew", price: 3.00, desc: "Caffè estratto a freddo, lento e delicato." },
         { name: "Caffè shakerato", price: 3.00, desc: "Espresso freddo shakerato con ghiaccio." },
         { name: "Flat White", price: 4.00, desc: "Doppio espresso con microschiuma fine." },
@@ -139,7 +137,7 @@ export const MENU_SECTIONS = [
         { name: "Orzo", price: 1.50, desc: "Infusione di orzo tostato." },
         { name: "Ginseng", price: 1.50, desc: "Gusto dolce e vellutato." }
       ]},
-      { name: "Tè caldo o tisana", price: 2.00, desc: "Selezione di tè e tisane." },
+      { name: "Tè caldo o tisana", price: 3.00, desc: "Selezione di tè e tisane." },
       { name: "Ponce", desc: "Preparato artigianale pisano.", alcol: true, options: [
         { name: "Chiaro", price: 3.00 },
         { name: "Scuro", price: 3.50 }
