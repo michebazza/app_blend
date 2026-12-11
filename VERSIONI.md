@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.7 – 11 dicembre 2026
+- Cappuccino combinabile: latte (normale, senza lattosio +0,10 €, soia +0,10 €), formato (normale, XL +0,90 €) e sciroppo (+0,60 €), anche tutti insieme. Varianti base: classico 1,70 €, orzo e ginseng 1,90 €, freddo 2,50 €.
+- Latte senza lattosio o di soia (+0,10 €) anche su macchiato, macchiatone, latte macchiato e caffè e latte.
+- Gestione: si possono segnare come esauriti anche latte di soia, senza lattosio, formato XL e i singoli sciroppi.
+- Corretto un errore che poteva bloccare la scelta degli ingredienti della poké dopo aver aperto un prodotto con scelte.
+
 ## 1.6 – 11 dicembre 2026
 - Colazione: focaccine, mini panini, toast e croissant salato diventano prodotti separati (niente più scelta della variante).
 - Prezzi: toast 4,00 €, fetta di torta 3,00 €, tè e tisane 3,00 €, Specialty Coffee 2,50 €, latte macchiato 2,00 €, cappuccino classico 1,70 €.

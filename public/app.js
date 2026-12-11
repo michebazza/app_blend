@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.6";
+  const APP_VERSION = "1.7";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -183,25 +183,26 @@
       { name: "Caffè", desc: "Espresso Pasticceri e le sue varianti.", options: [
         { name: "Espresso Pasticceri", price: 1.30, desc: "Note di nocciola, lime e cioccolato al latte." },
         { name: "Decaffeinato", price: 1.30, desc: "Decaffeinato ad acqua, gusto dolce e delicato." },
-        { name: "Macchiato", price: 1.30, desc: "Espresso con crema di latte Bio." },
-        { name: "Macchiatone", price: 1.40, desc: "Espresso e latte montato in tazza da cappuccino." },
+        { name: "Macchiato", price: 1.30, desc: "Espresso con crema di latte Bio.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
+        { name: "Macchiatone", price: 1.40, desc: "Espresso e latte montato in tazza da cappuccino.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
         { name: "Corretto", price: 1.70, desc: "Specifica il liquore nelle note.", alcol: true },
         { name: "Americano", price: 2.50, desc: "Double shot espresso allungato con acqua calda." }
       ]},
-      { name: "Cappuccino", desc: "Espresso 100% arabica e latte biologico Maremma.", options: [
+      { name: "Cappuccino", desc: "Espresso 100% arabica e latte biologico Maremma. Scegli latte, formato e sciroppo: si possono combinare.",
+        extras: [
+          { label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] },
+          { label: "Formato", values: [{ name: "Normale", add: 0 }, { name: "XL", add: 0.90 }] },
+          { label: "Sciroppo", values: [{ name: "Nessuno", add: 0 }, { name: "Panettone", add: 0.60 }, { name: "Cioccolato bianco", add: 0.60 }, { name: "Burro di arachidi", add: 0.60 }, { name: "Vaniglia", add: 0.60 }, { name: "Cookie al cioccolato", add: 0.60 }, { name: "Pumpkin spice", add: 0.60 }, { name: "Acero", add: 0.60 }, { name: "Cannella", add: 0.60 }, { name: "Caramello", add: 0.60 }, { name: "Caramello salato", add: 0.60 }, { name: "Macaron", add: 0.60 }, { name: "Nocciola", add: 0.60 }] }
+        ],
+        options: [
         { name: "Classico", price: 1.70 },
-        { name: "Senza lattosio", price: 1.70, desc: "Con latte senza lattosio." },
-        { name: "Di soia", price: 1.70, desc: "Con bevanda vegetale di soia bio." },
-        { name: "D'orzo", price: 1.80 },
-        { name: "Al ginseng", price: 1.80 },
-        { name: "Aromatizzato", price: 2.20, desc: "Con lo sciroppo che preferisci.",
-          choose: { label: "Sciroppo", values: ["Panettone", "Cioccolato bianco", "Burro di arachidi", "Vaniglia", "Cookie al cioccolato", "Pumpkin spice", "Acero", "Cannella", "Caramello", "Caramello salato", "Macaron", "Nocciola"] } },
-        { name: "XL", price: 2.50, desc: "Il classico cappuccino in formato big." },
+        { name: "D'orzo", price: 1.90 },
+        { name: "Al ginseng", price: 1.90 },
         { name: "Freddo", price: 2.50, desc: "Caffè freddo con crema di latte montato a freddo." }
       ]},
       { name: "Latte e caffè", desc: "Per chi lo vuole più lungo.", options: [
-        { name: "Latte macchiato", price: 2.00, desc: "250ml di latte montato ed espresso." },
-        { name: "Caffè e latte", price: 1.80, desc: "Espresso con latte fresco intero Bio." },
+        { name: "Latte macchiato", price: 2.00, desc: "250ml di latte montato ed espresso.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
+        { name: "Caffè e latte", price: 1.80, desc: "Espresso con latte fresco intero Bio.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
         { name: "Marocchino", price: 2.50, desc: "Cioccolata calda, espresso, latte e cacao." }
       ]},
       { name: "Specialty", desc: "Caffè speciali e caffè freddi.", options: [
@@ -290,7 +291,7 @@
     "Fetta di torta del giorno": "G L F U A",
     "Caffè|Espresso Pasticceri": "", "Caffè|Decaffeinato": "", "Caffè|Macchiato": "L", "Caffè|Macchiatone": "L",
     "Caffè|Corretto": "", "Caffè|Americano": "",
-    "Cappuccino|Classico": "L",
+    "Cappuccino|Classico": "L", "Cappuccino|Freddo": "L",
     "Cappuccino|Senza lattosio": "L",          // il latte senza lattosio resta latte (allergene)
     "Cappuccino|Di soia": "S",
     "Cappuccino|D'orzo": "G L U S", "Cappuccino|Al ginseng": "G L U S",
@@ -453,7 +454,9 @@
       const ings = ingredientsOf(sec, item, opt) || [];
       const removed = (Array.isArray(it.removed) ? it.removed : []).filter((x, i, a) => ings.includes(x) && a.indexOf(x) === i);
       const added = (sec && sec.customAdd && Array.isArray(it.added) ? it.added : []).filter((x, i, a) => ADDITION_COST.has(x) && a.indexOf(x) === i);
-      return { type: "menu", id: menuItemId(it.sec, it.name, option, choice, removed, added), sec: it.sec, name: it.name, option, choice, removed, added, qty: it.qty };
+      const extras = extrasNorm(extrasSpec(item, opt), it.extras);
+      if (!extras) return null;
+      return { type: "menu", id: menuItemId(it.sec, it.name, option, choice, removed, added, extras), sec: it.sec, name: it.name, option, choice, removed, added, extras, qty: it.qty };
     }
     if (it.type === "poke") {
       if (!hasOwn(POKE_SIZES, it.size) || !CUTLERY.includes(it.cutlery) || !it.selected || typeof it.selected !== "object") return null;
@@ -513,7 +516,9 @@
     if (!item) return 0;
     const opt = optionOf(item, it.option);
     const base = opt ? opt.price : item.price;
-    return round2(base + (it.added || []).reduce((s, a) => s + additionCost(a), 0));
+    const spec = extrasSpec(item, opt);
+    const extras = extrasNorm(spec, it.extras) || extrasDefault(spec);
+    return round2(base + (it.added || []).reduce((s, a) => s + additionCost(a), 0) + extrasCost(spec, extras));
   }
 
   function cartHasAlcohol() {
@@ -826,7 +831,7 @@
 
   function updateIngredientsUI(changedGroup) {
     const { groups } = pokeBreakdown(state.poke.size, state.poke.selected);
-    document.querySelectorAll(".ing-chip").forEach(chip => {
+    document.querySelectorAll("#ingredientsContainer .ing-chip[data-group]").forEach(chip => {
       const sel = state.poke.selected[chip.dataset.group].includes(chip.dataset.item);
       chip.setAttribute("aria-pressed", String(sel));
     });
@@ -988,12 +993,26 @@
   // ----- Helper per prodotti con varianti -----
   const optionOf = (item, name) => (item.options || []).find(o => o.name === name) || null;
   const choiceSpec = (item, opt) => (opt && opt.choose) || item.choose || null;
+  // Scelte combinabili (es. latte, formato, sciroppo): una per gruppo, ognuna col suo supplemento
+  const extrasSpec = (item, opt) => (opt && opt.extras) || item.extras || null;
+  const extrasDefault = (spec) => spec ? spec.map(g => g.values[0].name) : [];
+  function extrasNorm(spec, arr) {
+    if (!spec) return (arr === undefined || (Array.isArray(arr) && arr.length === 0)) ? [] : null;
+    if (arr === undefined) return extrasDefault(spec);
+    if (!Array.isArray(arr) || arr.length !== spec.length) return null;
+    return spec.every((g, i) => typeof arr[i] === "string" && g.values.some(v => v.name === arr[i])) ? arr.slice() : null;
+  }
+  const extraValue = (spec, i, name) => spec[i].values.find(v => v.name === name);
+  const extrasCost = (spec, arr) => spec ? round2(arr.reduce((s, n, i) => s + extraValue(spec, i, n).add, 0)) : 0;
+  // Solo le scelte diverse da quella di base, per carrello e WhatsApp
+  const extrasRows = (spec, arr) => spec ? arr.map((n, i) => i < spec.length && n !== spec[i].values[0].name
+    ? { label: spec[i].label, value: n + (extraValue(spec, i, n).add ? ` (+${eur(extraValue(spec, i, n).add).slice(2)}€)` : "") } : null).filter(Boolean) : [];
   function ingredientsOf(sec, item, opt) {
     if (!sec || !sec.removable) return null;
     if (opt) return dishIngredients(opt);
     return item.options ? null : dishIngredients(item);
   }
-  const needsChooser = (item) => !!(item.options || item.choose);
+  const needsChooser = (item) => !!(item.options || item.choose || item.extras);
   // La variante base è la più economica (a parità di prezzo, la prima)
   const baseOption = (item) => item.options ? item.options.reduce((a, o) => o.price < a.price ? o : a, item.options[0]) : null;
   function priceLabel(item) {
@@ -1052,8 +1071,8 @@
     );
   }
 
-  const menuItemId = (secId, name, option = "", choice = "", removed = [], added = []) =>
-    ["m", secId, name, option, choice, removed.slice().sort().join("+"), added.slice().sort().join("+")].join("|");
+  const menuItemId = (secId, name, option = "", choice = "", removed = [], added = [], extras = []) =>
+    ["m", secId, name, option, choice, removed.slice().sort().join("+"), added.slice().sort().join("+"), extras.join("+")].join("|");
 
   function roomFor(n) {
     if (getTotals().qty + n <= MAX_TOTAL_QTY) return true;
@@ -1069,12 +1088,13 @@
     const choice = mods.choice || "";
     const removed = mods.removed || [];
     const added = mods.added || [];
-    const id = menuItemId(secId, item.name, option, choice, removed, added);
+    const extras = mods.extras || [];
+    const id = menuItemId(secId, item.name, option, choice, removed, added, extras);
     const existing = state.cart.find(c => c.id === id);
     if (existing) {
       existing.qty = Math.min(MAX_QTY, existing.qty + qty);
     } else {
-      state.cart.push({ type: "menu", id, sec: secId, name: item.name, option, choice, removed: removed.slice(), added: added.slice(), qty: Math.min(MAX_QTY, qty) });
+      state.cart.push({ type: "menu", id, sec: secId, name: item.name, option, choice, removed: removed.slice(), added: added.slice(), extras: extras.slice(), qty: Math.min(MAX_QTY, qty) });
     }
     renderCart({ later: true });
     saveState();
@@ -1088,6 +1108,17 @@
 
   // ----- Allergeni e indicazioni di un prodotto -----
   const alName = (a) => AL_SHORT[a] || a;
+  // Latte di soia al posto del latte: cambia gli allergeni mostrati
+  function withSwaps(info, spec, extras) {
+    if (!spec || !info.allergens) return info;
+    let al = info.allergens.slice();
+    spec.forEach((g, i) => {
+      const v = g.values.find(x => x.name === extras[i]);
+      if (v && v.swap) { al = al.filter(a => a !== AL[v.swap[0]]); if (!al.includes(AL[v.swap[1]])) al.push(AL[v.swap[1]]); }
+    });
+    return Object.assign({}, info, { allergens: al });
+  }
+
   function infoFor(item, opt, choice) {
     const keys = [];
     if (opt && choice) keys.push(item.name + "|" + opt.name + "::" + choice);
@@ -1146,7 +1177,7 @@
   }
 
   // ----- Finestra prodotto: varianti, scelta, togli e aggiungi -----
-  const prod = { sec: null, item: null, opt: null, choice: "", removed: new Set(), added: new Set(), qty: 1 };
+  const prod = { sec: null, item: null, opt: null, choice: "", removed: new Set(), added: new Set(), extras: [], qty: 1 };
 
   function openProduct(sec, item) {
     prod.sec = sec;
@@ -1156,6 +1187,7 @@
     prod.choice = "";
     prod.removed = new Set();
     prod.added = new Set();
+    prod.extras = extrasDefault(extrasSpec(item, prod.opt));
     prod.qty = 1;
     $("toast").classList.remove("show");
     $("prodTitle").textContent = "Scegli e personalizza";
@@ -1211,9 +1243,12 @@
 
   function selectOption(o) {
     if (prod.opt === o) return;
+    const oldSpec = extrasSpec(prod.item, prod.opt);
     prod.opt = o;
     prod.choice = "";
     prod.removed = new Set();
+    const newSpec = extrasSpec(prod.item, o);
+    if (newSpec !== oldSpec) prod.extras = extrasNorm(newSpec, prod.extras) || extrasDefault(newSpec);
     $("prodBody").querySelectorAll(".opt-row").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.opt === o.name)));
     renderProductDynamic(true);
     updateProductFooter();
@@ -1238,6 +1273,23 @@
         ))
       ));
     }
+
+    const xs = extrasSpec(item, opt);
+    if (xs) xs.forEach((g, gi) => {
+      blocks.push(h("div", { class: "form-block" },
+        h("h4", { class: "block-title", text: g.label }),
+        h("div", { class: "ing-grid flat", role: "group", "aria-label": g.label }, g.values.map(v =>
+          h("button", { type: "button", class: "ing-chip choice" + (extraSoldOut(g, v.name) ? " is-soldout" : ""), "aria-pressed": String(prod.extras[gi] === v.name), dataset: { extra: gi + ":" + v.name },
+            disabled: extraSoldOut(g, v.name), title: extraSoldOut(g, v.name) ? "Esaurito" : null,
+            onclick: (e) => {
+              prod.extras[gi] = v.name;
+              e.currentTarget.parentNode.querySelectorAll("[data-extra]").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+              updateProductFooter();
+            } }, v.name, extraSoldOut(g, v.name) ? h("span", { class: "sup", text: "(esaurito)" })
+              : v.add ? h("span", { class: "sup", text: "(+" + eur(v.add).slice(2) + "€)" }) : null)
+        ))
+      ));
+    });
 
     const ings = ingredientsOf(sec, item, opt);
     if (ings) {
@@ -1303,7 +1355,7 @@
 
   function productUnitPrice() {
     const base = prod.opt ? prod.opt.price : prod.item.price;
-    return round2(base + [...prod.added].reduce((s, a) => s + additionCost(a), 0));
+    return round2(base + [...prod.added].reduce((s, a) => s + additionCost(a), 0) + extrasCost(extrasSpec(prod.item, prod.opt), prod.extras));
   }
 
   function renderProdAllergens() {
@@ -1311,7 +1363,7 @@
     if (!box) return;
     const { item, opt, choice } = prod;
     const spec = choiceSpec(item, opt);
-    const list = (spec && !choice ? spec.values : [choice]).map(c => Object.assign({ opt, choice: c }, infoFor(item, opt, c)));
+    const list = (spec && !choice ? spec.values : [choice]).map(c => Object.assign({ opt, choice: c }, withSwaps(infoFor(item, opt, c), extrasSpec(item, opt), prod.extras)));
     const sm = summaryOf(list);
     const tags = infoTags(sm).filter(Boolean);
     box.replaceChildren(...[allergenLine(sm, "dish-allergens"), tags.length ? h("p", { class: "dish-meta" }, tags) : null].filter(Boolean));
@@ -1338,6 +1390,7 @@
     const parts = [];
     if (prod.opt) parts.push(prod.opt.name);
     if (prod.choice) parts.push(prod.choice);
+    extrasRows(extrasSpec(prod.item, prod.opt), prod.extras).forEach(r => parts.push(r.label.toLowerCase() + " " + r.value.replace(/ \(.*$/, "").replace(/^\p{Lu}(?=\p{Ll})/u, c => c.toLowerCase())));
     if (prod.removed.size) parts.push("senza " + [...prod.removed].join(", ").toLowerCase());
     if (prod.added.size) parts.push("con aggiunta di " + [...prod.added].join(", ").toLowerCase());
     sum.textContent = parts.join(" · ");
@@ -1346,6 +1399,8 @@
 
   function confirmProduct() {
     if (optSoldOut(prod.sec.id, prod.item, prod.opt)) { updateProductFooter("Questa scelta oggi è esaurita."); return; }
+    const xsc = extrasSpec(prod.item, prod.opt);
+    if (xsc && prod.extras.some((n, i) => extraSoldOut(xsc[i], n))) { updateProductFooter("Una delle scelte oggi è esaurita."); return; }
     const spec = choiceSpec(prod.item, prod.opt);
     if (spec && !prod.choice) {
       updateProductFooter("Scegli: " + spec.label.toLowerCase() + ".");
@@ -1362,7 +1417,8 @@
       option: prod.opt ? prod.opt.name : "",
       choice: prod.choice,
       removed: ings.filter(i => prod.removed.has(i)),
-      added: [...prod.added]
+      added: [...prod.added],
+      extras: extrasSpec(prod.item, prod.opt) ? prod.extras.slice() : []
     }, prod.qty);
     closeDialog($("prodDialog"));
   }
@@ -1457,6 +1513,11 @@
       const item = findMenuItem(it.sec, it.name);
       const spec = item ? choiceSpec(item, optionOf(item, it.option)) : null;
       rows.push({ label: spec ? spec.label : "Scelta", value: it.choice });
+    }
+    {
+      const item = findMenuItem(it.sec, it.name);
+      const spec = item ? extrasSpec(item, optionOf(item, it.option)) : null;
+      if (spec && Array.isArray(it.extras)) rows.push(...extrasRows(spec, it.extras));
     }
     if (it.removed && it.removed.length) rows.push({ label: "Senza", value: it.removed.join(", ") });
     if (it.added && it.added.length) rows.push({ label: "Aggiunte", value: it.added.map(a => `${a} (+${eur(additionCost(a)).slice(2)}€)`).join(", ") });
@@ -1961,7 +2022,7 @@
           email: $("custEmail").value.trim().slice(0, 50),
           cart: state.cart.map(it => it.type === "poke"
             ? { type: "poke", size: it.size, cutlery: it.cutlery, selected: it.selected, qty: it.qty }
-            : { type: "menu", sec: it.sec, name: it.name, option: it.option || "", choice: it.choice || "", removed: it.removed || [], added: it.added || [], qty: it.qty })
+            : { type: "menu", sec: it.sec, name: it.name, option: it.option || "", choice: it.choice || "", removed: it.removed || [], added: it.added || [], extras: it.extras || [], qty: it.qty })
         })
       });
       if (res.status === 429) throw new Error("Troppi tentativi in poco tempo: aspetta un minuto e riprova.");
@@ -2102,8 +2163,14 @@
   const optSoldOut = (secId, item, opt) => soldOut.has(menuKey(secId, item.name, opt ? opt.name : ""));
   const itemAllSoldOut = (sec, item) => item.options ? item.options.every(o => optSoldOut(sec.id, item, o)) : optSoldOut(sec.id, item, null);
   const ingSoldOut = (group, i) => soldOut.has(`p|${group}|${i}`);
+  const extraSoldOut = (g, name) => name !== g.values[0].name && soldOut.has(`x|${g.label}|${name}`);
   function isSoldOut(it) {
-    if (it.type === "menu") return soldOut.has(menuKey(it.sec, it.name, it.option));
+    if (it.type === "menu") {
+      if (soldOut.has(menuKey(it.sec, it.name, it.option))) return true;
+      const item = findMenuItem(it.sec, it.name);
+      const spec = item ? extrasSpec(item, optionOf(item, it.option)) : null;
+      return !!(spec && Array.isArray(it.extras) && it.extras.some((n, i) => spec[i] && extraSoldOut(spec[i], n)));
+    }
     if (it.type === "poke") return POKE_DATA.some(g => (it.selected[g.key] || []).some(i => ingSoldOut(g.key, i)));
     return false;
   }
@@ -2162,7 +2229,7 @@
     try {
       const items = state.cart.map(it => it.type === "poke"
         ? { type: "poke", size: it.size, cutlery: it.cutlery, selected: it.selected, qty: it.qty }
-        : { type: "menu", sec: it.sec, name: it.name, option: it.option, choice: it.choice, removed: it.removed, added: it.added, qty: it.qty });
+        : { type: "menu", sec: it.sec, name: it.name, option: it.option, choice: it.choice, removed: it.removed, added: it.added, extras: it.extras || [], qty: it.qty });
       if (items.length) localStorage.setItem(LAST_KEY, JSON.stringify({ savedAt: Date.now(), items }));
     } catch (e) { /* memoria piena o non disponibile: pazienza */ }
   }

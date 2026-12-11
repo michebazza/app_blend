@@ -98,25 +98,26 @@ export const MENU_SECTIONS = [
       { name: "Caffè", desc: "Espresso Pasticceri e le sue varianti.", options: [
         { name: "Espresso Pasticceri", price: 1.30, desc: "Note di nocciola, lime e cioccolato al latte." },
         { name: "Decaffeinato", price: 1.30, desc: "Decaffeinato ad acqua, gusto dolce e delicato." },
-        { name: "Macchiato", price: 1.30, desc: "Espresso con crema di latte Bio." },
-        { name: "Macchiatone", price: 1.40, desc: "Espresso e latte montato in tazza da cappuccino." },
+        { name: "Macchiato", price: 1.30, desc: "Espresso con crema di latte Bio.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
+        { name: "Macchiatone", price: 1.40, desc: "Espresso e latte montato in tazza da cappuccino.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
         { name: "Corretto", price: 1.70, desc: "Specifica il liquore nelle note.", alcol: true },
         { name: "Americano", price: 2.50, desc: "Double shot espresso allungato con acqua calda." }
       ]},
-      { name: "Cappuccino", desc: "Espresso 100% arabica e latte biologico Maremma.", options: [
+      { name: "Cappuccino", desc: "Espresso 100% arabica e latte biologico Maremma. Scegli latte, formato e sciroppo: si possono combinare.",
+        extras: [
+          { label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] },
+          { label: "Formato", values: [{ name: "Normale", add: 0 }, { name: "XL", add: 0.90 }] },
+          { label: "Sciroppo", values: [{ name: "Nessuno", add: 0 }, { name: "Panettone", add: 0.60 }, { name: "Cioccolato bianco", add: 0.60 }, { name: "Burro di arachidi", add: 0.60 }, { name: "Vaniglia", add: 0.60 }, { name: "Cookie al cioccolato", add: 0.60 }, { name: "Pumpkin spice", add: 0.60 }, { name: "Acero", add: 0.60 }, { name: "Cannella", add: 0.60 }, { name: "Caramello", add: 0.60 }, { name: "Caramello salato", add: 0.60 }, { name: "Macaron", add: 0.60 }, { name: "Nocciola", add: 0.60 }] }
+        ],
+        options: [
         { name: "Classico", price: 1.70 },
-        { name: "Senza lattosio", price: 1.70, desc: "Con latte senza lattosio." },
-        { name: "Di soia", price: 1.70, desc: "Con bevanda vegetale di soia bio." },
-        { name: "D'orzo", price: 1.80 },
-        { name: "Al ginseng", price: 1.80 },
-        { name: "Aromatizzato", price: 2.20, desc: "Con lo sciroppo che preferisci.",
-          choose: { label: "Sciroppo", values: ["Panettone", "Cioccolato bianco", "Burro di arachidi", "Vaniglia", "Cookie al cioccolato", "Pumpkin spice", "Acero", "Cannella", "Caramello", "Caramello salato", "Macaron", "Nocciola"] } },
-        { name: "XL", price: 2.50, desc: "Il classico cappuccino in formato big." },
+        { name: "D'orzo", price: 1.90 },
+        { name: "Al ginseng", price: 1.90 },
         { name: "Freddo", price: 2.50, desc: "Caffè freddo con crema di latte montato a freddo." }
       ]},
       { name: "Latte e caffè", desc: "Per chi lo vuole più lungo.", options: [
-        { name: "Latte macchiato", price: 2.00, desc: "250ml di latte montato ed espresso." },
-        { name: "Caffè e latte", price: 1.80, desc: "Espresso con latte fresco intero Bio." },
+        { name: "Latte macchiato", price: 2.00, desc: "250ml di latte montato ed espresso.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
+        { name: "Caffè e latte", price: 1.80, desc: "Espresso con latte fresco intero Bio.", extras: [{ label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] }] },
         { name: "Marocchino", price: 2.50, desc: "Cioccolata calda, espresso, latte e cacao." }
       ]},
       { name: "Specialty", desc: "Caffè speciali e caffè freddi.", options: [

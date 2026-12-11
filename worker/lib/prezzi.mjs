@@ -23,6 +23,7 @@ function dishIngredients(item) {
 }
 const optionOf = (item, name) => (item.options || []).find(o => o.name === name) || null;
 const choiceSpec = (item, opt) => (opt && opt.choose) || item.choose || null;
+const extrasSpec = (item, opt) => (opt && opt.extras) || item.extras || null;
 function ingredientsOf(sec, item, opt) {
   if (!sec || !sec.removable) return null;
   if (opt) return dishIngredients(opt);
@@ -103,10 +104,18 @@ export function priceOrder(body) {
     const added = it.added || [];
     if (!uniqStrings(removed) || !removed.every(x => ings.includes(x))) throw bad(CHANGED);
     if (!uniqStrings(added) || (added.length && !sec.customAdd) || !added.every(x => ADDITION_COST.has(x))) throw bad(CHANGED);
+    // Scelte combinabili: una per gruppo, solo tra quelle del listino
+    const xs = extrasSpec(item, opt);
+    const extras = it.extras === undefined ? (xs ? xs.map(g => g.values[0].name) : []) : it.extras;
+    if (!Array.isArray(extras) || extras.length !== (xs ? xs.length : 0)) throw bad(CHANGED);
+    const chosen = xs ? xs.map((g, i) => (typeof extras[i] === "string" ? g.values.find(v => v.name === extras[i]) : null)) : [];
+    if (chosen.some(v => !v)) throw bad(CHANGED);
 
-    const unit = round2((opt ? opt.price : item.price) + added.reduce((s, a) => s + ADDITION_COST.get(a), 0));
+    const unit = round2((opt ? opt.price : item.price) + added.reduce((s, a) => s + ADDITION_COST.get(a), 0)
+      + chosen.reduce((s, v) => s + v.add, 0));
     const desc = [];
     if (choice) desc.push(spec.label + ": " + choice);
+    chosen.forEach((v, i) => { if (v !== xs[i].values[0]) desc.push(xs[i].label + ": " + v.name); });
     if (removed.length) desc.push("Senza: " + removed.join(", "));
     if (added.length) desc.push("Aggiunte: " + added.join(", "));
     lines.push({ name: opt ? `${item.name} · ${opt.name}` : item.name, description: desc.join(" · "), unit, qty: it.qty });
