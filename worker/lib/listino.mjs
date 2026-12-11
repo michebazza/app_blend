@@ -75,7 +75,14 @@ export const MENU_SECTIONS = [
       { name: "Mini panini colorati", price: 3.00, desc: "Panini colorati farciti." },
       { name: "Toast classico", price: 4.00, desc: "Toast classico caldo." },
       { name: "Croissant salato", price: 4.00, desc: "Cornetto salato farcito." },
-      { name: "Cornetti e pezzi dolci", price: 1.20, desc: "Pasticceria da colazione, formato grande." },
+      { name: "Cornetti e pezzi dolci", desc: "Pasticceria da colazione, formato grande.", options: [
+        { name: "Vuoto", price: 1.20 },
+        { name: "Ripieno", price: 1.30 },
+        { name: "Vegano", price: 1.50 },
+        { name: "Pain au chocolat", price: 1.60 },
+        { name: "Treccia", price: 1.50 },
+        { name: "Budino", price: 1.50 }
+      ]},
       { name: "Muffin", desc: "Classico o mini, scegli il gusto.", options: [
         { name: "Mini muffin", price: 2.00, choose: { label: "Gusto", values: ["Red Velvet", "Cioccolato", "Mirtilli", "Albicocca", "Pistacchio"] } },
         { name: "Muffin", price: 3.00, choose: { label: "Gusto", values: ["Pistacchio", "Mirtilli", "Red Velvet", "Cioccolato cuore bianco", "3 Cioccolati"] } }

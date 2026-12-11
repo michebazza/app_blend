@@ -3,10 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
-## 1.6 – 11 dicembre 2026 (in preparazione)
+## 1.6 – 11 dicembre 2026
 - Colazione: focaccine, mini panini, toast e croissant salato diventano prodotti separati (niente più scelta della variante).
 - Prezzi: toast 4,00 €, fetta di torta 3,00 €, tè e tisane 3,00 €, Specialty Coffee 2,50 €, latte macchiato 2,00 €, cappuccino classico 1,70 €.
-- Cornetti dolci solo formato grande (1,20 €), tolti i mignon.
+- Cornetti e pezzi dolci, solo formato grande: vuoto 1,20 €, ripieno 1,30 €, vegano 1,50 €, pain au chocolat 1,60 €, treccia 1,50 €, budino 1,50 €. Tolti i mignon.
 - Pancake: nuova variante con frutta (+1,50 €).
 
 ## 1.5 – 10 dicembre 2026
