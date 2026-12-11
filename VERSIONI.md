@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.7.3 – 11 dicembre 2026
+- Il Vellutonio è sostituito dalla Vellutata di patate e porri con Philadelphia e bacon (13,00 €). Allergeni: latte.
+
 ## 1.7.2 – 11 dicembre 2026
 - Budino come prodotto a sé (1,50 €), non più tra le varianti dei cornetti.
 

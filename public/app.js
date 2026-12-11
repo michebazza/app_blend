@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.7.2";
+  const APP_VERSION = "1.7.3";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -128,8 +128,8 @@
       { name: "Venerade", price: 13.00, img: "venerade.jpg", desc: "Riso Venere, alghe, olive taggiasche, edamame, cipolla caramellata, tonno crudo, feta, proteina del giorno, salsa yogurt, maio-citronette, semi di sesamo, semi di zucca." },
       { name: "Elicous", price: 12.00, img: "elicous.jpg", desc: "Cous cous, pomodorini, ceci, melanzane, carote, pollo, uovo, salsa agrodolce piccante, maio-vinaigrette, semi di girasole." },
       { name: "Insaladario", price: 12.00, img: "insaladario.jpg", desc: "Insalata, pomodorini, mais, carote, cipolla, uovo, filetto di tonno sott'olio, maio-vegana, salsa yogurt, cipolla croccante, semi di sesamo." },
-      { name: "Vellutonio", price: 14.00, img: "vellutonio.jpg", desc: "Vellutata di piselli aromatizzata alla menta con gamberi cotti a bassa temperatura.",
-        choose: { label: "Versione", values: ["Con gamberi", "Vegetariana", "Vegana"] } }
+      { name: "Vellutata di patate e porri", price: 13.00, img: "vellutata-patate-porri.jpg", desc: "Vellutata di patate e porri con Philadelphia e bacon.",
+        ing: ["Vellutata di patate e porri", "Philadelphia", "Bacon"] }
     ]},
     { id: "burgers-toast", title: "🍔 Burgers & Toast", removable: true, items: [
       { name: "Salmon Lebon", price: 12.00, img: "salmon-lebon.jpg", desc: "Pomodorini, zucchine marinate, avocado, salmone crudo, maio-piccante, teriyaki, semi di sesamo." },
@@ -275,7 +275,7 @@
     "Venerade": "G L F P S C SE SN SS M",
     "Elicous": "G F U P S SN SS SO",
     "Insaladario": "G L P S SE SN SS",
-    "Vellutonio": "G L F U P C",
+    "Vellutata di patate e porri": "L",
     "Salmon Lebon": "G U P SN SS",
     "Ton Cruise": "L F P A S",
     "Focaccine mignon": "G L F U A S SE SN SS LU",
@@ -310,9 +310,9 @@
   const PICCANTI = new Set(["Elicous", "Salmon Lebon"]);
   const DIETA = {
     "Cappuccino|Di soia": "vegano", "Latte colorati|Green Matcha Latte": "vegano", "Latte colorati|Beetroot Cacao Latte": "vegano",
-    "Latte colorati|Golden Turmeric Latte": "vegano", "Crostone|Vegano": "vegano", "Vellutonio::Vegana": "vegano",
+    "Latte colorati|Golden Turmeric Latte": "vegano", "Crostone|Vegano": "vegano",
     "Cornetti e pezzi dolci|Vegano": "vegano",
-    "Crostone|Vegetariano": "vegetariano", "Vellutonio::Vegetariana": "vegetariano",
+    "Crostone|Vegetariano": "vegetariano",
     "Caffè|Macchiato": "vegetariano", "Caffè|Macchiatone": "vegetariano", "Cappuccino|Classico": "vegetariano",
     "Cappuccino|D'orzo": "vegetariano", "Cappuccino|Al ginseng": "vegetariano", "Specialty|Flat White": "vegetariano",
     "Specialty|Caffè shakerato": "vegetariano", "Latte e caffè|Latte macchiato": "vegetariano",

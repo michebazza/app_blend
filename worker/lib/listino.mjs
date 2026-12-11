@@ -43,8 +43,8 @@ export const MENU_SECTIONS = [
       { name: "Venerade", price: 13.00, img: "venerade.jpg", desc: "Riso Venere, alghe, olive taggiasche, edamame, cipolla caramellata, tonno crudo, feta, proteina del giorno, salsa yogurt, maio-citronette, semi di sesamo, semi di zucca." },
       { name: "Elicous", price: 12.00, img: "elicous.jpg", desc: "Cous cous, pomodorini, ceci, melanzane, carote, pollo, uovo, salsa agrodolce piccante, maio-vinaigrette, semi di girasole." },
       { name: "Insaladario", price: 12.00, img: "insaladario.jpg", desc: "Insalata, pomodorini, mais, carote, cipolla, uovo, filetto di tonno sott'olio, maio-vegana, salsa yogurt, cipolla croccante, semi di sesamo." },
-      { name: "Vellutonio", price: 14.00, img: "vellutonio.jpg", desc: "Vellutata di piselli aromatizzata alla menta con gamberi cotti a bassa temperatura.",
-        choose: { label: "Versione", values: ["Con gamberi", "Vegetariana", "Vegana"] } }
+      { name: "Vellutata di patate e porri", price: 13.00, img: "vellutata-patate-porri.jpg", desc: "Vellutata di patate e porri con Philadelphia e bacon.",
+        ing: ["Vellutata di patate e porri", "Philadelphia", "Bacon"] }
     ]},
     { id: "burgers-toast", title: "🍔 Burgers & Toast", removable: true, items: [
       { name: "Salmon Lebon", price: 12.00, img: "salmon-lebon.jpg", desc: "Pomodorini, zucchine marinate, avocado, salmone crudo, maio-piccante, teriyaki, semi di sesamo." },
