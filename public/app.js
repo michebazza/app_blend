@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.7.5";
+  const APP_VERSION = "1.8";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -647,29 +647,64 @@
     "Maionese piccante": "#f08a4b", "Maionese vegana": "#f3ebcf", "Yogurt greco": "#fbfbf6", "Teriyaki": "#6b3a1f",
     "Salsa di soia": "#4a2a14", "Soia senza glutine": "#5a3418"
   };
-  // Posti sulla poké per proteine e veggy, dal centro verso i bordi
-  const BOWL_SLOTS = [[60, 30], [44, 33], [76, 33], [52, 39], [68, 39], [32, 39], [88, 39],
-                      [60, 25.5], [40, 42], [80, 42], [24, 43.5], [96, 43.5], [60, 43]];
-  const bowlState = { pieces: new Map(), sauces: new Map(), tops: new Map() };
+  // La poké vista dall'alto: basi a spicchi, ogni proteina e veggy nel suo settore attorno al bordo,
+  // salse a filo al centro, topping sparsi in mezzo. Centro della superficie e raggi dell'ellisse:
+  const BOWL_C = [60, 38], BOWL_R = [47, 21];
+  const bowlState = { pieces: new Map(), beds: new Map(), bases: new Map(), sauces: new Map(), tops: new Map() };
+  const BOWL_SHAPE = {
+    "Mango": "cubes", "Patate lesse": "cubes", "Feta": "cubes", "Pollo": "cubes",
+    "Philadelphia": "blob", "Hummus di ceci": "blob",
+    "Ceci": "dots", "Edamame": "dots", "Mais": "dots", "Olive nere": "dots", "Olive verdi": "dots",
+    "Olive taggiasche": "dots", "Mozzarelline": "balls", "Pomodorini": "halves",
+    "Avocado": "slices", "Zucchine marinate": "slices", "Cetrioli": "slices", "Melanzane": "slices",
+    "Carote": "sticks", "Germogli di soia": "sticks", "Alghe": "sticks", "Cipolla": "sticks", "Cipolla caramellata": "sticks",
+    "Uovo": "egg"
+  };
+  const ellPt = (t, f) => [BOWL_C[0] + BOWL_R[0] * f * Math.cos(t), BOWL_C[1] + BOWL_R[1] * f * Math.sin(t)];
+  const fx = (n) => n.toFixed(2);
+  // Colore dell'ingrediente schiarito, per il "letto" del settore (pieno, così non dipende dalla base sotto)
+  function tint(hex, k) {
+    const v = parseInt(hex.slice(1), 16), mix = (c) => Math.round(c + (255 - c) * k);
+    return "#" + [v >> 16, (v >> 8) & 255, v & 255].map(c => mix(c).toString(16).padStart(2, "0")).join("");
+  }
 
-  function bowlPiece(group, item, x, y) {
+  // Spicchio di ellisse tra gli angoli t1 e t2, dal raggio fi al raggio fo
+  function bowlWedge(t1, t2, fi, fo) {
+    const pts = [];
+    for (let k = 0; k <= 8; k++) pts.push(ellPt(t1 + (t2 - t1) * k / 8, fo));
+    for (let k = 8; k >= 0; k--) pts.push(ellPt(t1 + (t2 - t1) * k / 8, fi));
+    return "M" + pts.map(p => fx(p[0]) + " " + fx(p[1])).join("L") + "Z";
+  }
+
+  // Un gruppetto ordinato di pezzi per ingrediente, disegnato attorno a (0,0)
+  function bowlPiece(group, item) {
     const c = BOWL_COLORS[item] || "#c9c2b3";
-    const rot = ((item.length * 37) % 50) - 25;
-    let shape;
-    if (item === "Uovo") {
-      shape = svg("g", null, svg("ellipse", { cx: 0, cy: 0, rx: 6.5, ry: 5, fill: "#fff", class: "edge" }),
-                             svg("circle", { cx: 0.6, cy: -0.4, r: 2.6, fill: "#f6b428" }));
-    } else if (group === "protein") {
-      shape = svg("g", { transform: `rotate(${rot})` },
-        svg("rect", { x: -7, y: -4.5, width: 14, height: 9, rx: 2.6, fill: c, class: "edge" }),
-        svg("rect", { x: -5, y: -3.2, width: 7, height: 1.6, rx: 0.8, fill: "#fff", opacity: 0.35 }));
+    const kind = BOWL_SHAPE[item] || (group === "protein" ? "cubes" : "dots");
+    const g = svg("g", { class: "bowl-item drop" });
+    const E = (tag, attrs) => g.append(svg(tag, Object.assign({ class: "edge" }, attrs)));
+    if (kind === "cubes") {
+      for (const [x, y] of [[-2.1, -1.5], [2.1, -1.5], [-2.1, 1.7], [2.1, 1.7]])
+        E("rect", { x: x - 1.8, y: y - 1.4, width: 3.6, height: 2.8, rx: 0.7, fill: c });
+    } else if (kind === "blob") {
+      E("ellipse", { cx: -1.6, cy: 0.2, rx: 2.6, ry: 1.8, fill: c }); E("ellipse", { cx: 1.8, cy: -0.4, rx: 2.4, ry: 1.7, fill: c });
+    } else if (kind === "balls") {
+      for (const [x, y] of [[-2.4, -1.2], [1.2, -1.4], [-0.6, 1.5], [2.8, 1.3]]) E("circle", { cx: x, cy: y, r: 1.55, fill: c });
+    } else if (kind === "halves") {
+      for (const [x, y] of [[-2.6, -1], [1, -1.3], [-0.9, 1.6], [2.8, 1.4]]) {
+        E("circle", { cx: x, cy: y, r: 1.55, fill: c });
+        g.append(svg("circle", { cx: x, cy: y, r: 0.75, fill: "#f7b2a6", opacity: 0.85 }));
+      }
+    } else if (kind === "slices") {
+      for (const x of [-3, -1, 1, 3]) E("ellipse", { cx: x, cy: 0, rx: 0.95, ry: 2.9, fill: c, transform: `rotate(18 ${x} 0)` });
+    } else if (kind === "sticks") {
+      for (const [x, y] of [[0, -1.8], [0.5, 0], [0, 1.8]]) E("rect", { x: x - 3.6, y: y - 0.5, width: 7.2, height: 1, rx: 0.5, fill: c });
+    } else if (kind === "egg") {
+      for (const x of [-2.2, 2.2]) { E("ellipse", { cx: x, cy: 0, rx: 2.1, ry: 2.6, fill: "#fff" }); g.append(svg("circle", { cx: x, cy: 0.2, r: 1.1, fill: "#f6b428" })); }
     } else {
-      shape = svg("g", { transform: `rotate(${rot})` },
-        svg("circle", { cx: -4, cy: 1.2, r: 3.3, fill: c, class: "edge" }),
-        svg("circle", { cx: 0.2, cy: -2, r: 3.3, fill: c, class: "edge" }),
-        svg("circle", { cx: 4.2, cy: 1.4, r: 3.3, fill: c, class: "edge" }));
+      for (const [x, y] of [[-2.6, -1.3], [0, -1.3], [2.6, -1.3], [-1.3, 1.1], [1.3, 1.1], [-3.9, 1.1], [3.9, 1.1]])
+        E("circle", { cx: x, cy: y, r: 1.05, fill: c });
     }
-    return svg("g", { transform: `translate(${x} ${y})` }, svg("g", { class: "bowl-item drop" }, shape));
+    return svg("g", { class: "bowl-slot" }, g);
   }
 
   function bowlLeave(el) {
@@ -690,46 +725,56 @@
   }
 
   function renderBowl() {
-    const base = $("bowlBase");
-    if (!base) return;
+    const baseG = $("bowlBase");
+    if (!baseG) return;
     const sel = state.poke.selected;
-    base.classList.toggle("is-empty", sel.base.length === 0);
-    if (sel.base.length) base.style.fill = BOWL_COLORS[sel.base[0]] || "#f6f2e8";
 
-    // Proteine e veggy: un pezzo per ingrediente, nel primo posto libero
+    // Basi: uno spicchio verticale per base (es. metà riso sushi e metà riso venere)
+    baseG.classList.toggle("is-empty", sel.base.length === 0);
+    for (const [k, el] of bowlState.bases) if (!sel.base.includes(k)) { el.remove(); bowlState.bases.delete(k); }
+    const nb = sel.base.length, x0 = BOWL_C[0] - BOWL_R[0], w = (BOWL_R[0] * 2) / Math.max(1, nb);
+    sel.base.forEach((k, i) => {
+      let el = bowlState.bases.get(k);
+      if (!el) { el = svg("rect", { y: BOWL_C[1] - BOWL_R[1], height: BOWL_R[1] * 2 }); bowlState.bases.set(k, el); baseG.append(el); }
+      el.setAttribute("x", fx(x0 + i * w)); el.setAttribute("width", fx(w + (i < nb - 1 ? 0.3 : 0)));
+      el.setAttribute("fill", BOWL_COLORS[k] || "#f6f2e8");
+    });
+
+    // Proteine e veggy: ognuno nel suo settore, a partire dal davanti; i settori si ridistribuiscono quando cambia il numero
     const wanted = [...sel.protein.map(i => "protein|" + i), ...sel.veggy.map(i => "veggy|" + i)];
     for (const [key, el] of bowlState.pieces) if (!wanted.includes(key)) { bowlLeave(el); bowlState.pieces.delete(key); }
-    const used = new Set([...bowlState.pieces.values()].map(el => el.dataset.slot));
-    wanted.forEach(key => {
-      if (bowlState.pieces.has(key)) return;
-      let slot = 0;
-      while (used.has(String(slot)) && slot < BOWL_SLOTS.length * 3) slot++;
-      used.add(String(slot));
-      const [x, y] = BOWL_SLOTS[slot % BOWL_SLOTS.length];
-      const shift = Math.floor(slot / BOWL_SLOTS.length) * 3;
+    for (const [key, el] of bowlState.beds) if (!wanted.includes(key)) { el.style.opacity = "0"; setTimeout(() => el.remove(), 400); bowlState.beds.delete(key); }
+    const n = wanted.length, step = (Math.PI * 2) / Math.max(1, n), scale = 1.65 * (n <= 6 ? 1 : Math.max(0.62, 6.5 / n));
+    wanted.forEach((key, i) => {
       const [group, item] = key.split("|");
-      const el = bowlPiece(group, item, x + shift, y - shift / 2);
-      el.dataset.slot = String(slot);
-      bowlState.pieces.set(key, el);
-      $("bowlPieces").append(el);
+      const t = Math.PI / 2 + i * step;                        // si parte dal davanti della ciotola
+      let bed = bowlState.beds.get(key);
+      if (!bed) { bed = svg("path", { class: "bowl-bed", fill: tint(BOWL_COLORS[item] || "#c9c2b3", 0.55) }); bowlState.beds.set(key, bed); $("bowlBeds").append(bed); }
+      bed.setAttribute("d", n === 1 ? bowlWedge(t - 0.9, t + 0.9, 0.46, 1.05) : bowlWedge(t - step / 2 + 0.022, t + step / 2 - 0.022, 0.46, 1.05));
+      let el = bowlState.pieces.get(key);
+      if (!el) { el = bowlPiece(group, item); bowlState.pieces.set(key, el); $("bowlPieces").append(el); }
+      const [px, py] = ellPt(t, 0.74);
+      const persp = 0.8 + 0.2 * Math.sin(t);                  // i pezzi dietro un filo più piccoli
+      el.style.transform = `translate(${fx(px)}px, ${fx(py)}px) scale(${fx(scale * persp)})`;
     });
 
-    // Salse: un filo che si disegna sopra la poké
-    syncBowlGroup(bowlState.sauces, sel.salsa.slice(), $("bowlSauce"), (item, i) => {
-      const dy = (i % 3) * 4 - 2;
-      return svg("path", {
-        class: "bowl-sauce", pathLength: 100, stroke: BOWL_COLORS[item] || "#e7d68a",
-        d: `M24 ${40 + dy} q8 -9 16 -2 t16 -3 t16 2 t16 -4 t12 7`
-      });
+    // Salse: fili ondulati regolari al centro, uno sotto l'altro
+    syncBowlGroup(bowlState.sauces, sel.salsa.slice(), $("bowlSauce"), (item) => svg("path", {
+      class: "bowl-sauce", pathLength: 100, stroke: BOWL_COLORS[item] || "#e7d68a"
+    }));
+    sel.salsa.forEach((item, i) => {
+      const el = bowlState.sauces.get(item), m = sel.salsa.length, y = BOWL_C[1] + (i - (m - 1) / 2) * 3.4;
+      if (el) el.setAttribute("d", `M41 ${fx(y)} q2.4 -2.2 4.8 0 t4.8 0 t4.8 0 t4.8 0 t4.8 0 t4.8 0 t4.8 0 t4.8 0`);
     });
 
-    // Topping: piccoli puntini sparsi
+    // Topping: puntini disposti in cerchi regolari al centro
     syncBowlGroup(bowlState.tops, sel.topping.slice(), $("bowlTopping"), (item, i) => {
       const g = svg("g", { class: "bowl-item drop" });
-      for (let k = 0; k < 7; k++) {
-        const a = (k * 2.4 + i * 1.3), r = 8 + ((k * 7 + i * 5) % 30);
-        g.append(svg("circle", { cx: (60 + Math.cos(a) * r).toFixed(1), cy: (34 + Math.sin(a) * r * 0.28).toFixed(1),
-          r: 1.15, fill: BOWL_COLORS[item] || "#f4ecd4", class: "edge" }));
+      const r = 4 + i * 4.2, cnt = 6 + i * 3;
+      for (let k = 0; k < cnt; k++) {
+        const a = k * (Math.PI * 2 / cnt) + i * 0.35;
+        g.append(svg("circle", { cx: fx(BOWL_C[0] + Math.cos(a) * r * 1.6), cy: fx(BOWL_C[1] + Math.sin(a) * r * 0.62),
+          r: 0.85, fill: BOWL_COLORS[item] || "#f4ecd4", class: "edge" }));
       }
       return svg("g", null, g);
     });

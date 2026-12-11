@@ -1068,17 +1068,21 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
    --------------------------------------------------------------------- */
 .bowl-row { display: flex; align-items: center; gap: 14px; margin: -2px 0 14px; }
 .bowl-row .step-intro { margin: 0; flex: 1; }
-.poke-bowl { flex: 0 0 auto; width: 126px; height: auto; overflow: visible; }
+.poke-bowl { flex: 0 0 auto; width: 138px; height: auto; overflow: visible; }
 .bowl-shadow { fill: rgba(31, 36, 33, 0.09); }
 .bowl-inner { fill: var(--bowl-inner); }
+.bowl-rim { fill: var(--bowl); stroke: var(--bowl-edge); stroke-width: 1; }
 .bowl-body { fill: var(--bowl); stroke: var(--bowl-edge); stroke-width: 1; }
 .bowl-shine { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 2.4; stroke-linecap: round; }
 .bowl-base {
-  stroke: rgba(0, 0, 0, 0.07); stroke-width: 0.6;
-  transform-box: fill-box; transform-origin: 50% 100%;
-  transition: transform 0.5s var(--spring, var(--ease)), fill 0.4s ease;
+  transform-box: view-box; transform-origin: 60px 38px;
+  transition: transform 0.5s var(--spring, var(--ease)), opacity 0.35s ease;
 }
-.bowl-base.is-empty { transform: scaleY(0); }
+.bowl-base.is-empty { transform: scale(0.2); opacity: 0; }
+.bowl-base rect { transition: x 0.45s var(--ease), width 0.45s var(--ease), fill 0.4s ease; }
+.bowl-bed { transition: opacity 0.4s ease; animation: bed-in 0.45s ease both; }
+.bowl-slot { transition: transform 0.5s var(--spring, var(--ease)); }
+.bowl-tops { transform-box: view-box; }
 .bowl-item { transform-box: fill-box; transform-origin: 50% 100%; }
 .bowl-item .edge { stroke: rgba(0, 0, 0, 0.13); stroke-width: 0.5; }
 .bowl-item.drop { animation: bowl-drop 0.55s var(--spring, var(--ease)) both; }
@@ -1093,6 +1097,7 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
   to { transform: none; opacity: 1; }
 }
 @keyframes bowl-leave { to { transform: translateY(-6px) scale(0.5); opacity: 0; } }
+@keyframes bed-in { from { opacity: 0; } }
 @keyframes sauce-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 
 /* ---------------------------------------------------------------------

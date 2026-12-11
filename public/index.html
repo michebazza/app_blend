@@ -182,14 +182,21 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
           <div class="bowl-row">
             <!-- La ciotola si riempie con gli ingredienti scelti (solo decorativa) -->
             <svg class="poke-bowl" id="pokeBowl" viewBox="0 0 120 92" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="bowlClip"><ellipse cx="60" cy="38" rx="47" ry="21"></ellipse></clipPath>
+              </defs>
               <ellipse class="bowl-shadow" cx="60" cy="87" rx="40" ry="3.5"></ellipse>
-              <ellipse class="bowl-inner" cx="60" cy="44" rx="50" ry="12"></ellipse>
-              <path class="bowl-base is-empty" id="bowlBase" d="M13 46 C20 29 42 21 60 21 C78 21 100 29 107 46 Z"></path>
-              <g id="bowlPieces"></g>
-              <g id="bowlSauce"></g>
-              <g id="bowlTopping"></g>
-              <path class="bowl-body" d="M10 44 A50 12 0 0 0 110 44 C108 68 88 84 60 84 C32 84 12 68 10 44 Z"></path>
-              <path class="bowl-shine" d="M22 56 C27 67 36 74 46 78"></path>
+              <path class="bowl-body" d="M7 38 C8 64 30 82 60 82 C90 82 112 64 113 38 Z"></path>
+              <path class="bowl-shine" d="M18 52 C23 64 33 72 44 76"></path>
+              <ellipse class="bowl-rim" cx="60" cy="38" rx="53" ry="25"></ellipse>
+              <ellipse class="bowl-inner" cx="60" cy="38" rx="47" ry="21"></ellipse>
+              <g clip-path="url(#bowlClip)">
+                <g class="bowl-base is-empty" id="bowlBase"></g>
+                <g id="bowlBeds"></g>
+                <g id="bowlPieces"></g>
+                <g id="bowlSauce"></g>
+                <g id="bowlTopping"></g>
+              </g>
             </svg>
             <p class="step-intro" id="builderIntro"></p>
           </div>

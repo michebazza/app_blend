@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.8 – 11 dicembre 2026
+- Poké disegnata vista dall'alto e in ordine: ogni proteina e veggy nel suo spicchio attorno al bordo, salse a filo regolare e topping in cerchio al centro.
+- Con più basi la ciotola si divide: per esempio metà riso sushi (bianco) e metà riso venere (nero).
+
 ## 1.7.5 – 11 dicembre 2026
 - "Riordina": l'ultimo ordine viene ricordato appena si apre WhatsApp, non più solo dopo aver premuto "Sì, l'ho inviato". Il riquadro si nasconde se il carrello contiene già proprio quell'ordine, così non si raddoppia.
 
