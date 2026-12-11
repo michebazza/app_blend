@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.7.3";
+  const APP_VERSION = "1.7.4";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -271,13 +271,13 @@
     LU: "Lupini", M: "Molluschi" };
   const AL_SHORT = { "Cereali contenenti glutine": "Glutine", "Semi di sesamo": "Sesamo", "Anidride solforosa e solfiti": "Solfiti" };
   const MENU_INFO = {
-    "Manushi": "G L F S C SO M",
-    "Venerade": "G L F P S C SE SN SS M",
+    "Manushi": "G L F P S C SO M",
+    "Venerade": "G L F U P S C SE SN SS M",
     "Elicous": "G F U P S SN SS SO",
-    "Insaladario": "G L P S SE SN SS",
+    "Insaladario": "G L U P S SE SN SS",
     "Vellutata di patate e porri": "L",
-    "Salmon Lebon": "G U P SN SS",
-    "Ton Cruise": "L F P A S",
+    "Salmon Lebon": "G U P S SN SS",
+    "Ton Cruise": "G L F U P A S",
     "Focaccine mignon": "G L F U A S SE SN SS LU",
     "Mini panini colorati": "G L F U P S SN SS",
     "Toast classico": "G L",

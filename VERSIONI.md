@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.7.4 – 11 dicembre 2026
+- Allergeni corretti: Manushi + pesce; Venerade + uova; Insaladario + uova; Salmon Lebon + soia; Ton Cruise + glutine e uova.
+
 ## 1.7.3 – 11 dicembre 2026
 - Il Vellutonio è sostituito dalla Vellutata di patate e porri con Philadelphia e bacon (13,00 €). Allergeni: latte.
 
