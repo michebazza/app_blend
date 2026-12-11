@@ -111,8 +111,8 @@ export const MENU_SECTIONS = [
         ],
         options: [
         { name: "Classico", price: 1.70 },
-        { name: "D'orzo", price: 1.90 },
-        { name: "Al ginseng", price: 1.90 },
+        { name: "D'orzo", price: 1.80 },
+        { name: "Al ginseng", price: 1.80 },
         { name: "Freddo", price: 2.50, desc: "Caffè freddo con crema di latte montato a freddo." }
       ]},
       { name: "Latte e caffè", desc: "Per chi lo vuole più lungo.", options: [

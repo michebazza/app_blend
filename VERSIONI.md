@@ -3,8 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.7.1 – 11 dicembre 2026
+- Cappuccino d'orzo e al ginseng di nuovo a 1,80 €.
+
 ## 1.7 – 11 dicembre 2026
-- Cappuccino combinabile: latte (normale, senza lattosio +0,10 €, soia +0,10 €), formato (normale, XL +0,90 €) e sciroppo (+0,60 €), anche tutti insieme. Varianti base: classico 1,70 €, orzo e ginseng 1,90 €, freddo 2,50 €.
+- Cappuccino combinabile: latte (normale, senza lattosio +0,10 €, soia +0,10 €), formato (normale, XL +0,90 €) e sciroppo (+0,60 €), anche tutti insieme. Varianti base: classico 1,70 €, orzo e ginseng 1,90 € (corretto a 1,80 € nella 1.7.1), freddo 2,50 €.
 - Latte senza lattosio o di soia (+0,10 €) anche su macchiato, macchiatone, latte macchiato e caffè e latte.
 - Gestione: si possono segnare come esauriti anche latte di soia, senza lattosio, formato XL e i singoli sciroppi.
 - Corretto un errore che poteva bloccare la scelta degli ingredienti della poké dopo aver aperto un prodotto con scelte.

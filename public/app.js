@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.7";
+  const APP_VERSION = "1.7.1";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -196,8 +196,8 @@
         ],
         options: [
         { name: "Classico", price: 1.70 },
-        { name: "D'orzo", price: 1.90 },
-        { name: "Al ginseng", price: 1.90 },
+        { name: "D'orzo", price: 1.80 },
+        { name: "Al ginseng", price: 1.80 },
         { name: "Freddo", price: 2.50, desc: "Caffè freddo con crema di latte montato a freddo." }
       ]},
       { name: "Latte e caffè", desc: "Per chi lo vuole più lungo.", options: [
