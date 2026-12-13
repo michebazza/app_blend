@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.8.1";
+  const APP_VERSION = "1.8.2";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -698,7 +698,7 @@
       const h = top.offsetHeight;
       document.documentElement.style.setProperty("--sticky-h", h + "px");
       if (io) io.disconnect();
-      io = new IntersectionObserver(([e]) => row.classList.toggle("is-stuck", !e.isIntersecting && e.boundingClientRect.top < h + 10),
+      io = new IntersectionObserver(([e]) => row.classList.toggle("is-stuck", row.classList.contains("can-stick") && !e.isIntersecting && e.boundingClientRect.top < h + 10),
         { rootMargin: `-${h + 7}px 0px 0px 0px` });
       io.observe(sentinel);
     };
@@ -711,13 +711,23 @@
     if (!base) return;
     const sel = state.poke.selected;
     base.classList.toggle("is-empty", sel.base.length === 0);
+    const row = $("bowlRow");
+    if (row) {
+      row.classList.toggle("can-stick", sel.base.length > 0);
+      const sen = $("bowlSentinel"), h = $("stickyTop") ? $("stickyTop").offsetHeight : 0;
+      row.classList.toggle("is-stuck", sel.base.length > 0 && !!sen && sen.getBoundingClientRect().top < h + 7);
+    }
     // Più basi: la base si divide in parti uguali (es. metà riso sushi e metà riso venere)
     const parts = $("bowlBaseParts");
     for (const [k, el] of bowlState.bases) if (!sel.base.includes(k)) { el.remove(); bowlState.bases.delete(k); }
     const nb = sel.base.length, w = 94 / Math.max(1, nb);
     sel.base.forEach((k, i) => {
       let el = bowlState.bases.get(k);
-      if (!el) { el = svg("rect", { y: 20, height: 27 }); bowlState.bases.set(k, el); parts.append(el); }
+      if (!el) {
+        el = svg("rect", { y: 20, height: 27 });
+        if (bowlState.bases.size) el.classList.add("rise");   // la prima base usa la comparsa della ciotola
+        bowlState.bases.set(k, el); parts.append(el);
+      }
       el.setAttribute("x", (13 + i * w).toFixed(2));
       el.setAttribute("width", (w + (i < nb - 1 ? 0.3 : 0)).toFixed(2));
       el.setAttribute("fill", BOWL_COLORS[k] || "#f6f2e8");

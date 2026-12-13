@@ -1071,11 +1071,12 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 .bowl-sentinel { height: 1px; margin-bottom: -1px; }
 .bowl-row {
   display: flex; align-items: center; gap: 14px;
-  position: sticky; top: calc(var(--sticky-h, 110px) + 6px); z-index: 6;
+  position: relative; top: calc(var(--sticky-h, 110px) + 6px); z-index: 6;
   margin: -2px -10px 14px; padding: 6px 10px;
   background: var(--surface); border: 1.5px solid transparent; border-radius: 18px;
   transition: box-shadow 0.35s ease, border-color 0.35s ease;
 }
+.bowl-row.can-stick { position: sticky; }   /* segue lo scorrimento solo dopo aver scelto la base */
 .bowl-row.is-stuck { box-shadow: 0 14px 30px rgba(31, 36, 33, 0.16); border-color: var(--soft-border); }
 .bowl-live { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .bowl-live span { font-size: 0.8rem; color: var(--muted); }
@@ -1091,7 +1092,10 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
   transition: transform 0.5s var(--spring, var(--ease));
 }
 .bowl-base-edge { fill: none; stroke: rgba(0, 0, 0, 0.07); stroke-width: 0.6; }
-.bowl-base rect { transition: x 0.45s var(--ease), width 0.45s var(--ease), fill 0.4s ease; }
+.bowl-base rect { transition: fill 0.4s ease; }
+/* Base aggiunta quando ce n'è già una: sale dal basso con lo stesso rimbalzo della prima, solo nella sua parte */
+.bowl-base rect.rise { transform-box: fill-box; transform-origin: 50% 100%; animation: base-rise 0.5s var(--spring, var(--ease)) both; }
+@keyframes base-rise { from { transform: scaleY(0); } to { transform: none; } }
 .bowl-base.is-empty { transform: scaleY(0); }
 .bowl-item { transform-box: fill-box; transform-origin: 50% 100%; }
 .bowl-item .edge { stroke: rgba(0, 0, 0, 0.13); stroke-width: 0.5; }

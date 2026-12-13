@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.8.2 – 14 dicembre 2026
+- La ciotola segue lo scorrimento solo dopo aver scelto la base.
+- La seconda base (e la terza) compare con la stessa animazione della prima: sale dal basso con il rimbalzo, ma solo nella sua parte di ciotola.
+
 ## 1.8.1 – 13 dicembre 2026
 - Tornata la ciotola vista di lato (quella di prima), ma con la base divisa: per esempio metà riso sushi e metà riso venere.
 - Mentre si scorrono gli ingredienti la ciotola resta agganciata in alto, con accanto il prezzo e il numero di ingredienti, come la scheda del cappuccino.
