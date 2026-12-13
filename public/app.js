@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.8.3";
+  const APP_VERSION = "1.8.4";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -650,7 +650,7 @@
   // Posti sulla poké per proteine e veggy, dal centro verso i bordi
   const BOWL_SLOTS = [[60, 30], [44, 33], [76, 33], [52, 39], [68, 39], [32, 39], [88, 39],
                       [60, 25.5], [40, 42], [80, 42], [24, 43.5], [96, 43.5], [60, 43]];
-  const bowlState = { pieces: new Map(), sauces: new Map(), tops: new Map(), bases: new Map() };
+  const bowlState = { pieces: new Map(), sauces: new Map(), tops: new Map(), bases: new Map(), leaving: new Map(), baseOrder: [] };
 
   function bowlPiece(group, item, x, y) {
     const c = BOWL_COLORS[item] || "#c9c2b3";
@@ -706,32 +706,62 @@
     if ("ResizeObserver" in window) new ResizeObserver(watch).observe(top);
   }
 
+  // Basi: ognuna è una collinetta con la sua parte di ciotola (metà, un terzo...).
+  // Tutte compaiono con la stessa animazione; quando si toglie, la base scende piano e poi le altre si allargano.
+  const BASE_FALL_MS = 750;
+  const MOUND = "M13 46 C20 29 42 21 60 21 C78 21 100 29 107 46 Z";
+  function layoutBases() {
+    const order = bowlState.baseOrder, n = order.length, w = 94 / Math.max(1, n);
+    order.forEach((k, i) => {
+      const p = bowlState.bases.get(k) || bowlState.leaving.get(k);
+      if (!p) return;
+      p.rect.setAttribute("x", (13 + i * w).toFixed(2));
+      p.rect.setAttribute("width", (w + (i < n - 1 ? 0.3 : 0)).toFixed(2));
+    });
+  }
+  function syncBases(wanted) {
+    const host = $("bowlBase");
+    for (const [k, p] of bowlState.bases) {
+      if (wanted.includes(k)) continue;
+      bowlState.bases.delete(k);
+      bowlState.leaving.set(k, p);
+      p.el.classList.remove("rise");
+      p.el.classList.add("fall");
+      p.timer = setTimeout(() => {
+        p.el.remove();
+        bowlState.leaving.delete(k);
+        bowlState.baseOrder = bowlState.baseOrder.filter(x => x !== k);
+        host.classList.add("widen");                 // chi resta si allarga dolcemente
+        layoutBases();
+        setTimeout(() => host.classList.remove("widen"), 500);
+      }, BASE_FALL_MS);
+    }
+    wanted.forEach(k => {
+      if (bowlState.bases.has(k)) return;
+      const old = bowlState.leaving.get(k);           // riselezionata mentre scendeva: si riparte da capo
+      if (old) { clearTimeout(old.timer); old.el.remove(); bowlState.leaving.delete(k); bowlState.baseOrder = bowlState.baseOrder.filter(x => x !== k); }
+      const rect = svg("rect", { y: 20, height: 27, fill: BOWL_COLORS[k] || "#f6f2e8" });
+      const edge = svg("path", { class: "bowl-base-edge", d: MOUND });
+      const el = svg("g", { class: "bowl-part rise" }, svg("g", { "clip-path": "url(#bowlBaseClip)" }, rect, edge));
+      bowlState.bases.set(k, { el, rect });
+      bowlState.baseOrder.push(k);
+      host.append(el);
+    });
+    host.classList.remove("widen");                   // all'aggiunta le altre basi si stringono subito, senza scivolare
+    layoutBases();
+  }
+
   function renderBowl() {
     const base = $("bowlBase");
     if (!base) return;
     const sel = state.poke.selected;
-    base.classList.toggle("is-empty", sel.base.length === 0);
     const row = $("bowlRow");
     if (row) {
       row.classList.toggle("can-stick", sel.base.length > 0);
       const sen = $("bowlSentinel"), h = $("stickyTop") ? $("stickyTop").offsetHeight : 0;
       row.classList.toggle("is-stuck", sel.base.length > 0 && !!sen && sen.getBoundingClientRect().top < h + 7);
     }
-    // Più basi: la base si divide in parti uguali (es. metà riso sushi e metà riso venere)
-    const parts = $("bowlBaseParts");
-    for (const [k, el] of bowlState.bases) if (!sel.base.includes(k)) { el.remove(); bowlState.bases.delete(k); }
-    const nb = sel.base.length, w = 94 / Math.max(1, nb);
-    sel.base.forEach((k, i) => {
-      let el = bowlState.bases.get(k);
-      if (!el) {
-        el = svg("rect", { y: 20, height: 27 });
-        if (bowlState.bases.size) el.classList.add("rise");   // la prima base usa la comparsa della ciotola
-        bowlState.bases.set(k, el); parts.append(el);
-      }
-      el.setAttribute("x", (13 + i * w).toFixed(2));
-      el.setAttribute("width", (w + (i < nb - 1 ? 0.3 : 0)).toFixed(2));
-      el.setAttribute("fill", BOWL_COLORS[k] || "#f6f2e8");
-    });
+    syncBases(sel.base);
 
     // Proteine e veggy: un pezzo per ingrediente, nel primo posto libero
     const wanted = [...sel.protein.map(i => "protein|" + i), ...sel.veggy.map(i => "veggy|" + i)];

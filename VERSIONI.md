@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.8.4 – 14 dicembre 2026
+- Ogni base della poké è una "collinetta" a sé: la seconda (e la terza) sale con la stessa identica animazione della prima, solo sulla sua parte di ciotola.
+- Quando si toglie una base scende piano (0,75 secondi), poi le basi rimaste si allargano dolcemente.
+
 ## 1.8.3 – 14 dicembre 2026
 - Corretto: prima di scegliere la base la ciotola risultava spostata in basso e copriva i pulsanti degli ingredienti.
 

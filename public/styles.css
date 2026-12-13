@@ -1087,16 +1087,15 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 .bowl-inner { fill: var(--bowl-inner); }
 .bowl-body { fill: var(--bowl); stroke: var(--bowl-edge); stroke-width: 1; }
 .bowl-shine { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 2.4; stroke-linecap: round; }
-.bowl-base {
-  transform-box: fill-box; transform-origin: 50% 100%;
-  transition: transform 0.5s var(--spring, var(--ease));
-}
+/* Ogni base sale dal basso con il rimbalzo (identica per la prima e per le altre) e scende piano quando si toglie */
+.bowl-part { transform-box: fill-box; transform-origin: 50% 100%; }
+.bowl-part.rise { animation: base-rise 0.5s var(--spring, var(--ease)) both; }
+.bowl-part.fall { animation: base-fall 0.75s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+.bowl-part rect { transition: fill 0.4s ease; }
+#bowlBase.widen .bowl-part rect { transition: x 0.45s var(--ease), width 0.45s var(--ease), fill 0.4s ease; }
 .bowl-base-edge { fill: none; stroke: rgba(0, 0, 0, 0.07); stroke-width: 0.6; }
-.bowl-base rect { transition: fill 0.4s ease; }
-/* Base aggiunta quando ce n'è già una: sale dal basso con lo stesso rimbalzo della prima, solo nella sua parte */
-.bowl-base rect.rise { transform-box: fill-box; transform-origin: 50% 100%; animation: base-rise 0.5s var(--spring, var(--ease)) both; }
 @keyframes base-rise { from { transform: scaleY(0); } to { transform: none; } }
-.bowl-base.is-empty { transform: scaleY(0); }
+@keyframes base-fall { from { transform: none; } to { transform: scaleY(0); } }
 .bowl-item { transform-box: fill-box; transform-origin: 50% 100%; }
 .bowl-item .edge { stroke: rgba(0, 0, 0, 0.13); stroke-width: 0.5; }
 .bowl-item.drop { animation: bowl-drop 0.55s var(--spring, var(--ease)) both; }

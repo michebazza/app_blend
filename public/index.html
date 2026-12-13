@@ -187,10 +187,8 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
               <ellipse class="bowl-shadow" cx="60" cy="87" rx="40" ry="3.5"></ellipse>
               <ellipse class="bowl-inner" cx="60" cy="44" rx="50" ry="12"></ellipse>
               <defs><clipPath id="bowlBaseClip"><path d="M13 46 C20 29 42 21 60 21 C78 21 100 29 107 46 Z"></path></clipPath></defs>
-              <g class="bowl-base is-empty" id="bowlBase">
-                <g id="bowlBaseParts" clip-path="url(#bowlBaseClip)"></g>
-                <path class="bowl-base-edge" d="M13 46 C20 29 42 21 60 21 C78 21 100 29 107 46 Z"></path>
-              </g>
+              <!-- Ogni base è una "collinetta" a sé che sale dal basso; con più basi ognuna occupa la sua parte -->
+              <g class="bowl-base" id="bowlBase"></g>
               <g id="bowlPieces"></g>
               <g id="bowlSauce"></g>
               <g id="bowlTopping"></g>
