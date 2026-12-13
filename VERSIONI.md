@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.8.3 – 14 dicembre 2026
+- Corretto: prima di scegliere la base la ciotola risultava spostata in basso e copriva i pulsanti degli ingredienti.
+
 ## 1.8.2 – 14 dicembre 2026
 - La ciotola segue lo scorrimento solo dopo aver scelto la base.
 - La seconda base (e la terza) compare con la stessa animazione della prima: sale dal basso con il rimbalzo, ma solo nella sua parte di ciotola.
