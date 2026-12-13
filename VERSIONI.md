@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.8.1 – 13 dicembre 2026
+- Tornata la ciotola vista di lato (quella di prima), ma con la base divisa: per esempio metà riso sushi e metà riso venere.
+- Mentre si scorrono gli ingredienti la ciotola resta agganciata in alto, con accanto il prezzo e il numero di ingredienti, come la scheda del cappuccino.
+
 ## 1.8 – 11 dicembre 2026
 - Poké disegnata vista dall'alto e in ordine: ogni proteina e veggy nel suo spicchio attorno al bordo, salse a filo regolare e topping in cerchio al centro.
 - Con più basi la ciotola si divide: per esempio metà riso sushi (bianco) e metà riso venere (nero).
