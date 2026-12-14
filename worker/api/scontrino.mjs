@@ -1,0 +1,233 @@
+// Scontrino da stampare (carta termica 80 mm).
+// 1) POST /api/scontrino: al momento dell'invio la pagina manda qui l'ordine. Il server ricalcola
+//    prezzi e totale dal listino e conserva lo scontrino per 48 ore sotto un codice segreto.
+// 2) GET /scontrino/<codice>: il link in fondo al messaggio WhatsApp apre il PDF pronto da stampare.
+// Il codice segreto lo crea il telefono del cliente (20 caratteri casuali): così il link è già nel
+// messaggio senza far aspettare il cliente. Un codice già usato non si può sovrascrivere.
+import { priceOrder } from "../lib/prezzi.mjs";
+import { json, fromOwnSite, has, ENV } from "../lib/sicurezza.mjs";
+import { receiptPdf } from "../lib/scontrino-pdf.mjs";
+
+export const TOKEN = /^[a-km-np-z2-9]{20}$/;
+const CODE = /^BL\d{4}-\d{4}-[A-Z0-9]{3,6}$/;
+const TTL_SECONDS = 48 * 3600;
+const MAX_BODY = 60000;
+const KEY = (t) => "scontrino:" + t;
+const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio" };
+const POKE_KEYS = [["base", "BASI"], ["veggy", "VEGGY"], ["protein", "PROTEINE"], ["condimento", "CONDIMENTI"], ["salsa", "SALSE"], ["topping", "TOPPING"]];
+
+const round2 = (n) => Math.round(n * 100) / 100;
+const eur = (n) => round2(n).toFixed(2).replace(".", ",");
+
+// Testo del cliente: niente caratteri di controllo o invisibili, spazi compattati, lunghezza massima
+function plain(s, max) {
+  return String(typeof s === "string" ? s : "")
+    .normalize("NFC")
+    .replace(/[\u0000-\u001F\u007F-\u009F­​-‏‪-‮⁠-⁩﻿]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+function nowRome() {
+  return new Intl.DateTimeFormat("it-IT", {
+    timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).format(new Date()).replace(",", "");
+}
+
+// Se il listino non torna (pagina vecchia o carrello strano) lo scontrino si stampa lo stesso,
+// con i prezzi visti dal cliente e un avviso ben visibile.
+function itemsAsSent(cart) {
+  if (!Array.isArray(cart)) return [];
+  return cart.slice(0, 60).filter(it => it && typeof it === "object").map(it => {
+    const qty = Number.isInteger(it.qty) && it.qty > 0 && it.qty <= 50 ? it.qty : 1;
+    const unit = Number.isFinite(it.unit) && it.unit >= 0 && it.unit < 1000 ? round2(it.unit) : 0;
+    const list = (a) => (Array.isArray(a) ? a.slice(0, 30).map(x => plain(x, 50)).filter(Boolean) : []);
+    if (it.type === "poke") {
+      const sel = it.selected && typeof it.selected === "object" ? it.selected : {};
+      return {
+        qty, unit, title: `Poké personalizzata (${plain(it.size, 12)})`,
+        rows: [{ label: "Posate", value: plain(it.cutlery, 20) }],
+        groups: POKE_KEYS.map(([k, head]) => ({ head, items: list(sel[k]) })).filter(g => g.items.length)
+      };
+    }
+    const rows = [];
+    if (plain(it.choice, 50)) rows.push({ label: "Scelta", value: plain(it.choice, 50) });
+    if (list(it.extras).length) rows.push({ label: "Varianti", value: list(it.extras).join(", ") });
+    if (list(it.removed).length) rows.push({ label: "Senza", value: list(it.removed).join(", ") });
+    if (list(it.added).length) rows.push({ label: "Aggiunte", value: list(it.added).join(", ") });
+    const opt = plain(it.option, 50);
+    return { qty, unit, title: plain(it.name, 70) + (opt ? " · " + opt : ""), rows, groups: [] };
+  });
+}
+
+export async function salvaScontrino(req) {
+  if (req.method !== "POST") return json({ error: "Metodo non consentito." }, 405);
+  if (!fromOwnSite(req)) return json({ error: "Richiesta non consentita." }, 403);
+  if (!(req.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) return json({ error: "Formato non valido." }, 415);
+  if (Number(req.headers.get("content-length") || 0) > MAX_BODY) return json({ error: "Richiesta troppo grande." }, 413);
+  if (!ENV.KV) return json({ error: "Archivio non collegato." }, 503);
+
+  let body;
+  try {
+    const text = await req.text();
+    if (text.length > MAX_BODY) throw new Error("troppo grande");
+    body = JSON.parse(text);
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("forma");
+  } catch {
+    return json({ error: "Richiesta non valida." }, 400);
+  }
+  if (!TOKEN.test(String(body.token || ""))) return json({ error: "Codice non valido." }, 400);
+  if (!CODE.test(String(body.code || ""))) return json({ error: "Codice ordine non valido." }, 400);
+  if (!has(MODES, body.mode)) return json({ error: "Modalità non valida." }, 400);
+  const name = plain(body.name, 60);
+  if (name.length < 2) return json({ error: "Manca il nome." }, 400);
+
+  let items, fees = [], subtotal = null, total, warn = "", verified = true;
+  const clientTotal = Number.isFinite(body.clientTotal) ? round2(body.clientTotal) : null;
+  try {
+    const order = priceOrder(body);
+    items = order.lines.filter(l => !l.fee).map(l => ({ qty: l.qty, unit: l.unit, title: l.name, rows: l.rows || [], groups: l.groups || [] }));
+    fees = order.lines.filter(l => l.fee).map(l => ({ label: l.name + (l.description ? ` (${l.description})` : ""), amount: round2(l.unit * l.qty) }));
+    subtotal = order.subtotal;
+    total = order.total;
+    if (clientTotal != null && Math.abs(clientTotal - total) > 0.005) {
+      warn = `Il cliente ha visto un totale diverso (€ ${eur(clientTotal)}). Qui il totale è ricalcolato dal listino.`;
+    }
+  } catch (e) {
+    if (!e.expose) throw e;
+    items = itemsAsSent(body.cart);
+    if (!items.length) return json({ error: "Carrello vuoto." }, 400);
+    total = clientTotal;
+    verified = false;
+    warn = "PREZZI DA VERIFICARE: il sito non è riuscito a ricalcolarli dal listino (pagina del cliente non aggiornata?).";
+  }
+
+  const when = body.when === "asap" || /^([01]\d|2[0-3]):[0-5]\d$/.test(String(body.when || "")) ? body.when : "asap";
+  const pay = body.payment && typeof body.payment === "object" ? body.payment : {};
+  const model = {
+    v: 1,
+    code: body.code,
+    created: nowRome(),
+    mode: body.mode,
+    table: body.mode === "tavolo" ? plain(body.table, 10) : "",
+    address: body.mode === "domicilio" ? plain(body.address, 120) : "",
+    zone: body.mode === "domicilio" ? plain(body.zone, 60) : "",
+    bell: body.mode === "domicilio" ? plain(body.bell, 60) : "",
+    when,
+    name,
+    payment: pay.method === "online"
+      ? "Online con Banca Sella: verificare nel pannello della banca col codice ordine"
+      : plain(pay.text, 140) || "-",
+    allergies: plain(body.allergies, 200),
+    notes: plain(body.notes, 300),
+    alcohol: body.alcohol === true,
+    items, fees, subtotal, total, warn, verified
+  };
+
+  const key = KEY(body.token);
+  if (await ENV.KV.get(key)) return json({ error: "Codice già usato." }, 409);
+  await ENV.KV.put(key, JSON.stringify(model), { expirationTtl: TTL_SECONDS });
+  return json({ ok: true });
+}
+
+// ---------- Impaginazione dello scontrino ----------
+function blocksFor(m) {
+  const B = [];
+  const solid = { t: "rule", w: 1.4, pad: 5 };
+  const field = (label, value) => B.push({ t: "text", text: [{ s: label + ": ", b: true }, { s: value }], size: 10.5, hang: 10 });
+
+  B.push({ t: "text", text: [{ s: "BLEND", b: true }], size: 22, align: "center", lh: 1.1 });
+  B.push({ t: "text", text: [{ s: "MARINA DI PISA", b: true }], size: 10, align: "center" });
+  B.push({ t: "text", text: "Ordine online", size: 9.5, align: "center", gap: 1 });
+  B.push(solid);
+  B.push({ t: "row", left: "Ordine", right: [{ s: m.code, b: true }], size: 10.5 });
+  B.push({ t: "row", left: "Ricevuto", right: m.created, size: 10.5 });
+  B.push(solid);
+
+  const mode = MODES[m.mode].toUpperCase() + (m.mode === "tavolo" && m.table ? " · TAVOLO " + m.table : "");
+  B.push({ t: "text", text: [{ s: mode, b: true }], size: 15, align: "center" });
+  B.push({ t: "text", text: [{ s: m.when === "asap" ? "PRIMA POSSIBILE" : "ORE " + m.when, b: true }], size: 12.5, align: "center", gap: 1 });
+  B.push({ t: "rule", dash: true, pad: 5 });
+
+  field("Cliente", m.name);
+  if (m.mode === "domicilio") {
+    field("Indirizzo", m.address + (m.zone ? " – " + m.zone : ""));
+    if (m.bell) field("Citofono/piano", m.bell);
+  }
+  field("Pagamento", m.payment);
+  if (m.notes) field("Note", m.notes);
+  if (m.allergies) {
+    B.push({ t: "box", w: 1.8, gap: 4, children: [
+      { t: "text", text: [{ s: "ALLERGIE / INTOLLERANZE", b: true }], size: 11.5 },
+      { t: "text", text: [{ s: m.allergies, b: true }], size: 11.5 }
+    ] });
+  } else {
+    field("Allergie", "nessuna dichiarata");
+  }
+  if (m.alcohol) {
+    B.push({ t: "box", w: 1.4, gap: 4, children: [{ t: "text", text: [{ s: "CONTIENE ALCOLICI: ", b: true }, { s: "verificare la maggiore età" }], size: 10.5 }] });
+  }
+  B.push(solid);
+
+  m.items.forEach((it, n) => {
+    if (n > 0) B.push({ t: "rule", dash: true, pad: 4, w: 0.6 });
+    B.push({ t: "row", left: [{ s: it.qty + "x " + it.title, b: true }], right: [{ s: eur(it.unit * it.qty), b: true }], size: 11.5 });
+    if (it.qty > 1) B.push({ t: "text", text: eur(it.unit) + " cad.", size: 9.5, indent: 10 });
+    it.rows.forEach(r => B.push({ t: "text", text: [{ s: r.label + ": ", b: true }, { s: r.value }], size: 10.5, indent: 10, hang: 10 }));
+    it.groups.forEach(g => {
+      B.push({ t: "text", text: [{ s: g.head, b: true }], size: 10, indent: 10, gap: 2 });
+      g.items.forEach(i => B.push({ t: "text", text: "• " + i, size: 10.5, indent: 14, hang: 6.6 }));
+    });
+  });
+  B.push(solid);
+
+  if (m.subtotal != null) B.push({ t: "row", left: "Subtotale", right: eur(m.subtotal), size: 10.5 });
+  m.fees.forEach(f => B.push({ t: "row", left: f.label, right: eur(f.amount), size: 10.5 }));
+  if (m.total != null) B.push({ t: "row", left: [{ s: m.verified === false ? "TOTALE (dal cliente)" : "TOTALE", b: true }], right: [{ s: "€ " + eur(m.total), b: true }], size: m.verified === false ? 13 : 15, gap: 3 });
+  if (m.warn) {
+    B.push({ t: "box", w: 1.8, gap: 6, children: [{ t: "text", text: [{ s: "ATTENZIONE: ", b: true }, { s: m.warn }], size: 10 }] });
+  }
+  B.push({ t: "rule", w: 0.8, pad: 6 });
+  B.push({ t: "text", text: (m.verified === false ? "" : "Totale ricalcolato dal listino del sito. ") + "Il locale conferma importo e orario rispondendo al cliente su WhatsApp.", size: 8.5, align: "center" });
+  return B;
+}
+
+export function receiptFile(model) {
+  return receiptPdf(blocksFor(model), "Scontrino " + model.code);
+}
+
+const PAGE_HEADERS = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+  "Referrer-Policy": "no-referrer",
+  "X-Robots-Tag": "noindex, nofollow"
+};
+const notFound = () => new Response(
+  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scontrino non disponibile</title></head>` +
+  `<body style="font-family:system-ui,sans-serif;max-width:30rem;margin:3rem auto;padding:0 1.2rem;line-height:1.5;color:#1f2421">` +
+  `<h1 style="font-size:1.3rem">Scontrino non disponibile</h1><p>Lo scontrino non esiste o è scaduto: si può stampare per 48 ore dall'ordine.</p>` +
+  `<p>L'ordine completo resta comunque nel messaggio WhatsApp.</p></body></html>`,
+  { status: 404, headers: PAGE_HEADERS });
+
+export async function stampaScontrino(req) {
+  if (req.method !== "GET" && req.method !== "HEAD") return json({ error: "Metodo non consentito." }, 405);
+  const token = new URL(req.url).pathname.replace(/\/+$/, "").split("/").pop();
+  if (!TOKEN.test(token) || !ENV.KV) return notFound();
+  const model = await ENV.KV.get(KEY(token), "json");
+  if (!model || !CODE.test(String(model.code || ""))) return notFound();
+  const pdf = receiptFile(model);
+  return new Response(req.method === "HEAD" ? null : pdf, {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `inline; filename="Scontrino-${model.code}.pdf"`,
+      "Content-Length": String(pdf.length),
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "X-Robots-Tag": "noindex, nofollow"
+    }
+  });
+}

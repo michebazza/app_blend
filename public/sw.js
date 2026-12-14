@@ -1,6 +1,6 @@
 // Service worker di BLEND: rete prima, copia salvata solo se manca la connessione.
 // Quando si cambiano i file del sito, aumentare il numero di versione.
-const CACHE = "blend-pwa-v23";
+const CACHE = "blend-pwa-v24";
 const MAX_ENTRIES = 80;
 const PRECACHE = [
   "./", "index.html", "404.html", "styles.css", "app.js",
@@ -35,7 +35,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;       // solo file del sito
-  if (url.pathname.startsWith("/.netlify/") || url.pathname.startsWith("/api/")) return; // Netlify e pagamenti: mai in memoria
+  if (url.pathname.startsWith("/.netlify/") || url.pathname.startsWith("/api/") || url.pathname.startsWith("/scontrino/")) return; // server e scontrini: mai in memoria
   const keep = !url.search;                                // indirizzi con parametri (es. codici ordine): mai in memoria
 
   event.respondWith((async () => {

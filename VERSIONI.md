@@ -3,6 +3,13 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.10 – 14 dicembre 2026
+- Scontrino da stampare: in fondo al messaggio WhatsApp c'è un link che apre un PDF per stampante termica
+  (larghezza 80 mm, area stampata 72 mm, altezza in base all'ordine, nero su bianco).
+- Sullo scontrino: modalità e orario in grande, allergie in un riquadro, ogni ingrediente della poké sul suo
+  rigo, prezzi e totale ricalcolati dal server dal listino, con un avviso se non tornano.
+- Lo scontrino resta sul server 48 ore e poi si cancella; informativa privacy aggiornata.
+
 ## 1.9.2 – 14 dicembre 2026
 - Disegno della poké più grande di circa un quarto, per tutte e tre le misure (gli ingredienti della Piccola si vedono meglio).
 - Sotto al prezzo, "Misura · N ingredienti" va a capo pulito sui telefoni stretti invece di essere tagliato.

@@ -10,6 +10,7 @@ const MAX_TOTAL_QTY = 100;     // pezzi in tutto per ordine
 const MAX_TOTAL_EUR = 1500;    // oltre questa cifra l'ordine va fatto per telefono
 const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio" };
 const CUTLERY = ["Posate", "Bacchette"];
+const POKE_PRINT_ORDER = ["base", "veggy", "protein", "condimento", "salsa", "topping"];   // come nel messaggio WhatsApp
 
 const MENU_INDEX = new Map();
 MENU_SECTIONS.forEach(sec => sec.items.forEach(item => MENU_INDEX.set(sec.id + "|" + item.name, item)));
@@ -83,7 +84,10 @@ export function priceOrder(body) {
       const unit = pokePrice(it.size, selected);
       const desc = [ "Posate: " + it.cutlery ]
         .concat(POKE_DATA.filter(g => selected[g.key].length).map(g => g.waLabel + ": " + selected[g.key].join(", ")));
-      lines.push({ name: `Poké personalizzata (${it.size})`, description: desc.join(" · "), unit, qty: it.qty });
+      lines.push({ name: `Poké personalizzata (${it.size})`, description: desc.join(" · "), unit, qty: it.qty,
+        rows: [{ label: "Posate", value: it.cutlery }],
+        groups: POKE_PRINT_ORDER.map(key => POKE_DATA.find(g => g.key === key))
+          .filter(g => g && selected[g.key].length).map(g => ({ head: g.waLabel.toUpperCase(), items: selected[g.key] })) });
       subtotal += unit * it.qty;
       pokeQty += it.qty;
       continue;
@@ -113,25 +117,25 @@ export function priceOrder(body) {
 
     const unit = round2((opt ? opt.price : item.price) + added.reduce((s, a) => s + ADDITION_COST.get(a), 0)
       + chosen.reduce((s, v) => s + v.add, 0));
-    const desc = [];
-    if (choice) desc.push(spec.label + ": " + choice);
-    chosen.forEach((v, i) => { if (v !== xs[i].values[0]) desc.push(xs[i].label + ": " + v.name); });
-    if (removed.length) desc.push("Senza: " + removed.join(", "));
-    if (added.length) desc.push("Aggiunte: " + added.join(", "));
-    lines.push({ name: opt ? `${item.name} · ${opt.name}` : item.name, description: desc.join(" · "), unit, qty: it.qty });
+    const rows = [];          // dettagli per lo scontrino da stampare
+    if (choice) rows.push({ label: spec.label, value: choice });
+    chosen.forEach((v, i) => { if (v !== xs[i].values[0]) rows.push({ label: xs[i].label, value: v.name }); });
+    if (removed.length) rows.push({ label: "Senza", value: removed.join(", ") });
+    if (added.length) rows.push({ label: "Aggiunte", value: added.join(", ") });
+    lines.push({ name: opt ? `${item.name} · ${opt.name}` : item.name, description: rows.map(r => r.label + ": " + r.value).join(" · "), unit, qty: it.qty, rows });
     subtotal += unit * it.qty;
   }
 
   subtotal = round2(subtotal);
   if (mode === "tavolo" && pokeQty > 0) {
-    lines.push({ name: "Consumo al tavolo", description: `${pokeQty} poké`, unit: FEES.eatInFeePerPoke, qty: pokeQty });
+    lines.push({ name: "Consumo al tavolo", description: `${pokeQty} poké`, unit: FEES.eatInFeePerPoke, qty: pokeQty, fee: true });
   }
   if (mode === "domicilio") {
     if (FEES.deliveryMinOrder > 0 && subtotal < FEES.deliveryMinOrder) throw bad("Non è stato raggiunto l'ordine minimo per la consegna.");
-    lines.push({ name: "Consegna a domicilio", description: "", unit: FEES.deliveryFee, qty: 1 });
+    lines.push({ name: "Consegna a domicilio", description: "", unit: FEES.deliveryFee, qty: 1, fee: true });
   }
   const total = round2(lines.reduce((s, l) => s + l.unit * l.qty, 0));
   if (!Number.isFinite(total) || total <= 0) throw bad(CHANGED);
   if (total > MAX_TOTAL_EUR) throw bad("Ordine troppo grande per il pagamento online: chiama il locale.");
-  return { lines, total, mode: MODES[mode] };
+  return { lines, subtotal, total, mode: MODES[mode] };
 }

@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.9.2";
+  const APP_VERSION = "1.10";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -2126,6 +2126,61 @@
     return lines.join("\n");
   }
 
+  // ----- Scontrino da stampare: PDF da 80 mm per la stampante termica del locale -----
+  // Il link va in fondo al messaggio WhatsApp; il server ricalcola i prezzi e tiene lo scontrino 48 ore.
+  // Il codice segreto del link nasce qui, così WhatsApp si apre subito senza aspettare il server.
+  function cartForServer(withUnit) {
+    return state.cart.map(it => Object.assign(it.type === "poke"
+      ? { type: "poke", size: it.size, cutlery: it.cutlery, selected: it.selected, qty: it.qty }
+      : { type: "menu", sec: it.sec, name: it.name, option: it.option || "", choice: it.choice || "", removed: it.removed || [], added: it.added || [], extras: it.extras || [], qty: it.qty },
+      withUnit ? { unit: unitPrice(it) } : {}));
+  }
+  const TOKEN_ABC = "abcdefghijkmnpqrstuvwxyz23456789";      // 32 caratteri, senza l e o
+  function receiptToken() {
+    try {
+      const r = new Uint8Array(20);
+      crypto.getRandomValues(r);
+      return Array.from(r, x => TOKEN_ABC[x & 31]).join("");
+    } catch (e) { return null; }                               // niente numeri casuali sicuri: niente link
+  }
+  function receiptBody(code) {
+    const t = getTotals();
+    const dom = state.mode === "domicilio";
+    return {
+      code, mode: state.mode,
+      name: clean($("custName").value, 60),
+      table: state.mode === "tavolo" ? clean($("custTable").value, 10) : "",
+      address: dom ? clean($("custAddress").value, 120) : "",
+      zone: dom && CONFIG.deliveryZones.length ? clean($("custZone").value, 60) : "",
+      bell: dom ? clean($("custBell").value, 60) : "",
+      when: radioValue("when") === "time" ? $("custTime").value : "asap",
+      payment: { method: radioValue("payment") || "", text: paymentText(t.total) },
+      allergies: radioValue("allergy") === "yes" ? clean($("custAllergies").value, 200) : "",
+      notes: clean($("custNotes").value, 300),
+      alcohol: cartHasAlcohol(),
+      clientTotal: t.total,
+      cart: cartForServer(true)
+    };
+  }
+  // Invia lo scontrino al server senza aspettare la risposta; restituisce il codice del link, o null
+  function sendReceipt(body) {
+    if (CONFIG.demo || location.protocol === "file:") return null;
+    const token = receiptToken();
+    if (!token) return null;
+    const data = JSON.stringify(Object.assign({}, body, { token }));
+    if (data.length > 60000) return null;                     // ordine enorme: resta solo il messaggio
+    try {
+      fetch("/api/scontrino", {
+        method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+        keepalive: true, body: data                             // arriva anche se il telefono passa subito a WhatsApp
+      }).catch(() => {});
+    } catch (e) { return null; }
+    return token;
+  }
+  const withReceiptLink = (msg, token) => token
+    ? `${msg}\n\n🖨️ *Scontrino da stampare (per il locale):*\n${location.origin}/scontrino/${token}`
+    : msg;
+
   function submitOrder(e) {
     e.preventDefault();
     const box = $("checkoutError");
@@ -2147,7 +2202,7 @@
     state.lastOrderCode = code;
     if (isOnline() && !CONFIG.demo) { startOnlinePayment(); return; }
     saveLastOrder();                     // per "Riordina": basta aprire WhatsApp, senza aspettare la conferma
-    openWhatsApp(buildMessage(code));
+    openWhatsApp(withReceiptLink(buildMessage(code), sendReceipt(receiptBody(code))));
     closeDialog($("cartDialog"));
     $("sentCode").textContent = code;
     setTimeout(() => openDialog($("sentDialog")), DIALOG_OUT_MS + 40);
@@ -2201,9 +2256,7 @@
           mode: state.mode,
           name: clean($("custName").value, 50),
           email: $("custEmail").value.trim().slice(0, 50),
-          cart: state.cart.map(it => it.type === "poke"
-            ? { type: "poke", size: it.size, cutlery: it.cutlery, selected: it.selected, qty: it.qty }
-            : { type: "menu", sec: it.sec, name: it.name, option: it.option || "", choice: it.choice || "", removed: it.removed || [], added: it.added || [], extras: it.extras || [], qty: it.qty })
+          cart: cartForServer()
         })
       });
       if (res.status === 429) throw new Error("Troppi tentativi in poco tempo: aspetta un minuto e riprova.");
@@ -2219,7 +2272,7 @@
       state.lastOrderCode = data.orderCode;
       savePending({
         code: data.orderCode, receipt: data.receipt, total: data.total,
-        msg: buildMessage(data.orderCode, PAY_PLACEHOLDER), savedAt: Date.now(), paid: false
+        msg: buildMessage(data.orderCode, PAY_PLACEHOLDER), print: receiptBody(data.orderCode), savedAt: Date.now(), paid: false
       });
       saveState();
       location.href = data.url;          // pagina di pagamento di Banca Sella
@@ -2284,7 +2337,8 @@
       const p = loadPending();
       if (!p) { closeDialog($("paidDialog")); return; }
       saveLastOrder();
-      openWhatsApp(p.msg);
+      const print = p.print && typeof p.print === "object" ? Object.assign({}, p.print, { payment: { method: ONLINE } }) : null;
+      openWhatsApp(withReceiptLink(p.msg, print ? sendReceipt(print) : null));
       closeDialog($("paidDialog"));
       $("sentCode").textContent = p.code;
       setTimeout(() => openDialog($("sentDialog")), DIALOG_OUT_MS + 40);
@@ -2485,7 +2539,7 @@
         CONFIG.onlinePayment.enabled ? h("li", null, "Pagamento online: nome ed email vengono inviati a Banca Sella (Axerve) per gestire il pagamento e la ricevuta. I dati della carta li tratta solo la banca: noi non li vediamo e non li conserviamo.") : null
       ),
       h("h4", { text: "Come avviene l'invio" }),
-      h("p", null, "Il sito non salva i tuoi dati su un server: compone un messaggio che invii tu su WhatsApp (servizio di Meta). Il carrello resta solo sul tuo telefono per al massimo " + CONFIG.cartMaxAgeHours + " ore; con il pagamento online, i dati dell'ordine in attesa al massimo 3 ore. Dopo l'invio, per il tasto \"Riordina\" il telefono ricorda solo i prodotti dell'ultimo ordine (mai nome, indirizzo o allergie) per al massimo " + LAST_MAX_DAYS + " giorni: puoi cancellarli con la ✕."),
+      h("p", null, "Il sito compone un messaggio che invii tu su WhatsApp (servizio di Meta). Per la stampa in cucina, una copia dell'ordine (lo scontrino, con nome, modalità, indirizzo, allergie e note) resta sul server del sito (Cloudflare) per al massimo 48 ore: si apre solo con il link segreto in fondo al messaggio e poi si cancella da sola. Il carrello resta solo sul tuo telefono per al massimo " + CONFIG.cartMaxAgeHours + " ore; con il pagamento online, i dati dell'ordine in attesa al massimo 3 ore. Dopo l'invio, per il tasto \"Riordina\" il telefono ricorda solo i prodotti dell'ultimo ordine (mai nome, indirizzo o allergie) per al massimo " + LAST_MAX_DAYS + " giorni: puoi cancellarli con la ✕."),
       h("h4", { text: "Per quanto tempo" }),
       h("p", null, "Conserviamo i messaggi degli ordini per il tempo necessario a gestirli e agli obblighi di legge: ", fill(""), "."),
       h("h4", { text: "I tuoi diritti" }),

@@ -1,25 +1,29 @@
 // Server del sito BLEND su Cloudflare Workers.
-// Cloudflare manda qui solo gli indirizzi /api/… (vedi wrangler.jsonc): tutte le pagine
-// e i file del sito escono direttamente dalla cartella public/.
+// Cloudflare manda qui solo gli indirizzi /api/… e /scontrino/… (vedi wrangler.jsonc): tutte le
+// pagine e i file del sito escono direttamente dalla cartella public/.
 import { json, useEnv } from "./lib/sicurezza.mjs";
 import creaPagamento from "./api/crea-pagamento.mjs";
 import verificaPagamento from "./api/verifica-pagamento.mjs";
 import esauriti from "./api/esauriti.mjs";
 import gestione from "./api/gestione.mjs";
+import { salvaScontrino, stampaScontrino } from "./api/scontrino.mjs";
 
 // Indirizzo → funzione e limitatore di richieste (impostati in wrangler.jsonc, per indirizzo IP)
 const ROUTES = {
   "/api/crea-pagamento": [creaPagamento, "RL_CREA"],      // 10 al minuto
   "/api/verifica-pagamento": [verificaPagamento, "RL_VERIFICA"],  // 30 al minuto
   "/api/esauriti": [esauriti, "RL_ESAURITI"],             // 60 al minuto
-  "/api/gestione": [gestione, "RL_GESTIONE"]              // 8 al minuto
+  "/api/gestione": [gestione, "RL_GESTIONE"],             // 8 al minuto
+  "/api/scontrino": [salvaScontrino, "RL_SCONTRINO"]      // 10 al minuto
 };
+const PRINT_ROUTE = [stampaScontrino, "RL_STAMPA"];        // /scontrino/<codice>: 30 al minuto
 
 export default {
   async fetch(request, env) {
     useEnv(env);
     const path = new URL(request.url).pathname.replace(/\/+$/, "");
-    const route = Object.prototype.hasOwnProperty.call(ROUTES, path) ? ROUTES[path] : null;
+    const route = Object.prototype.hasOwnProperty.call(ROUTES, path) ? ROUTES[path]
+      : path.startsWith("/scontrino/") ? PRINT_ROUTE : null;
     if (!route) return json({ error: "Non trovato." }, 404);
     const [handler, limiterName] = route;
 

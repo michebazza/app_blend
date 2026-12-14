@@ -65,12 +65,26 @@ Se l'archivio non risponde, il menu resta tutto ordinabile.
 Ogni giorno: un ordine "PAGATO ONLINE" si prepara solo dopo averlo trovato nel back office di Banca Sella
 con lo stesso codice ordine e lo stesso importo.
 
+## Scontrino da stampare (stampante termica 80 mm)
+
+In fondo a ogni messaggio WhatsApp c'è il link "Scontrino da stampare". Dal telefono del locale si tocca il
+link e si apre un PDF largo 80 mm (area stampata 72 mm), alto quanto l'ordine, in nero su bianco: si stampa
+con RawBT (Condividi → RawBT, oppure Stampa).
+
+- Prezzi e totale dello scontrino li ricalcola il server dal listino. Se il cliente ha visto un totale
+  diverso, o se il listino non torna (pagina del cliente vecchia), lo scontrino lo scrive in un riquadro
+  ATTENZIONE.
+- Lo scontrino resta nell'archivio KV di Cloudflare per 48 ore, poi si cancella da solo. Il link ha un
+  codice casuale di 20 caratteri: chi non ha il messaggio non può aprirlo.
+- Il messaggio WhatsApp resta l'ordine completo: se il link non si apre, vale il messaggio.
+
 ## Protezioni attive
 
 - Totale ricalcolato dal server dal listino; codice ordine creato dal server; ricevuta firmata per la
   verifica; conta solo l'importo esatto; solo la pagina di Banca Sella come destinazione.
 - Limiti di richieste per indirizzo IP: 10/min per aprire un pagamento, 30/min per verificarlo,
-  60/min per l'elenco esauriti, 8/min per i tentativi di PIN (con risposta rallentata).
+  60/min per l'elenco esauriti, 8/min per i tentativi di PIN (con risposta rallentata), 10/min per
+  salvare uno scontrino, 30/min per aprirlo.
 - Le funzioni accettano solo richieste dalle pagine del sito, in formato JSON e di dimensione limitata.
 - Pagine protette da CSP con Trusted Types; niente codice inserito nella pagina; testo del cliente ripulito
   (anche da caratteri invisibili) e mai in grado di imitare le righe ufficiali del messaggio.
