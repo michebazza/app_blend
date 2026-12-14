@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.9.2 – 14 dicembre 2026
+- Disegno della poké più grande di circa un quarto, per tutte e tre le misure (gli ingredienti della Piccola si vedono meglio).
+- Sotto al prezzo, "Misura · N ingredienti" va a capo pulito sui telefoni stretti invece di essere tagliato.
+
 ## 1.9.1 – 14 dicembre 2026
 - Filo della salsa sulla poké più sottile (circa metà spessore).
 

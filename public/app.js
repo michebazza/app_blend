@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.9.1";
+  const APP_VERSION = "1.9.2";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -1057,7 +1057,7 @@
     const sub = $("bowlLiveSub");
     if (sub) {
       const n = Object.values(state.poke.selected).reduce((a, l) => a + l.length, 0);
-      sub.textContent = state.poke.size ? `${state.poke.size} · ${n} ${n === 1 ? "ingrediente" : "ingredienti"}` : "";
+      sub.textContent = state.poke.size ? `${state.poke.size}\u00a0· ${n}\u00a0${n === 1 ? "ingrediente" : "ingredienti"}` : "";   // va a capo solo dopo "·" sugli schermi stretti
     }
     const note = $("pokePriceNote");
     if (state.mode === "tavolo") {
