@@ -3,6 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.9 – 14 dicembre 2026
+- Poké completa ridisegnata: il riso è una cupola in rilievo che arriva fino al bordo (sparisce la fascia verde scuro), con ombra e riflesso.
+- Proteine raccolte al centro, veggy ad arco davanti e ai lati (due archi se sono tanti), pezzi più grandi e con forme diverse; quando si aggiunge un ingrediente gli altri scivolano al nuovo posto.
+- Salsa come filo sottile che segue la curva della cupola: una salsa fa due passaggi incrociati, con più salse un filo per salsa.
+
 ## 1.8.5 – 14 dicembre 2026
 - Differenza grafica tra le misure: nelle schede Piccolo, Medio e Grande una ciotolina che cresce; la ciotola della poké cambia grandezza (con un piccolo rimbalzo) quando si sceglie la misura.
 

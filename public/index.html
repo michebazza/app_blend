@@ -184,14 +184,19 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
           <div class="bowl-row" id="bowlRow">
             <!-- La ciotola si riempie con gli ingredienti scelti (solo decorativa) -->
             <svg class="poke-bowl" id="pokeBowl" viewBox="0 0 120 92" aria-hidden="true" focusable="false">
-              <defs><clipPath id="bowlBaseClip"><path d="M13 46 C20 29 42 21 60 21 C78 21 100 29 107 46 Z"></path></clipPath></defs>
+              <defs><clipPath id="bowlBaseClip"><path d="M11 45 C17 28 40 19 60 19 C80 19 103 28 109 45 A49 11.5 0 0 1 11 45 Z"></path></clipPath></defs>
               <!-- La ciotola cambia grandezza con la misura scelta (Piccolo, Medio, Grande) -->
               <g class="bowl-scale">
               <ellipse class="bowl-shadow" cx="60" cy="87" rx="40" ry="3.5"></ellipse>
               <ellipse class="bowl-inner" cx="60" cy="44" rx="50" ry="12"></ellipse>
               <!-- Ogni base è una "collinetta" a sé che sale dal basso; con più basi ognuna occupa la sua parte -->
               <g class="bowl-base" id="bowlBase"></g>
-              <g id="bowlPieces"></g>
+              <!-- Ombra sul davanti e riflesso in cima: danno volume al riso -->
+              <g class="bowl-gloss" id="bowlGloss">
+                <path class="bowl-base-shade" d="M14 47 C26 53 44 56.5 60 56.5 C76 56.5 94 53 106 47 L104 43 C93 48.5 76 51 60 51 C44 51 27 48.5 16 43 Z"></path>
+                <path class="bowl-base-shine" d="M34 25.5 C44 21 52 20.5 58 20.5"></path>
+              </g>
+              <g id="bowlPieces"><g id="bowlVeg"></g><g id="bowlProt"></g></g>
               <g id="bowlSauce"></g>
               <g id="bowlTopping"></g>
               <path class="bowl-body" d="M10 44 A50 12 0 0 0 110 44 C108 68 88 84 60 84 C32 84 12 68 10 44 Z"></path>
