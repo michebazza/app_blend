@@ -1121,7 +1121,7 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 .bowl-item.drop { animation: bowl-drop 0.55s var(--spring, var(--ease)) both; }
 .bowl-item.leave { animation: bowl-leave 0.24s ease forwards; }
 .bowl-sauce {
-  fill: none; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke-width: 0.5; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 100; animation: sauce-draw 0.8s var(--ease) both;
   transition: opacity 0.25s ease;
 }
