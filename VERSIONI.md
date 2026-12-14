@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.8.5 – 14 dicembre 2026
+- Differenza grafica tra le misure: nelle schede Piccolo, Medio e Grande una ciotolina che cresce; la ciotola della poké cambia grandezza (con un piccolo rimbalzo) quando si sceglie la misura.
+
 ## 1.8.4 – 14 dicembre 2026
 - Ogni base della poké è una "collinetta" a sé: la seconda (e la terza) sale con la stessa identica animazione della prima, solo sulla sua parte di ciotola.
 - Quando si toglie una base scende piano (0,75 secondi), poi le basi rimaste si allargano dolcemente.

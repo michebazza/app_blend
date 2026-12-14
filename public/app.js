@@ -66,7 +66,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.8.4";
+  const APP_VERSION = "1.8.5";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -755,6 +755,7 @@
     const base = $("bowlBase");
     if (!base) return;
     const sel = state.poke.selected;
+    if (state.poke.size) $("pokeBowl").dataset.size = state.poke.size; else delete $("pokeBowl").dataset.size;
     const row = $("bowlRow");
     if (row) {
       row.classList.toggle("can-stick", sel.base.length > 0);
@@ -845,12 +846,23 @@
     ["topping", "topping", "topping"]
   ];
 
+  // Ciotolina disegnata per ogni misura: stessa forma, grandezza diversa, appoggiata sulla stessa linea
+  const SIZE_SCALE = { Piccolo: 0.68, Medio: 0.84, Grande: 1 };
+  function sizeBowl(name) {
+    const k = SIZE_SCALE[name] || 1, t = `translate(${(60 - 60 * k).toFixed(1)} ${(46 - 46 * k).toFixed(1)}) scale(${k})`;
+    return svg("svg", { class: "size-bowl", viewBox: "0 0 120 46", "aria-hidden": "true", focusable: "false" },
+      svg("g", { transform: t },
+        svg("path", { class: "sb-rice", d: "M16 22 C24 9 42 4 60 4 C78 4 96 9 104 22 Z" }),
+        svg("path", { class: "sb-body", d: "M10 20 C12 36 32 46 60 46 C88 46 108 36 110 20 Z" })));
+  }
+
   function renderSizes() {
     $("sizeGrid").replaceChildren(...Object.entries(POKE_SIZES).map(([name, cfg]) =>
       h("button", {
         type: "button", class: "size-card", "aria-pressed": String(state.poke.size === name),
         dataset: { size: name }, onclick: () => setPokeSize(name)
       },
+        sizeBowl(name),
         h("strong", { text: name }),
         h("span", { class: "price", text: eur(cfg.price) }),
         h("ul", { class: "size-incl", "aria-label": "Incluso" },
@@ -864,6 +876,7 @@
 
   function setPokeSize(name) {
     state.poke.size = name;
+    $("pokeBowl").dataset.size = name;
     document.querySelectorAll("#sizeGrid [data-size]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === name)));
     updateIngredientsUI();
     updatePokePrice();

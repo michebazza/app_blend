@@ -1083,6 +1083,20 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 .bowl-live strong { font-size: 1.35rem; font-weight: 700; color: var(--primary-ink); }
 .bowl-live .bowl-live-sub { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .poke-bowl { flex: 0 0 auto; width: 126px; height: auto; overflow: visible; }
+.bowl-scale {
+  transform-box: view-box; transform-origin: 60px 87px;
+  transform: scale(0.9);
+  transition: transform 0.5s var(--spring, var(--ease));
+}
+#pokeBowl[data-size="Piccolo"] .bowl-scale { transform: scale(0.78); }
+#pokeBowl[data-size="Medio"] .bowl-scale { transform: scale(0.89); }
+#pokeBowl[data-size="Grande"] .bowl-scale { transform: none; }
+/* Ciotoline nelle schede della misura: crescono da Piccolo a Grande */
+.size-bowl { display: block; height: 36px; width: auto; margin: 0 auto 6px; overflow: visible; }
+.size-bowl .sb-body { fill: var(--soft-border); transition: fill 0.3s ease; }
+.size-bowl .sb-rice { fill: #efe8d8; }
+.size-card[aria-pressed="true"] .size-bowl .sb-body { fill: var(--primary); }
+.size-card[aria-pressed="true"] .size-bowl { animation: pop-in 0.35s var(--spring, var(--ease)); }
 .bowl-shadow { fill: rgba(31, 36, 33, 0.09); }
 .bowl-inner { fill: var(--bowl-inner); }
 .bowl-body { fill: var(--bowl); stroke: var(--bowl-edge); stroke-width: 1; }
