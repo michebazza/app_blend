@@ -7,6 +7,7 @@
 import { priceOrder } from "../lib/prezzi.mjs";
 import { json, fromOwnSite, has, ENV } from "../lib/sicurezza.mjs";
 import { receiptPdf } from "../lib/scontrino-pdf.mjs";
+import { recordOrder } from "../lib/statistiche.mjs";
 
 export const TOKEN = /^[a-km-np-z2-9]{20}$/;
 const CODE = /^BL\d{4}-\d{4}-[A-Z0-9]{3,6}$/;
@@ -128,6 +129,10 @@ export async function salvaScontrino(req) {
   const key = KEY(body.token);
   if (await ENV.KV.get(key)) return json({ error: "Codice già usato." }, 409);
   await ENV.KV.put(key, JSON.stringify(model), { expirationTtl: TTL_SECONDS });
+  // Statistiche anonime: solo per ordini ricalcolati dal listino; un errore qui non blocca mai lo scontrino
+  if (verified) {
+    try { await recordOrder({ mode: body.mode, items, total }); } catch (e) { console.error("statistiche:", e && e.message); }
+  }
   return json({ ok: true });
 }
 

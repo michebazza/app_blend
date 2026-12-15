@@ -127,6 +127,7 @@
     sold = new Set();
     $("admPanel").hidden = true;
     $("admLogin").hidden = false;
+    if (typeof showTab === "function") showTab(false);
     $("admPin").value = "";
     $("admPin").focus();
   }
@@ -183,4 +184,108 @@
     scheduleSave();
   });
   $("admOut").addEventListener("click", logout);
+
+  // ---------------- Statistiche (anonime) ----------------
+  let statsDays = 7, statsBusy = false;
+  const eur = (n) => "€ " + Number(n || 0).toFixed(2).replace(".", ",");
+  const MODE_NAMES = { asporto: "Asporto", tavolo: "Al tavolo", domicilio: "A domicilio" };
+  const POKE_GROUPS = ["BASI", "PROTEINE", "VEGGY", "SALSE", "TOPPING", "CONDIMENTI"];
+
+  function showTab(stats) {
+    $("tabSold").setAttribute("aria-pressed", String(!stats));
+    $("tabStats").setAttribute("aria-pressed", String(stats));
+    $("admSoldView").hidden = stats;
+    $("admStatsView").hidden = !stats;
+    $("admAll").hidden = stats;
+    $("admTitle").textContent = stats ? "Statistiche" : "Prodotti esauriti";
+    $("admSub").textContent = stats ? "Come stanno andando gli ordini online." : "Tocca un prodotto per segnarlo esaurito: sul sito si aggiorna subito.";
+    if (stats) loadStats();
+  }
+
+  function bars(rows, label, value, fmt) {          // elenco con barre orizzontali
+    const max = Math.max(1, ...rows.map(value));
+    return el("div", { class: "adm-bars" }, rows.map(r => {
+      const fill = el("span", { class: "adm-bar-fill" });
+      fill.style.width = Math.max(3, Math.round(value(r) / max * 100)) + "%";
+      return el("div", { class: "adm-bar-row" },
+        el("span", { class: "adm-bar-label", text: label(r) }),
+        el("span", { class: "adm-bar-track" }, fill),
+        el("span", { class: "adm-bar-val", text: fmt ? fmt(r) : String(value(r)) }));
+    }));
+  }
+  const box = (title, ...kids) => el("div", { class: "adm-stat-box info-card" }, el("h2", { class: "adm-group-title", text: title }), ...kids);
+
+  function renderStats(d) {
+    const body = $("admStatsBody");
+    if (!d.attive) {
+      body.replaceChildren(el("p", { class: "adm-empty", text: "Le statistiche non sono ancora attive: manca il collegamento all'archivio D1 su Cloudflare." }));
+      return;
+    }
+    if (!d.ordini) {
+      body.replaceChildren(el("p", { class: "adm-empty", text: "Nessun ordine in questo periodo." }));
+      return;
+    }
+    const kids = [];
+    kids.push(el("div", { class: "adm-cards" },
+      el("div", { class: "adm-card" }, el("span", { text: "Ordini" }), el("strong", { text: String(d.ordini) })),
+      el("div", { class: "adm-card" }, el("span", { text: "Incasso" }), el("strong", { text: eur(d.incasso) })),
+      el("div", { class: "adm-card" }, el("span", { text: "Scontrino medio" }), el("strong", { text: eur(d.incasso / d.ordini) }))));
+    if (d.giornoTop && d.giorni > 1) {
+      const [y, m, g] = d.giornoTop.giorno.split("-");
+      kids.push(el("p", { class: "adm-hint", text: `Giorno con più ordini: ${g}/${m}/${y} (${d.giornoTop.ordini})` }));
+    }
+    kids.push(box("Modalità", bars(d.modalita, r => MODE_NAMES[r.modalita] || r.modalita, r => r.ordini, r => `${r.ordini} · ${eur(r.incasso)}`)));
+    const poke = d.prodotti.filter(p => p.prodotto === "Poké");
+    if (poke.length) kids.push(box("Poké per misura", bars(poke, r => r.variante, r => r.quantita)));
+    kids.push(box("Prodotti più ordinati", bars(d.prodotti.slice(0, 12), r => r.prodotto + (r.variante && r.prodotto !== "Poké" ? " · " + r.variante : r.prodotto === "Poké" ? " " + r.variante : ""), r => r.quantita)));
+    const groups = {};
+    d.scelte.forEach(s => (groups[s.gruppo] = groups[s.gruppo] || []).push(s));
+    const order = [...POKE_GROUPS.filter(g => groups[g]), ...Object.keys(groups).filter(g => !POKE_GROUPS.includes(g) && g !== "POSATE").sort()];
+    if (order.length) {
+      kids.push(box("Ingredienti e scelte più frequenti", ...order.map(g => el("div", { class: "adm-sub-group" },
+        el("h3", { class: "adm-sub-title", text: g.charAt(0) + g.slice(1).toLowerCase() }),
+        bars(groups[g].slice(0, 6), r => r.voce, r => r.volte)))));
+    }
+    if (d.ore.length) {
+      const min = Math.min(...d.ore.map(o => o.ora)), max = Math.max(...d.ore.map(o => o.ora));
+      const by = new Map(d.ore.map(o => [o.ora, o.ordini]));
+      const top = Math.max(1, ...d.ore.map(o => o.ordini));
+      const cols = [];
+      for (let h = min; h <= max; h++) {
+        const v = by.get(h) || 0;
+        const fill = el("span", { class: "adm-col-fill" });
+        fill.style.height = (v ? Math.max(4, Math.round(v / top * 100)) : 0) + "%";
+        cols.push(el("div", { class: "adm-col", title: `${h}:00 – ${v} ordini` },
+          el("span", { class: "adm-col-val", text: v ? String(v) : "" }), el("span", { class: "adm-col-track" }, fill), el("span", { class: "adm-col-lbl", text: String(h) })));
+      }
+      kids.push(box("Ordini per ora", el("div", { class: "adm-cols" }, cols)));
+    }
+    body.replaceChildren(...kids);
+  }
+
+  async function loadStats() {
+    if (statsBusy) return;
+    statsBusy = true;
+    const st = $("admStatsStatus");
+    st.textContent = "Caricamento…";
+    st.className = "adm-status";
+    try {
+      renderStats(await call({ stats: statsDays }));
+      st.textContent = "";
+    } catch (e) {
+      st.textContent = e.message;
+      st.className = "adm-status err";
+      if (e.status === 401) { logout(); showLoginError(e.message); }
+    } finally { statsBusy = false; }
+  }
+
+  $("tabSold").addEventListener("click", () => showTab(false));
+  $("tabStats").addEventListener("click", () => showTab(true));
+  $("admRange").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-days]");
+    if (!b) return;
+    statsDays = Number(b.dataset.days);
+    $("admRange").querySelectorAll("[data-days]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    loadStats();
+  });
 })();

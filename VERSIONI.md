@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.12 – 15 dicembre 2026
+- Statistiche anonime nella pagina Gestione (scheda "Statistiche"): ordini, incasso, scontrino medio, modalità,
+  poké per misura, prodotti più ordinati, ingredienti e scelte più frequenti, ordini per ora; oggi, 7 e 30 giorni,
+  12 mesi. Si salvano solo contatori, mai dati personali. Si attivano collegando l'archivio D1 di Cloudflare.
+- Informativa privacy: tempi di conservazione del sito (scontrino 48 ore, registri 3 giorni) e statistiche anonime.
+
 ## 1.11 – 15 dicembre 2026
 - Nuovo indirizzo ufficiale: https://blend.nologohub.com. Chi apre il vecchio indirizzo
   (app-blend.michebazza.workers.dev) viene portato sulla stessa pagina del nuovo; anche i vecchi link degli

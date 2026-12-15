@@ -1289,6 +1289,33 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 .adm-empty { color: var(--muted); margin-top: 12px; }
 .adm-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .adm-foot .btn-secondary { padding: 11px 16px; border-radius: 12px; border: none; font-weight: 600; }
+.adm-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 10px; }
+.adm-tab { padding: 10px; border-radius: 10px; font-weight: 600; color: var(--muted); background: transparent; border: none; }
+.adm-tab[aria-pressed="true"] { background: var(--primary); color: #fff; -webkit-text-fill-color: #fff; }
+.adm-range { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.adm-range-btn { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.88rem; }
+.adm-range-btn[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); color: var(--primary); }
+.adm-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.adm-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; min-width: 0; }
+.adm-card span { display: block; font-size: 0.78rem; color: var(--muted); }
+.adm-card strong { display: block; font-size: 1.2rem; margin-top: 2px; color: var(--primary); overflow-wrap: anywhere; }
+.adm-hint { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
+.adm-stat-box { margin-top: 12px; }
+.adm-sub-group + .adm-sub-group { margin-top: 12px; }
+.adm-sub-title { font-size: 0.86rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.adm-bars { display: grid; gap: 6px; }
+.adm-bar-row { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 0.88rem; }
+.adm-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-bar-track { height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.adm-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+.adm-bar-val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm-cols { display: flex; align-items: flex-end; gap: 4px; height: 150px; overflow-x: auto; padding-top: 4px; }
+.adm-col { flex: 1 0 18px; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.adm-col-val { font-size: 0.7rem; font-weight: 600; min-height: 1.1em; }
+.adm-col-track { flex: 1; width: 100%; display: flex; align-items: flex-end; background: var(--soft); border-radius: 6px; overflow: hidden; }
+.adm-col-fill { display: block; width: 100%; background: var(--primary); border-radius: 6px 6px 0 0; }
+.adm-col-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
+.adm-note { font-size: 0.78rem; color: var(--muted); margin-top: 14px; line-height: 1.45; }
 
 /* ---------------------------------------------------------------------
    TESTO SEMPRE BIANCO SUI PULSANTI VERDI, in ogni stato (tocco, focus, disattivo).

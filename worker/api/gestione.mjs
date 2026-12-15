@@ -5,6 +5,7 @@
 import { json, fromOwnSite, hmac, sameBytes, b64url, ENV } from "../lib/sicurezza.mjs";
 import { CATALOG, CATALOG_IDS } from "../lib/catalogo.mjs";
 import { readSoldOut, writeSoldOut } from "../lib/esauriti.mjs";
+import { readStats } from "../lib/statistiche.mjs";
 
 // Chiave casuale per confrontare il PIN in tempo costante: creata alla prima richiesta,
 // perché Cloudflare non permette valori casuali all'avvio del Worker.
@@ -91,6 +92,10 @@ export default async function gestione(req) {
       : { error: "PIN non corretto." }, 401);
   }
 
+  if (body.stats !== undefined) {                     // statistiche anonime degli ultimi N giorni
+    try { return json(await readStats(Number(body.stats))); }
+    catch (e) { console.error("statistiche:", e && e.message); return json({ error: "Statistiche non disponibili, riprova tra poco." }, 502); }
+  }
   try {
     if (body.ids === undefined) {                     // accesso: elenco e stato attuale
       const out = { ids: await readSoldOut(), catalog: CATALOG };

@@ -7,6 +7,7 @@ const ENV_KEYS = ["AXERVE_SHOP_LOGIN", "AXERVE_API_KEY", "AXERVE_ENV", "BLEND_SI
 export function useEnv(env) {
   for (const k of ENV_KEYS) ENV[k] = typeof env[k] === "string" ? env[k] : "";
   ENV.KV = env.BLEND_KV || null;
+  ENV.DB = env.BLEND_DB || null;           // statistiche anonime (facoltativo)
 }
 
 // Intestazioni su ogni risposta del server
