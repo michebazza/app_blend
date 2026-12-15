@@ -132,6 +132,12 @@ export async function salvaScontrino(req) {
 }
 
 // ---------- Impaginazione dello scontrino ----------
+// Misura della poké dal titolo "Poké personalizzata (Grande)" (vale anche per gli scontrini già salvati)
+function pokeSize(it) {
+  const m = /^Poké personalizzata \((Piccolo|Medio|Grande)\)$/.exec(String(it.title || ""));
+  return m ? m[1] : "";
+}
+
 function blocksFor(m) {
   const B = [];
   const solid = { t: "rule", w: 1.4, pad: 5 };
@@ -172,7 +178,13 @@ function blocksFor(m) {
 
   m.items.forEach((it, n) => {
     if (n > 0) B.push({ t: "rule", dash: true, pad: 4, w: 0.6 });
-    B.push({ t: "row", left: [{ s: it.qty + "x " + it.title, b: true }], right: [{ s: eur(it.unit * it.qty), b: true }], size: 11.5 });
+    const size = pokeSize(it);
+    if (size) {          // la misura della poké, in grande e in un riquadro: si legge al volo in cucina
+      B.push({ t: "box", w: 2, p: 4, gap: 2, children: [
+        { t: "text", text: [{ s: (it.qty > 1 ? it.qty + "x " : "") + "POKÉ " + size.toUpperCase(), b: true }], size: 19, align: "center", lh: 1.15 }
+      ] });
+    }
+    B.push({ t: "row", left: [{ s: it.qty + "x " + (size ? "Poké personalizzata" : it.title), b: true }], right: [{ s: eur(it.unit * it.qty), b: true }], size: 11.5, gap: size ? 2 : 0 });
     if (it.qty > 1) B.push({ t: "text", text: eur(it.unit) + " cad.", size: 9.5, indent: 10 });
     it.rows.forEach(r => B.push({ t: "text", text: [{ s: r.label + ": ", b: true }, { s: r.value }], size: 10.5, indent: 10, hang: 10 }));
     it.groups.forEach(g => {
@@ -239,6 +251,7 @@ function printPage(model, token, pdf, origin) {
   const when = model.when === "asap" ? "Prima possibile" : "Ore " + model.when;
   const total = model.total != null ? "€ " + eur(model.total) : "";
   const pezzi = model.items.reduce((n, it) => n + it.qty, 0);
+  const poke = model.items.filter(pokeSize).map(it => (it.qty > 1 ? it.qty + "× " : "") + pokeSize(it)).join(", ");
   const html = `<!doctype html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
@@ -250,6 +263,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .code{font-size:.85rem;color:#5b625e}.mode{font-size:1.35rem;font-weight:800;margin:2px 0}
 .row{display:flex;justify-content:space-between;gap:10px;font-size:1rem}.row b{white-space:nowrap}
 .allergie{margin-top:8px;border:2px solid #1f2421;border-radius:10px;padding:6px 10px;font-weight:700}
+.poke{margin-top:6px;font-size:1.15rem;font-weight:800}
 .print{flex:1;min-height:42vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
 background:#1f6b45;color:#fff;text-decoration:none;border-radius:22px;font-size:2.4rem;font-weight:800;letter-spacing:.02em;
 box-shadow:0 8px 24px rgba(31,107,69,.35);-webkit-tap-highlight-color:transparent}
@@ -265,6 +279,7 @@ box-shadow:0 8px 24px rgba(31,107,69,.35);-webkit-tap-highlight-color:transparen
 <div class="mode">${esc(MODES[model.mode] || "")}${model.mode === "tavolo" && model.table ? " · Tavolo " + esc(model.table) : ""} · ${esc(when)}</div>
 <div class="row"><span>${esc(model.name)}</span><b>${esc(total)}</b></div>
 <div class="row"><span>${pezzi} ${pezzi === 1 ? "prodotto" : "prodotti"}</span><span>${esc(String(model.payment).slice(0, 40))}</span></div>
+${poke ? `<div class="poke">Poké: ${esc(poke)}</div>` : ""}
 ${model.allergies ? `<div class="allergie">⚠ Allergie: ${esc(model.allergies)}</div>` : ""}
 </div>
 <a class="print" id="stampa" href="${intent}"><span>🖨️</span>STAMPA<small class="pronto">tocca per stampare (o ristampare) con RawBT</small><small class="stato">invio a RawBT…</small></a>

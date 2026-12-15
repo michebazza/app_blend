@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.10.4 – 15 dicembre 2026
+- Scontrino: la misura della poké è stampata in grande dentro un riquadro ("POKÉ GRANDE", "2x POKÉ PICCOLO")
+  sopra ogni poké. Anche la pagina di stampa mostra le misure nel riepilogo.
+
 ## 1.10.3 – 15 dicembre 2026
 - Schede delle misure della poké (Piccolo, Medio, Grande): non escono più dallo schermo sui telefoni Android
   larghi 360 (es. Samsung S26, Honor), anche con i caratteri ingranditi; più compatte sotto i 370 punti.
