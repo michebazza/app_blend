@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.10.3 – 15 dicembre 2026
+- Schede delle misure della poké (Piccolo, Medio, Grande): non escono più dallo schermo sui telefoni Android
+  larghi 360 (es. Samsung S26, Honor), anche con i caratteri ingranditi; più compatte sotto i 370 punti.
+
 ## 1.10.2 – 15 dicembre 2026
 - Stampa automatica: sul telefono Android del locale, toccando il link su WhatsApp lo scontrino parte subito per
   RawBT, senza altri tocchi (una volta per ordine: tornando indietro non ristampa).

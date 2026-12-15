@@ -218,11 +218,12 @@ main { max-width: 820px; margin: 0 auto; padding: 18px 16px 8px; }
   animation: fade-up 0.35s var(--ease);
 }
 
-.size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.size-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }   /* minmax(0): le schede non escono mai dallo schermo */
 .size-card {
   border: 1.5px solid var(--border);
   border-radius: 14px;
   padding: 12px 6px;
+  min-width: 0;
   text-align: center;
   background: var(--surface);
   transition: border-color 0.22s ease, background 0.22s ease, transform 0.15s ease, box-shadow 0.22s ease;
@@ -245,9 +246,11 @@ main { max-width: 820px; margin: 0 auto; padding: 18px 16px 8px; }
   font-weight: 700; color: var(--primary);
   text-align: right; font-variant-numeric: tabular-nums;
 }
-.size-incl span { color: var(--muted); }
+.size-incl span { color: var(--muted); min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 .size-card[aria-pressed="true"] .size-incl { border-top-color: rgba(37, 89, 70, 0.22); }
 .size-card[aria-pressed="true"] .size-incl span { color: var(--text); }
+/* Telefoni stretti (molti Android sono larghi 360): schede più compatte, così i testi stanno su una riga */
+@media (max-width: 370px) { .size-grid { gap: 6px; } .size-card { padding: 10px 3px; } .size-incl { width: 100%; column-gap: 4px; font-size: 0.72rem; } }
 
 /* Gruppi ingredienti, apribili e richiudibili */
 .ing-group {
@@ -1092,7 +1095,7 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 #pokeBowl[data-size="Medio"] .bowl-scale { transform: scale(0.89); }
 #pokeBowl[data-size="Grande"] .bowl-scale { transform: none; }
 /* Ciotoline nelle schede della misura: crescono da Piccolo a Grande */
-.size-bowl { display: block; height: 36px; width: auto; margin: 0 auto 6px; overflow: visible; }
+.size-bowl { display: block; height: 36px; width: auto; max-width: 100%; margin: 0 auto 6px; overflow: visible; }
 .size-bowl .sb-body { fill: var(--soft-border); transition: fill 0.3s ease; }
 .size-bowl .sb-rice { fill: #efe8d8; }
 .size-card[aria-pressed="true"] .size-bowl .sb-body { fill: var(--primary); }
