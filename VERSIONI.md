@@ -3,6 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.13.1 – 15 dicembre 2026
+- Logo scontornato bene (sfondo trasparente, anche dentro le lettere) e nuove icone dell'app: su Android la
+  schermata di avvio mostra il logo pulito sul fondo crema, senza riquadro bianco né tagli; icone "maskable"
+  per la schermata Home.
+
 ## 1.13 – 15 dicembre 2026
 - Informativa privacy completa: titolare (Michele Bazzarelli – BLEND Marina di Pisa), indirizzo, email per le
   richieste, chat WhatsApp cancellate dopo 90 giorni (messaggi temporanei), tempi del sito e statistiche anonime.
