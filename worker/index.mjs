@@ -16,12 +16,19 @@ const ROUTES = {
   "/api/gestione": [gestione, "RL_GESTIONE"],             // 8 al minuto
   "/api/scontrino": [salvaScontrino, "RL_SCONTRINO"]      // 10 al minuto
 };
-const PRINT_ROUTE = [stampaScontrino, "RL_STAMPA"];        // /scontrino/<codice>: 30 al minuto
+const PRINT_ROUTE = [stampaScontrino, "RL_STAMPA"];
+const OLD_HOST = "app-blend.michebazza.workers.dev";
+const MAIN_ORIGIN = "https://blend.nologohub.com";        // /scontrino/<codice>: 30 al minuto
 
 export default {
   async fetch(request, env) {
     useEnv(env);
-    const path = new URL(request.url).pathname.replace(/\/+$/, "");
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "");
+    // Vecchio indirizzo: i link agli scontrini portano al nuovo indirizzo ufficiale (stessa pagina)
+    if (url.hostname === OLD_HOST && path.startsWith("/scontrino/") && (request.method === "GET" || request.method === "HEAD")) {
+      return new Response(null, { status: 301, headers: { "Location": MAIN_ORIGIN + url.pathname, "Cache-Control": "no-store" } });
+    }
     const route = Object.prototype.hasOwnProperty.call(ROUTES, path) ? ROUTES[path]
       : path.startsWith("/scontrino/") ? PRINT_ROUTE : null;
     if (!route) return json({ error: "Non trovato." }, 404);

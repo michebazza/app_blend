@@ -3,6 +3,11 @@
 // che resta sul tablet al posto del PIN. Niente innerHTML: il testo resta sempre testo.
 (function () {
   "use strict";
+  // Vecchio indirizzo → nuovo indirizzo ufficiale (sul tablet va reinserito il PIN una volta)
+  if (location.hostname === "app-blend.michebazza.workers.dev") {
+    location.replace("https://blend.nologohub.com" + location.pathname + location.search + location.hash);
+    return;
+  }
   const $ = (id) => document.getElementById(id);
   let pin = "";
   const PASS_KEY = "blend-gestione-tablet-v1";

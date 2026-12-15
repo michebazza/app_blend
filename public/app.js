@@ -1,6 +1,15 @@
 "use strict";
 
 (() => {
+  // Indirizzo ufficiale del sito. Chi apre il vecchio indirizzo (app-blend.michebazza.workers.dev) viene portato
+  // sulla stessa pagina del nuovo. Non durante un pagamento online in corso: quei dati restano sul vecchio indirizzo.
+  // Le anteprime di prova (altri indirizzi workers.dev) non vengono toccate.
+  if (location.hostname === "app-blend.michebazza.workers.dev") {
+    let paying = /[?&]pagato=/.test(location.search);
+    try { paying = paying || !!localStorage.getItem("blend-pagamento-v2"); } catch (e) { /* niente */ }
+    if (!paying) { location.replace("https://blend.nologohub.com" + location.pathname + location.search + location.hash); return; }
+  }
+
   // ===================================================================
   //  CONFIGURAZIONE — da compilare e verificare a cura del locale
   // ===================================================================
@@ -66,7 +75,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.10.4";
+  const APP_VERSION = "1.11";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",

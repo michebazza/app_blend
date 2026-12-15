@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.11 – 15 dicembre 2026
+- Nuovo indirizzo ufficiale: https://blend.nologohub.com. Chi apre il vecchio indirizzo
+  (app-blend.michebazza.workers.dev) viene portato sulla stessa pagina del nuovo; anche i vecchi link degli
+  scontrini. Eccezione: un pagamento online in corso resta sul vecchio indirizzo fino alla fine.
+- Anteprima per i social e indirizzo "canonico" aggiornati al nuovo dominio.
+
 ## 1.10.4 – 15 dicembre 2026
 - Scontrino: la misura della poké è stampata in grande dentro un riquadro ("POKÉ GRANDE", "2x POKÉ PICCOLO")
   sopra ogni poké. Anche la pagina di stampa mostra le misure nel riepilogo.
