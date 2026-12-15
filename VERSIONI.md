@@ -3,6 +3,15 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.14.3 – 15 dicembre 2026
+- iPhone, apertura dopo una pausa: schermata nera ridotta al minimo.
+  - Il logo della pagina di caricamento è dentro la pagina stessa: la pagina di caricamento si disegna completa
+    appena arriva la pagina, senza aspettare nessun altro file (prima l'iPhone poteva restare nero finché non
+    arrivavano altri file).
+  - Pagina, stile e codice si aprono subito anche dalla memoria normale del telefono, non solo dalla copia del
+    service worker (che sull'iPhone, all'avvio a freddo, a volte non interviene). Intanto si scarica la versione
+    nuova: gli aggiornamenti si vedono sempre dalla seconda apertura, come prima.
+
 ## 1.14.2 – 15 dicembre 2026
 - iPhone: al tocco dell'icona, al posto dello schermo nero compare subito un'immagine uguale all'inizio della
   pagina di caricamento (fondo crema, disco bianco con il logo, stessa posizione), finché il sito è pronto.

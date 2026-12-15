@@ -92,6 +92,9 @@ Le tabelle si creano da sole al primo ordine. Senza D1 il sito funziona uguale, 
 
 Il sito si apre dalla copia salvata sul telefono (apertura immediata) e intanto scarica la versione nuova:
 dopo un aggiornamento, i clienti la vedono dalla seconda apertura. Per vederla subito: aprire, chiudere, riaprire.
+La stessa regola vale anche per la memoria normale del browser (file `_headers`: pagina, stile e codice), che
+serve all'iPhone quando apre l'app "a freddo" dopo una pausa. Il logo della pagina di caricamento è scritto dentro
+la pagina, così la pagina di caricamento si disegna completa senza aspettare altri file.
 
 ## Protezioni attive
 
