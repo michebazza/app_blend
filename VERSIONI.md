@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.14.2 – 15 dicembre 2026
+- iPhone: al tocco dell'icona, al posto dello schermo nero compare subito un'immagine uguale all'inizio della
+  pagina di caricamento (fondo crema, disco bianco con il logo, stessa posizione), finché il sito è pronto.
+  13 immagini per i vari modelli di iPhone. Si attiva rimettendo l'icona nella Home.
+- Copia salvata più leggera (tolto il logo grande non più usato).
+
 ## 1.14.1 – 15 dicembre 2026
 - Intestazione: il logo Blend è ripetuto per tutta la larghezza della pagina e la scritta "Ordina online · invio su
   WhatsApp" è centrata sotto.
