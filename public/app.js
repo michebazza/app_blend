@@ -75,7 +75,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.14";
+  const APP_VERSION = "1.14.1";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -2661,7 +2661,7 @@
 
   function setupLogo() {
     const img = $("logoImg");
-    const fallback = () => { img.hidden = true; $("logoFallback").hidden = false; };
+    const fallback = () => { img.hidden = true; $("logoStrip").hidden = true; $("logoFallback").hidden = false; };
     if (img.complete && img.naturalWidth === 0) fallback();
     else img.addEventListener("error", fallback, { once: true });
   }

@@ -3,6 +3,10 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.14.1 – 15 dicembre 2026
+- Intestazione: il logo Blend è ripetuto per tutta la larghezza della pagina e la scritta "Ordina online · invio su
+  WhatsApp" è centrata sotto.
+
 ## 1.14 – 15 dicembre 2026
 - Apertura immediata: pagina, stile, codice e logo escono subito dalla copia salvata sul telefono, e la pagina di
   caricamento compare appena il telefono è pronto (prova con rete lentissima: primo disegno in circa 0,05 s invece

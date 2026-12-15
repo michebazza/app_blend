@@ -109,6 +109,14 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action
 .logo-wrap img { max-height: 48px; width: auto; height: auto; object-fit: contain; }
 .logo-fallback { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.06em; color: var(--primary); }
 .logo-sub { font-size: 0.8rem; color: var(--muted); }
+/* Logo ripetuto per tutta la larghezza, scritta centrata sotto */
+.site-header { flex-wrap: wrap; }
+.logo-wrap { flex: 1 1 100%; align-items: stretch; position: relative; }
+.logo-wrap .logo-img { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.logo-strip { height: 48px; background: url("logo-tile.png") center / auto 100% space no-repeat; }
+.logo-wrap .logo-sub { text-align: center; }
+.logo-wrap .logo-fallback { text-align: center; }
+.site-header .install-btn { margin: 4px auto 0; }
 
 .install-btn {
   flex: 0 0 auto;
