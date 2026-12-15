@@ -3,6 +3,14 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.14 – 15 dicembre 2026
+- Apertura immediata: pagina, stile, codice e logo escono subito dalla copia salvata sul telefono, e la pagina di
+  caricamento compare appena il telefono è pronto (prova con rete lentissima: primo disegno in circa 0,05 s invece
+  di aspettare la rete). Il resto si carica mentre la pagina di caricamento è già visibile.
+- Gli aggiornamenti si scaricano in sottofondo e si vedono dall'apertura successiva.
+- Logo della pagina di caricamento leggero (24 KB invece di 179 KB); l'app installata apre direttamente "/"
+  (un passaggio di rete in meno).
+
 ## 1.13.4 – 15 dicembre 2026
 - Rimessa la pagina di caricamento del sito anche nell'app installata (annulla la 1.13.3).
 

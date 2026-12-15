@@ -88,6 +88,11 @@ si possono tenere senza scadenza. Si vedono nella pagina Gestione (stesso PIN), 
 Archivio D1 (gratuito) `blend-statistiche`, collegato in `wrangler.jsonc` (binding `BLEND_DB`).
 Le tabelle si creano da sole al primo ordine. Senza D1 il sito funziona uguale, solo senza statistiche.
 
+## Aggiornamenti e apertura veloce
+
+Il sito si apre dalla copia salvata sul telefono (apertura immediata) e intanto scarica la versione nuova:
+dopo un aggiornamento, i clienti la vedono dalla seconda apertura. Per vederla subito: aprire, chiudere, riaprire.
+
 ## Protezioni attive
 
 - Totale ricalcolato dal server dal listino; codice ordine creato dal server; ricevuta firmata per la

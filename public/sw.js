@@ -1,10 +1,10 @@
-// Service worker di BLEND: rete prima, copia salvata solo se manca la connessione.
+// Service worker di BLEND: apre subito dalla copia salvata e aggiorna in sottofondo (rete se manca la copia).
 // Quando si cambiano i file del sito, aumentare il numero di versione.
-const CACHE = "blend-pwa-v36";
+const CACHE = "blend-pwa-v37";
 const MAX_ENTRIES = 80;
 const PRECACHE = [
   "./", "index.html", "404.html", "styles.css", "app.js",
-  "manifest.json", "logo.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"
+  "manifest.json", "logo.png", "logo-splash.webp", "icon-192.png", "icon-512.png", "apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,6 +30,12 @@ async function trimCache() {
   for (let i = 0; i < keys.length - MAX_ENTRIES; i++) await cache.delete(keys[i]);
 }
 
+// Copia pulita di una risposta che era passata da un reindirizzamento (le pagine non possono usarla così com'è)
+async function clean(res) {
+  if (!res || !res.redirected) return res;
+  return new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -38,20 +44,36 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/.netlify/") || url.pathname.startsWith("/api/") || url.pathname.startsWith("/scontrino/")) return; // server e scontrini: mai in memoria
   const keep = !url.search;                                // indirizzi con parametri (es. codici ordine): mai in memoria
 
+  // Apertura immediata: pagina, stile, codice e logo escono subito dalla copia salvata sul telefono,
+  // così la pagina di caricamento compare appena si tocca l'icona. Intanto si scarica la versione nuova,
+  // che si vedrà alla prossima apertura. Senza copia salvata (prima visita) si usa la rete.
   event.respondWith((async () => {
-    try {
-      const res = await fetch(req);
+    const cache = await caches.open(CACHE);
+    const network = fetch(req).then((res) => {
       if (keep && res.ok && res.type === "basic") {
         const copy = res.clone();
-        event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)).then(trimCache));
+        event.waitUntil(cache.put(req, copy).then(trimCache).catch(() => null));
       }
       return res;
+    });
+    if (keep) {
+      let cached = await cache.match(req);
+      if (!cached && req.mode === "navigate" && (url.pathname === "/" || url.pathname === "/index.html")) {
+        cached = (await cache.match("./")) || (await cache.match("index.html"));
+      }
+      if (cached) {
+        event.waitUntil(network.catch(() => null));        // aggiornamento in sottofondo
+        return clean(cached);
+      }
+    }
+    try {
+      return await network;
     } catch (err) {
       const cached = await caches.match(req, { ignoreSearch: true });
-      if (cached) return cached;
+      if (cached) return clean(cached);
       if (req.mode === "navigate") {
         const page = await caches.match("index.html");
-        if (page) return page;
+        if (page) return clean(page);
       }
       throw err;
     }

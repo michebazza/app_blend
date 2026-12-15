@@ -3,7 +3,7 @@
   "short_name": "BLEND",
   "description": "Ordina online Poké, Burgers, Brunch e Caffetteria",
   "lang": "it",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
