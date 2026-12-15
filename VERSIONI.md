@@ -3,6 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.13 – 15 dicembre 2026
+- Informativa privacy completa: titolare (Michele Bazzarelli – BLEND Marina di Pisa), indirizzo, email per le
+  richieste, chat WhatsApp cancellate dopo 90 giorni (messaggi temporanei), tempi del sito e statistiche anonime.
+- Piè di pagina con titolare, indirizzo e partita IVA; "Come arrivare" porta all'indirizzo del locale.
+
 ## 1.12.1 – 15 dicembre 2026
 - Statistiche anonime attivate: collegato l'archivio D1 "blend-statistiche".
 

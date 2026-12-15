@@ -59,11 +59,11 @@
     // Dati obbligatori dell'attività (vanno mostrati nel sito).
     business: {
       name: "BLEND Marina di Pisa",
-      company: "",   // ragione sociale, es. "Blend S.r.l."
-      address: "",   // indirizzo del locale
-      vat: "",       // partita IVA
+      company: "Michele Bazzarelli – BLEND Marina di Pisa",   // titolare (ditta individuale)
+      address: "Via Maiorca 85A, 56128 Marina di Pisa (PI)",
+      vat: "02464810502",       // partita IVA
       phone: "",
-      email: "",     // usata anche per le richieste privacy
+      email: "blendcafelab@gmail.com",     // usata anche per le richieste privacy
       instagram: ""  // nome del profilo senza @, es. "blend.marinadipisa" (facoltativo)
     }
   };
@@ -75,7 +75,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.12.1";
+  const APP_VERSION = "1.13";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -2550,10 +2550,10 @@
       h("h4", { text: "Come avviene l'invio" }),
       h("p", null, "Il sito compone un messaggio che invii tu su WhatsApp (servizio di Meta). Per la stampa in cucina, una copia dell'ordine (lo scontrino, con nome, modalità, indirizzo, allergie e note) resta sul server del sito (Cloudflare) per al massimo 48 ore: si apre solo con il link segreto in fondo al messaggio e poi si cancella da sola. Il carrello resta solo sul tuo telefono per al massimo " + CONFIG.cartMaxAgeHours + " ore; con il pagamento online, i dati dell'ordine in attesa al massimo 3 ore. Dopo l'invio, per il tasto \"Riordina\" il telefono ricorda solo i prodotti dell'ultimo ordine (mai nome, indirizzo o allergie) per al massimo " + LAST_MAX_DAYS + " giorni: puoi cancellarli con la ✕."),
       h("h4", { text: "Per quanto tempo" }),
-      h("p", null, "Sul server del sito lo scontrino resta al massimo 48 ore e i registri tecnici (pagina richiesta, orario, errori) al massimo 3 giorni. Le chat WhatsApp degli ordini: ", fill(""), "."),
+      h("p", null, "Sul server del sito lo scontrino resta al massimo 48 ore e i registri tecnici (pagina richiesta, orario, errori) al massimo 3 giorni. Le chat WhatsApp degli ordini si cancellano automaticamente dopo 90 giorni, grazie ai messaggi temporanei attivi sul nostro numero."),
       h("p", null, "Per statistiche interne contiamo, in forma anonima, i prodotti ordinati, le scelte (es. ingredienti), il giorno e la fascia oraria: senza nome, telefono, indirizzo, note o allergie. Da questi numeri non si può risalire a nessuno, quindi non sono dati personali e restano senza scadenza."),
       h("h4", { text: "I tuoi diritti" }),
-      h("p", null, "Puoi chiedere accesso, rettifica o cancellazione dei dati, revocare il consenso e presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).")
+      h("p", null, "Puoi chiedere accesso, rettifica o cancellazione dei dati e revocare il consenso scrivendo a ", fill(b.email), ". Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).")
     );
   }
 

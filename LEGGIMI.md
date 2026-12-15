@@ -112,7 +112,11 @@ Le tabelle si creano da sole al primo ordine. Senza D1 il sito funziona uguale, 
 
 ## Dati da completare (in `public/app.js`, sezione CONFIGURAZIONE)
 
-Ragione sociale, partita IVA, indirizzo, telefono, Instagram, orari e giorni di chiusura, zone di consegna
-e ordine minimo, conservazione dei messaggi per l'informativa privacy, allergeni dei prodotti che nel menu
+Titolare, indirizzo, partita IVA ed email sono inseriti. Sul telefono del locale deve restare attivo il timer
+dei messaggi temporanei di WhatsApp a 90 giorni: l'informativa lo dichiara.
+
+Ancora da inserire:
+
+Telefono, Instagram, orari e giorni di chiusura, zone di consegna e ordine minimo, allergeni dei prodotti che nel menu
 del locale mancano. Prezzi e piatti si cambiano in `public/app.js`; Claude riallinea anche il listino del
 server (`worker/lib/listino.mjs`), altrimenti il pagamento online si blocca per sicurezza.
