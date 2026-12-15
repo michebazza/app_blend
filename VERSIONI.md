@@ -3,6 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.13.3 – 15 dicembre 2026
+- App installata (icona nella Home): niente più pagina di caricamento del sito. Dal tocco dell'icona si vede solo la
+  schermata di avvio di Android (che nessun sito può togliere) e poi subito il sito. Nel browser (es. dal QR) la
+  pagina di caricamento resta, perché lì è l'unica schermata di attesa.
+
 ## 1.13.2 – 15 dicembre 2026
 - Avvio dell'app su Android senza "stacco": l'icona è il disco bianco con il logo della pagina di caricamento, e nella
   pagina di caricamento il disco ora sta esattamente al centro dello schermo. La schermata che Android mostra al
