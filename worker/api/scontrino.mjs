@@ -212,13 +212,61 @@ const notFound = () => new Response(
   `<p>L'ordine completo resta comunque nel messaggio WhatsApp.</p></body></html>`,
   { status: 404, headers: PAGE_HEADERS });
 
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function base64(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  return btoa(bin);
+}
+
+// Pagina che si apre dal link nel messaggio: un solo grande pulsante che manda il PDF direttamente a RawBT
+// (link rawbt:data:application/pdf;base64,… → stampa subito, senza Condividi). Niente codice nella pagina.
+function printPage(model, token, pdf) {
+  const href = "rawbt:data:application/pdf;base64," + base64(pdf);
+  const when = model.when === "asap" ? "Prima possibile" : "Ore " + model.when;
+  const total = model.total != null ? "€ " + eur(model.total) : "";
+  const pezzi = model.items.reduce((n, it) => n + it.qty, 0);
+  const html = `<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Stampa ${esc(model.code)}</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f1ea;color:#1f2421;display:flex;flex-direction:column;padding:16px;gap:14px;min-height:100%}
+.info{background:#fff;border-radius:16px;padding:14px 16px;line-height:1.35}
+.code{font-size:.85rem;color:#5b625e}.mode{font-size:1.35rem;font-weight:800;margin:2px 0}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:1rem}.row b{white-space:nowrap}
+.allergie{margin-top:8px;border:2px solid #1f2421;border-radius:10px;padding:6px 10px;font-weight:700}
+.print{flex:1;min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+background:#1f6b45;color:#fff;text-decoration:none;border-radius:22px;font-size:2.4rem;font-weight:800;letter-spacing:.02em;
+box-shadow:0 8px 24px rgba(31,107,69,.35);-webkit-tap-highlight-color:transparent}
+.print:active{transform:scale(.98);background:#185737}.print span{font-size:4rem;line-height:1}
+.print small{font-size:1rem;font-weight:600;opacity:.85}
+.pdf{text-align:center;font-size:.95rem;color:#5b625e;padding:6px}
+</style></head><body>
+<div class="info">
+<div class="code">Ordine ${esc(model.code)} · ricevuto ${esc(model.created)}</div>
+<div class="mode">${esc(MODES[model.mode] || "")}${model.mode === "tavolo" && model.table ? " · Tavolo " + esc(model.table) : ""} · ${esc(when)}</div>
+<div class="row"><span>${esc(model.name)}</span><b>${esc(total)}</b></div>
+<div class="row"><span>${pezzi} ${pezzi === 1 ? "prodotto" : "prodotti"}</span><span>${esc(String(model.payment).slice(0, 40))}</span></div>
+${model.allergies ? `<div class="allergie">⚠ Allergie: ${esc(model.allergies)}</div>` : ""}
+</div>
+<a class="print" href="${href}"><span>🖨️</span>STAMPA<small>tocca per stampare con RawBT</small></a>
+<a class="pdf" href="/scontrino/${token}.pdf">Apri il PDF</a>
+</body></html>`;
+  return new Response(html, { headers: PAGE_HEADERS });
+}
+
 export async function stampaScontrino(req) {
   if (req.method !== "GET" && req.method !== "HEAD") return json({ error: "Metodo non consentito." }, 405);
-  const token = new URL(req.url).pathname.replace(/\/+$/, "").split("/").pop();
+  const last = new URL(req.url).pathname.replace(/\/+$/, "").split("/").pop();
+  const wantPdf = last.endsWith(".pdf");
+  const token = wantPdf ? last.slice(0, -4) : last;
   if (!TOKEN.test(token) || !ENV.KV) return notFound();
   const model = await ENV.KV.get(KEY(token), "json");
   if (!model || !CODE.test(String(model.code || ""))) return notFound();
   const pdf = receiptFile(model);
+  if (!wantPdf) return printPage(model, token, pdf);
   return new Response(req.method === "HEAD" ? null : pdf, {
     headers: {
       "Content-Type": "application/pdf",

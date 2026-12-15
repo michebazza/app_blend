@@ -68,8 +68,8 @@ con lo stesso codice ordine e lo stesso importo.
 ## Scontrino da stampare (stampante termica 80 mm)
 
 In fondo a ogni messaggio WhatsApp c'è il link "Scontrino da stampare". Dal telefono del locale si tocca il
-link e si apre un PDF largo 80 mm (area stampata 72 mm), alto quanto l'ordine, in nero su bianco: si stampa
-con RawBT (Condividi → RawBT, oppure Stampa).
+link, si apre una pagina con il pulsante STAMPA e un tocco manda a RawBT il PDF largo 80 mm (area stampata
+72 mm), alto quanto l'ordine, in nero su bianco. "Apri il PDF" resta per le emergenze.
 
 - Prezzi e totale dello scontrino li ricalcola il server dal listino. Se il cliente ha visto un totale
   diverso, o se il listino non torna (pagina del cliente vecchia), lo scontrino lo scrive in un riquadro

@@ -3,6 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.10.1 – 15 dicembre 2026
+- Il link dello scontrino apre una pagina con un grande pulsante STAMPA che manda il PDF direttamente a RawBT:
+  un tocco, senza Condividi. Sopra c'è un riepilogo (modalità, orario, nome, totale, allergie); "Apri il PDF" resta
+  per le emergenze.
+
 ## 1.10 – 14 dicembre 2026
 - Scontrino da stampare: in fondo al messaggio WhatsApp c'è un link che apre un PDF per stampante termica
   (larghezza 80 mm, area stampata 72 mm, altezza in base all'ordine, nero su bianco).
