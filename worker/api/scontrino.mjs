@@ -219,10 +219,23 @@ function base64(bytes) {
   return btoa(bin);
 }
 
-// Pagina che si apre dal link nel messaggio: un solo grande pulsante che manda il PDF direttamente a RawBT
-// (link rawbt:data:application/pdf;base64,… → stampa subito, senza Condividi). Niente codice nella pagina.
-function printPage(model, token, pdf) {
-  const href = "rawbt:data:application/pdf;base64," + base64(pdf);
+// Pagina che si apre dal link nel messaggio. Sul telefono Android del locale manda SUBITO il PDF a RawBT
+// (stampa diretta, senza Condividi): basta toccare il link su WhatsApp. Lo fa una sola volta per ordine
+// in quella scheda, così tornando indietro non ristampa; il pulsante STAMPA serve per ristampare.
+// Link nel formato ufficiale di RawBT: intent:…#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;
+// (va dritto a RawBT, senza scegliere l'app). Se RawBT non c'è (es. il cliente apre il link), si resta qui.
+const RAWBT_PKG = "ru.a402d.rawbtprinter";
+const AUTO_PRINT_JS = `(function(){var a=document.getElementById("stampa");
+if(!/Android/i.test(navigator.userAgent)){document.body.className="altro";return;}
+var k="stampato:"+location.pathname,fatto=true;
+try{fatto=sessionStorage.getItem(k)==="1";sessionStorage.setItem(k,"1");}catch(e){}
+if(!fatto){document.body.className="invio";setTimeout(function(){document.body.className="";},4000);location.href=a.href;}})();`;
+
+function printPage(model, token, pdf, origin) {
+  const data = "data:application/pdf;base64," + base64(pdf);
+  const back = encodeURIComponent(`${origin}/scontrino/${token}#fatto`);
+  const intent = `intent:${data}#Intent;scheme=rawbt;package=${RAWBT_PKG};S.browser_fallback_url=${back};end;`;
+  const nonce = base64(crypto.getRandomValues(new Uint8Array(16)));
   const when = model.when === "asap" ? "Prima possibile" : "Ore " + model.when;
   const total = model.total != null ? "€ " + eur(model.total) : "";
   const pezzi = model.items.reduce((n, it) => n + it.qty, 0);
@@ -237,12 +250,15 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .code{font-size:.85rem;color:#5b625e}.mode{font-size:1.35rem;font-weight:800;margin:2px 0}
 .row{display:flex;justify-content:space-between;gap:10px;font-size:1rem}.row b{white-space:nowrap}
 .allergie{margin-top:8px;border:2px solid #1f2421;border-radius:10px;padding:6px 10px;font-weight:700}
-.print{flex:1;min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+.print{flex:1;min-height:42vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
 background:#1f6b45;color:#fff;text-decoration:none;border-radius:22px;font-size:2.4rem;font-weight:800;letter-spacing:.02em;
 box-shadow:0 8px 24px rgba(31,107,69,.35);-webkit-tap-highlight-color:transparent}
 .print:active{transform:scale(.98);background:#185737}.print span{font-size:4rem;line-height:1}
-.print small{font-size:1rem;font-weight:600;opacity:.85}
-.pdf{text-align:center;font-size:.95rem;color:#5b625e;padding:6px}
+.print small{font-size:1rem;font-weight:600;opacity:.85;text-align:center;padding:0 12px}
+.stato{display:none}.invio .stato{display:block}.invio .pronto{display:none}
+.solo-android{display:none}.altro .solo-android{display:block}.altro .print{opacity:.45;pointer-events:none}
+.links{display:flex;justify-content:center;gap:22px;font-size:.95rem;padding:4px}.links a{color:#5b625e}
+.note{text-align:center;font-size:.95rem;color:#5b625e;margin:0}
 </style></head><body>
 <div class="info">
 <div class="code">Ordine ${esc(model.code)} · ricevuto ${esc(model.created)}</div>
@@ -251,10 +267,16 @@ box-shadow:0 8px 24px rgba(31,107,69,.35);-webkit-tap-highlight-color:transparen
 <div class="row"><span>${pezzi} ${pezzi === 1 ? "prodotto" : "prodotti"}</span><span>${esc(String(model.payment).slice(0, 40))}</span></div>
 ${model.allergies ? `<div class="allergie">⚠ Allergie: ${esc(model.allergies)}</div>` : ""}
 </div>
-<a class="print" href="${href}"><span>🖨️</span>STAMPA<small>tocca per stampare con RawBT</small></a>
-<a class="pdf" href="/scontrino/${token}.pdf">Apri il PDF</a>
+<a class="print" id="stampa" href="${intent}"><span>🖨️</span>STAMPA<small class="pronto">tocca per stampare (o ristampare) con RawBT</small><small class="stato">invio a RawBT…</small></a>
+<p class="note solo-android">La stampa parte dal telefono Android del locale, con RawBT.</p>
+<div class="links"><a href="rawbt:${data}">Altro metodo</a><a href="/scontrino/${token}.pdf">Apri il PDF</a></div>
+<script nonce="${nonce}">${AUTO_PRINT_JS}</script>
 </body></html>`;
-  return new Response(html, { headers: PAGE_HEADERS });
+  return new Response(html, {
+    headers: Object.assign({}, PAGE_HEADERS, {
+      "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+    })
+  });
 }
 
 export async function stampaScontrino(req) {
@@ -266,7 +288,7 @@ export async function stampaScontrino(req) {
   const model = await ENV.KV.get(KEY(token), "json");
   if (!model || !CODE.test(String(model.code || ""))) return notFound();
   const pdf = receiptFile(model);
-  if (!wantPdf) return printPage(model, token, pdf);
+  if (!wantPdf) return printPage(model, token, pdf, new URL(req.url).origin);
   return new Response(req.method === "HEAD" ? null : pdf, {
     headers: {
       "Content-Type": "application/pdf",

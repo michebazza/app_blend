@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.10.2 – 15 dicembre 2026
+- Stampa automatica: sul telefono Android del locale, toccando il link su WhatsApp lo scontrino parte subito per
+  RawBT, senza altri tocchi (una volta per ordine: tornando indietro non ristampa).
+- Collegamento a RawBT nel formato ufficiale (va dritto all'app, senza scegliere); il pulsante STAMPA serve per
+  ristampare; "Altro metodo" e "Apri il PDF" restano come riserva.
+
 ## 1.10.1 – 15 dicembre 2026
 - Il link dello scontrino apre una pagina con un grande pulsante STAMPA che manda il PDF direttamente a RawBT:
   un tocco, senza Condividi. Sopra c'è un riepilogo (modalità, orario, nome, totale, allergie); "Apri il PDF" resta
