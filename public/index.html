@@ -38,9 +38,10 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
 .splash{padding:24px}
 .no-splash .splash{display:none}
 .splash.is-leaving{animation:sp-leave .45s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
-.splash-inner{max-width:320px}
-.splash-ring-wrap{position:relative;width:172px;height:172px;margin:0 auto 26px!important;animation:sp-pop .6s cubic-bezier(.22,1,.36,1) both}
-.splash-ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.splash-inner{position:relative;max-width:320px}
+.splash-ring-wrap{position:relative;width:172px;height:172px;margin:0 auto!important}
+.splash-below{position:absolute;left:50%;top:100%;width:min(320px,calc(100vw - 48px));transform:translateX(-50%);padding-top:26px!important}
+.splash-ring{position:absolute;inset:0;transform:rotate(-90deg);animation:sp-fade .5s ease both}
 .ring-track{fill:none;stroke:#cfe0d8;stroke-width:4;opacity:.7}
 .ring-fill{fill:none;stroke:#255946;stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:97}
 .splash-disc{position:absolute;inset:14px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(37,89,70,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -52,10 +53,11 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
 .splash-text{margin-top:6px;font-size:1rem;color:#646b66;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .3s both}
 .splash-loading{margin-top:18px;font-size:.82rem;color:#646b66;letter-spacing:.08em;font-variant-numeric:tabular-nums;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .4s both}
 @keyframes sp-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes sp-fade{from{opacity:0}to{opacity:1}}
 @keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes sp-leave{from{opacity:1}to{opacity:0;visibility:hidden;transform:scale(1.02)}}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.splash-ring-wrap,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.splash-ring,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}
   </style>
   <script>try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
   <link rel="preload" href="styles.css" as="style">
@@ -76,9 +78,11 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
           <span class="splash-logo-fallback">BLEND</span>
         </div>
       </div>
-      <p class="splash-title">Grazie per averci scelto</p>
-      <p class="splash-text">Promettiamo il servizio più efficiente possibile.</p>
-      <p class="splash-loading"><span class="splash-pct" id="splashPct">2</span>%</p>
+      <div class="splash-below">
+        <p class="splash-title">Grazie per averci scelto</p>
+        <p class="splash-text">Promettiamo il servizio più efficiente possibile.</p>
+        <p class="splash-loading"><span class="splash-pct" id="splashPct">2</span>%</p>
+      </div>
     </div>
   </div>
   <script>

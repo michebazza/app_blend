@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.13.2 – 15 dicembre 2026
+- Avvio dell'app su Android senza "stacco": l'icona è il disco bianco con il logo della pagina di caricamento, e nella
+  pagina di caricamento il disco ora sta esattamente al centro dello schermo. La schermata che Android mostra al
+  tocco dell'icona coincide così con l'inizio del caricamento; poi compaiono l'anello e le scritte.
+- Tolte le icone "maskable" (sui telefoni Samsung creavano un riquadro attorno all'icona nella schermata di avvio).
+
 ## 1.13.1 – 15 dicembre 2026
 - Logo scontornato bene (sfondo trasparente, anche dentro le lettere) e nuove icone dell'app: su Android la
   schermata di avvio mostra il logo pulito sul fondo crema, senza riquadro bianco né tagli; icone "maskable"
