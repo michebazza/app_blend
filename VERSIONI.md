@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.12.1 – 15 dicembre 2026
+- Statistiche anonime attivate: collegato l'archivio D1 "blend-statistiche".
+
 ## 1.12 – 15 dicembre 2026
 - Statistiche anonime nella pagina Gestione (scheda "Statistiche"): ordini, incasso, scontrino medio, modalità,
   poké per misura, prodotti più ordinati, ingredienti e scelte più frequenti, ordini per ora; oggi, 7 e 30 giorni,

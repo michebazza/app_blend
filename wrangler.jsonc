@@ -22,6 +22,11 @@
     { "binding": "BLEND_KV", "id": "45fceb5948a248b6ac55c82d853fb9a3" }
   ],
 
+  // Statistiche anonime degli ordini (solo contatori, mai dati personali): archivio D1 "blend-statistiche"
+  "d1_databases": [
+    { "binding": "BLEND_DB", "database_name": "blend-statistiche", "database_id": "c12a818a-b040-4d03-9962-c1d864970b3f" }
+  ],
+
   // Limiti di richieste per indirizzo IP, ogni 60 secondi
   "ratelimits": [
     { "name": "RL_CREA", "namespace_id": "4201", "simple": { "limit": 10, "period": 60 } },

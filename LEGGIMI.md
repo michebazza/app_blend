@@ -85,8 +85,7 @@ Ogni ordine inviato dal sito aggiunge solo contatori anonimi: prodotti e misure,
 ora e modalità, incasso. Mai nome, telefono, indirizzo, note, allergie, codice ordine o indirizzo IP: per questo
 si possono tenere senza scadenza. Si vedono nella pagina Gestione (stesso PIN), per oggi, 7 e 30 giorni e 12 mesi.
 
-Per attivarle serve un archivio D1 (gratuito): Cloudflare → Storage & Databases → D1 SQL Database → Create →
-nome `blend-statistiche`. Dare l'ID a Claude, che lo scrive in `wrangler.jsonc` (binding `BLEND_DB`).
+Archivio D1 (gratuito) `blend-statistiche`, collegato in `wrangler.jsonc` (binding `BLEND_DB`).
 Le tabelle si creano da sole al primo ordine. Senza D1 il sito funziona uguale, solo senza statistiche.
 
 ## Protezioni attive
