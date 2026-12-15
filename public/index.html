@@ -59,7 +59,7 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash-ring,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}
   </style>
-  <script>try{var a=matchMedia("(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)").matches||navigator.standalone===true;if(a||sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
+  <script>try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
   <link rel="preload" href="styles.css" as="style">
   <script src="app.js" defer></script>
 </head>

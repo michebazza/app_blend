@@ -3,6 +3,9 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.13.4 – 15 dicembre 2026
+- Rimessa la pagina di caricamento del sito anche nell'app installata (annulla la 1.13.3).
+
 ## 1.13.3 – 15 dicembre 2026
 - App installata (icona nella Home): niente più pagina di caricamento del sito. Dal tocco dell'icona si vede solo la
   schermata di avvio di Android (che nessun sito può togliere) e poi subito il sito. Nel browser (es. dal QR) la
