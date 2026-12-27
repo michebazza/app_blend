@@ -3,6 +3,12 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.16.2 – 27 dicembre 2026
+- Correzione definitiva del blocco: codice e stile hanno il numero di versione nel nome (es. app-1.16.2.js) e la copia
+  sul telefono si salva tutta insieme o per niente. Una pagina usa sempre il codice della sua versione.
+- Se il sito non riesce comunque a partire, si ripara da solo una volta; se non basta, compare un avviso con
+  "Riprova" e "Ordina su WhatsApp". Stessa protezione per la pagina Gestione.
+
 ## 1.16.1 – 27 dicembre 2026 (correzione urgente)
 - Sui telefoni che avevano già aperto il sito poteva restare salvata la pagina vecchia insieme al codice nuovo: il sito
   si fermava sulla schermata di caricamento. Ora la copia salvata si scarica tutta insieme dal sito, chi è bloccato riparte

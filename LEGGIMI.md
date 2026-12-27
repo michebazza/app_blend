@@ -103,6 +103,13 @@ per testo: italiano | inglese | francese | tedesco | spagnolo. Dopo una modifica
 che riscrive `public/lingue/*.json`. **Quando si aggiunge un piatto o si cambia una descrizione va aggiunta anche la sua
 riga**: un testo senza traduzione si vede in italiano.
 
+## Pubblicare una versione (importante)
+
+Si modificano `public/app.js`, `public/styles.css`, `public/gestione.js` e `public/index.html`, si cambia `APP_VERSION` in
+`public/app.js` e poi si lancia **`node strumenti/pubblica.mjs`**: crea `app-<versione>.js`, `styles-<versione>.css` e
+`gestione-<versione>.js` e aggiorna pagine e service worker. Senza questo passo le modifiche non arrivano ai clienti.
+I file delle ultime 12 versioni restano sul sito: servono ai telefoni che hanno ancora la pagina vecchia.
+
 ## Aggiornamenti e apertura veloce
 
 Il sito si apre dalla copia salvata sul telefono (apertura immediata) e intanto scarica la versione nuova:

@@ -10,8 +10,11 @@
     if (!paying) { location.replace("https://blend.nologohub.com" + location.pathname + location.search + location.hash); return; }
   }
 
-  // La pagina salvata sul telefono è di una versione più vecchia di questo codice (manca un suo pezzo):
-  // si butta la copia salvata, si riscarica tutto e si riapre. Un solo tentativo al minuto, per non girare a vuoto.
+  const APP_VERSION = "1.16.2";
+
+  // Ogni pagina usa il codice della sua versione (app-<versione>.js, vedi strumenti/pubblica.mjs). Questo stesso file si
+  // chiama anche app.js per le pagine salvate sui telefoni prima della 1.16.2: se la pagina è di un'altra versione si butta
+  // la copia salvata, si riscarica tutto e si riapre. Un solo tentativo al minuto, per non girare a vuoto.
   function repair() {
     const KEY = "blend-riparazione";
     try {
@@ -20,12 +23,12 @@
     } catch (e) { return false; }
     (async () => {
       try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* niente copia salvata */ }
-      await Promise.all(["./", "index.html", "app.js", "styles.css"].map(u => fetch(u, { cache: "reload" }).catch(() => null)));
+      await Promise.all(["./", "index.html"].map(u => fetch(u, { cache: "reload" }).catch(() => null)));
       location.reload();
     })();
     return true;
   }
-  if (["picDialog", "custTableLabel", "piccininoFeeRow", "allergyPicks"].some(id => !document.getElementById(id)) && repair()) return;
+  if (document.documentElement.dataset.v !== APP_VERSION && repair()) return;
 
   // ===================================================================
   //  CONFIGURAZIONE — da compilare e verificare a cura del locale
@@ -99,7 +102,6 @@
   const PICCININO_ID = "modo|piccinino";      // interruttore nella pagina Gestione
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.16.1";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -2951,13 +2953,18 @@
   // In italiano si parte subito. In un'altra lingua si aspettano i suoi testi (già in arrivo da index.html, il più
   // delle volte dalla copia salvata) per al massimo 5 secondi: se non arrivano, il sito si apre in italiano.
   const lingua = window.blendLingua;
-  if (!lingua || lingua.code === "it" || !hasOwn(LINGUE, lingua.code) || !lingua.testi) init();
+  // Se l'avvio si interrompe, index.html ripara la copia salvata o mostra come ordinare su WhatsApp
+  const start = () => {
+    try { init(); window.blendPronto = true; }
+    catch (e) { console.error("Avvio non riuscito:", e); if (window.blendGuasto) window.blendGuasto(); }
+  };
+  if (!lingua || lingua.code === "it" || !hasOwn(LINGUE, lingua.code) || !lingua.testi) start();
   else Promise.race([lingua.testi, new Promise(done => setTimeout(done, 5000, null))]).catch(() => null).then(d => {
     if (d && typeof d === "object" && !Array.isArray(d)) {
       DICT = Object.fromEntries(Object.entries(d).filter(([, v]) => typeof v === "string"));
       LANG = lingua.code;
     }
     document.documentElement.lang = LANG;
-    init();
+    start();
   });
 })();

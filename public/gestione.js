@@ -8,6 +8,19 @@
     location.replace("https://blend.nologohub.com" + location.pathname + location.search + location.hash);
     return;
   }
+  // Pagina salvata prima della 1.16.2 con questo codice più nuovo: si riscarica tutto e si riapre (un tentativo al minuto)
+  if (!document.documentElement.dataset.v) {
+    let again = false;
+    try { again = Date.now() - (Number(sessionStorage.getItem("blend-riparazione")) || 0) > 60000; sessionStorage.setItem("blend-riparazione", String(Date.now())); } catch (e) { /* niente */ }
+    if (again) {
+      (async () => {
+        try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* niente */ }
+        await Promise.all(["gestione.html", "gestione"].map(u => fetch(u, { cache: "reload" }).catch(() => null)));
+        location.reload();
+      })();
+      return;
+    }
+  }
   const $ = (id) => document.getElementById(id);
   let pin = "";
   const PASS_KEY = "blend-gestione-tablet-v1";

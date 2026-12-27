@@ -1357,3 +1357,9 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 .btn-primary:disabled, .wa-btn:disabled { color: rgba(255, 255, 255, 0.85); -webkit-text-fill-color: rgba(255, 255, 255, 0.85); }
 
 .footer-version { margin-top: 12px; font-size: 0.72rem; opacity: 0.6; }
+
+/* Avviso di guasto: sopra a tutto, anche alla pagina di caricamento */
+.guasto { position: fixed; z-index: 100000; left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); max-width: 460px; margin: 0 auto;
+  background: #fff; color: #1f2421; border-radius: 18px; padding: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.28); display: grid; gap: 10px; text-align: center; font-size: 0.95rem; }
+.guasto[hidden] { display: none; }
+.guasto a { display: block; padding: 12px; border-radius: 12px; text-decoration: none; }

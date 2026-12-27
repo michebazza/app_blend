@@ -1,6 +1,6 @@
 # Intestazioni di sicurezza delle pagine del sito (Cloudflare le applica a tutti i file di public/)
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-t/HLx2gFnnqwXZGRRNlH01Bi3Hy9T2nlAFSGZFFS3Ns=' 'sha256-6GMPZAJZj+l1tu69hmuleZLKPvEXH7rfZ0i7uSe+bTw='; style-src 'self' 'sha256-14gt4o9DC3MXTMk8fWwv4z+N1bLtxUq+nvTh+NhmgoQ='; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types blend
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ByQA6X5C3olYtJZelSx2qov24NFURVU9PhdqGiI9HGc=' 'sha256-ZzVBqDxDyogda+Irfqv1pBfFvTkHAnRJYrseonG2Pa0='; style-src 'self' 'sha256-14gt4o9DC3MXTMk8fWwv4z+N1bLtxUq+nvTh+NhmgoQ='; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types blend
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
@@ -9,19 +9,29 @@
   Cross-Origin-Resource-Policy: same-origin
   Strict-Transport-Security: max-age=31536000
 
-# Il service worker va sempre ricontrollato, così gli aggiornamenti arrivano subito
+# Service worker e file senza numero di versione (per le pagine salvate prima della 1.16.2): sempre ricontrollati
 /sw.js
   Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+/styles.css
+  Cache-Control: no-cache
+/gestione.js
+  Cache-Control: no-cache
 
-# Pagina, stile e codice: il telefono usa subito la copia che ha già e intanto scarica quella nuova
-# (serve soprattutto all'iPhone, che all'avvio a freddo spesso non passa dal service worker)
+# File con il numero di versione nel nome: non cambiano mai, il telefono li tiene
+/app-*
+  Cache-Control: public, max-age=31536000, immutable
+/styles-*
+  Cache-Control: public, max-age=31536000, immutable
+/gestione-*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pagina: il telefono usa subito la copia che ha già e intanto scarica quella nuova (serve all'iPhone, che all'avvio a
+# freddo spesso non passa dal service worker). Ogni pagina chiama il codice della sua versione, quindi non si mescolano.
 /
   Cache-Control: max-age=0, stale-while-revalidate=2592000
 /index.html
-  Cache-Control: max-age=0, stale-while-revalidate=2592000
-/app.js
-  Cache-Control: max-age=0, stale-while-revalidate=2592000
-/styles.css
   Cache-Control: max-age=0, stale-while-revalidate=2592000
 /lingue/*
   Cache-Control: max-age=0, stale-while-revalidate=2592000

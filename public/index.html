@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-v="1.16.2">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -75,6 +75,25 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
   </style>
   <script>
 try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}
+// Rete di sicurezza: se il codice del sito non parte, prima si ripara la copia salvata sul telefono (una volta),
+// poi si mostra un avviso con il pulsante per riprovare e quello per ordinare su WhatsApp.
+(function () {
+  var KEY = "blend-riparazione";
+  function avviso() { var b = document.getElementById("guasto"); if (b && !window.blendPronto) b.hidden = false; }
+  window.blendGuasto = function () {
+    if (window.blendPronto) return;
+    try {
+      if (Date.now() - (Number(sessionStorage.getItem(KEY)) || 0) < 60000) return avviso();
+      sessionStorage.setItem(KEY, String(Date.now()));
+    } catch (e) { return avviso(); }
+    var via = window.caches ? caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n); })); }) : Promise.resolve();
+    via.catch(function () {}).then(function () { return fetch("./", { cache: "reload" }); }).then(function (r) { if (r.ok) location.reload(); else avviso(); }).catch(avviso);
+  };
+  addEventListener("error", function (e) {                  // il file del codice non si è scaricato
+    var t = e.target; if (t && t.tagName === "SCRIPT" && /\/app[-.\d]*\.js/.test(t.src || "")) window.blendGuasto();
+  }, true);
+  setTimeout(avviso, 20000);                                // rete lentissima: intanto si può ordinare su WhatsApp
+})();
 // Lingua: quella scelta a mano, altrimenti la prima del telefono tra quelle disponibili, altrimenti inglese.
 // I testi della lingua si chiedono subito, insieme al resto, così il menu non aspetta.
 (function () {
@@ -94,8 +113,8 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
   window.blendLingua.testi = fetch("lingue/" + code + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 })();
   </script>
-  <link rel="preload" href="styles.css" as="style">
-  <script src="app.js" defer></script>
+  <link rel="preload" href="styles-1.16.2.css" as="style">
+  <script src="app-1.16.2.js" defer></script>
 </head>
 <body>
 
@@ -138,8 +157,8 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
     new PerformanceObserver(function (list) {
       list.getEntries().forEach(function (e) {
         var n = e.name.split("?")[0];
-        if (/\/styles\.css$/.test(n)) mark("stile");
-        else if (/\/app\.js$/.test(n)) mark("codice");
+        if (/\/styles[-.\d]*\.css$/.test(n)) mark("stile");
+        else if (/\/app[-.\d]*\.js$/.test(n)) mark("codice");
       });
     }).observe({ type: "resource", buffered: true });
   } catch (e) { /* browser senza questa funzione: bastano gli eventi qui sotto */ }
@@ -174,7 +193,7 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
 })();
   </script>
   <!-- Il resto della grafica arriva dopo: intanto la schermata di benvenuto è già visibile -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-1.16.2.css">
 
   <a class="skip-link" href="#main">Vai al menu</a>
 
@@ -449,6 +468,14 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
       <button type="button" class="wa-btn" id="paidSend">Invia l'ordine su WhatsApp</button>
     </div>
   </dialog>
+
+  <!-- AVVISO: il sito non è partito (si vede solo in caso di guasto) -->
+  <div class="guasto" id="guasto" role="alert" hidden>
+    <p><strong>Il sito non si è aperto bene.</strong> Riprova, oppure scrivici l'ordine su WhatsApp.</p>
+    <p lang="en">The site did not open properly. Try again, or send us your order on WhatsApp.</p>
+    <a class="btn-primary" href="/?riprova=1">Riprova · Try again</a>
+    <a class="btn-secondary" href="https://wa.me/393289429747">Ordina su WhatsApp</a>
+  </div>
 
   <!-- FINESTRA: SECONDO MESSAGGIO, PER IL PICCININO -->
   <dialog class="sheet" id="picDialog" aria-labelledby="picTitle">
