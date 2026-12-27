@@ -3,7 +3,7 @@
 // "Ricorda questo tablet": dopo il PIN giusto il server può dare un pass firmato valido un anno.
 // Il pass non contiene il PIN; smette di valere se il PIN cambia o alla scadenza.
 import { json, fromOwnSite, hmac, sameBytes, b64url, ENV } from "../lib/sicurezza.mjs";
-import { CATALOG, CATALOG_IDS } from "../lib/catalogo.mjs";
+import { CATALOG, CATALOG_IDS, SWITCHES } from "../lib/catalogo.mjs";
 import { readSoldOut, writeSoldOut } from "../lib/esauriti.mjs";
 import { readStats } from "../lib/statistiche.mjs";
 
@@ -98,7 +98,7 @@ export default async function gestione(req) {
   }
   try {
     if (body.ids === undefined) {                     // accesso: elenco e stato attuale
-      const out = { ids: await readSoldOut(), catalog: CATALOG };
+      const out = { ids: await readSoldOut(), catalog: CATALOG, switches: SWITCHES };
       if (!viaPass && body.ricorda === true) Object.assign(out, await makePass());
       return json(out);
     }

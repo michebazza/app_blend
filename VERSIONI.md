@@ -3,6 +3,16 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.16 – 27 dicembre 2026
+- **"Sono al Piccinino"** (pronta, compare quando si inserisce il numero WhatsApp del Piccinino): quarta modalità,
+  € 2,00 su tutto l'ordine, tavolo obbligatorio, si paga al Piccinino.
+- Doppio messaggio: prima l'ordine completo al Blend, poi un pulsante grande "Avvisa il Piccinino" con un messaggio breve
+  (tavolo, nome, prodotti, totale da incassare). Allergie e note vanno solo al Blend. Se il telefono chiude il sito mentre
+  si è su WhatsApp, il secondo passo si ritrova alla riapertura (per 30 minuti).
+- Scontrino: "AL PICCININO" e "TAVOLO …" in grande.
+- Gestione: interruttore "Ordini dal Piccinino" (Attivi/Fermi) per le emergenze. "Rimetti tutto disponibile" non lo riaccende.
+- Aprendo il carrello con la pagina aperta da un po' si ricontrollano esauriti e servizi fermi.
+
 ## 1.15 – 27 dicembre 2026
 - **Lingue**: il sito si apre da solo nella lingua del telefono: italiano, inglese, francese, tedesco o spagnolo
   (qualsiasi altra lingua: inglese). In alto a destra il pulsante 🌐 permette di cambiarla a mano; il telefono la ricorda.

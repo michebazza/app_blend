@@ -5,7 +5,9 @@ export const FEES = {
   eatInFeePerPoke: 1.00,
   deliveryMinOrder: 0,
   deliveryZones: [],
-  premiumCountsInLimit: true
+  premiumCountsInLimit: true,
+  piccininoFee: 2.00,
+  piccininoActive: false
 };
 
 export const POKE_SIZES = {

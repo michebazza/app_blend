@@ -16,6 +16,7 @@
   const clearPass = () => { try { localStorage.removeItem(PASS_KEY); } catch (e) { /* niente */ } };
   let pass = loadPass();
   let catalog = [];
+  let switches = [];                          // interruttori dei servizi (es. ordini dal Piccinino)
   let sold = new Set();
   let saveTimer = null, saving = false, pending = false;
 
@@ -51,7 +52,24 @@
     s.className = "adm-status" + (kind ? " " + kind : "");
   }
 
+  const isSwitch = (id) => switches.some(s => s.id === id);
+  function countText() {
+    const n = [...sold].filter(id => !isSwitch(id)).length;
+    return n ? `${n} ${n === 1 ? "prodotto esaurito" : "prodotti esauriti"}` : "Tutto disponibile";
+  }
+  const stateText = (id) => isSwitch(id) ? (sold.has(id) ? "Fermi" : "Attivi") : (sold.has(id) ? "Esaurito" : "Disponibile");
+
+  function renderSwitches() {
+    $("admSwitches").replaceChildren(...switches.map(x =>
+      el("button", { type: "button", class: "adm-item", "aria-pressed": String(sold.has(x.id)), dataset: { id: x.id },
+        onclick: (e) => toggle(x.id, e.currentTarget) },
+        el("span", { class: "adm-name", text: x.label }),
+        el("span", { class: "adm-switch", "aria-hidden": "true" }),
+        el("span", { class: "adm-state", text: stateText(x.id) }))));
+  }
+
   function render() {
+    renderSwitches();
     const q = $("admSearch").value.trim().toLowerCase();
     let shown = 0;
     $("admList").replaceChildren(...catalog.map(g => {
@@ -65,18 +83,18 @@
             onclick: (e) => toggle(x.id, e.currentTarget) },
             el("span", { class: "adm-name", text: x.label }),
             el("span", { class: "adm-switch", "aria-hidden": "true" }),
-            el("span", { class: "adm-state", text: sold.has(x.id) ? "Esaurito" : "Disponibile" }))
+            el("span", { class: "adm-state", text: stateText(x.id) }))
         )));
     }).filter(Boolean));
-    $("admCount").textContent = sold.size ? `${sold.size} ${sold.size === 1 ? "prodotto esaurito" : "prodotti esauriti"}` : "Tutto disponibile";
+    $("admCount").textContent = countText();
     if (!shown) $("admList").append(el("p", { class: "adm-empty", text: "Nessun prodotto con questo nome." }));
   }
 
   function toggle(id, btn) {
     if (sold.has(id)) sold.delete(id); else sold.add(id);
     btn.setAttribute("aria-pressed", String(sold.has(id)));
-    btn.querySelector(".adm-state").textContent = sold.has(id) ? "Esaurito" : "Disponibile";
-    $("admCount").textContent = sold.size ? `${sold.size} ${sold.size === 1 ? "prodotto esaurito" : "prodotti esauriti"}` : "Tutto disponibile";
+    btn.querySelector(".adm-state").textContent = stateText(id);
+    $("admCount").textContent = countText();
     scheduleSave();
   }
 
@@ -110,6 +128,7 @@
 
   function openPanel(d) {
     catalog = Array.isArray(d.catalog) ? d.catalog : [];
+    switches = Array.isArray(d.switches) ? d.switches : [];
     sold = new Set(Array.isArray(d.ids) ? d.ids : []);
     $("admLogin").hidden = true;
     $("admPanel").hidden = false;
@@ -175,11 +194,11 @@
   $("admSearch").addEventListener("input", render);
   let confirmAll = false;
   $("admAll").addEventListener("click", (e) => {
-    if (!sold.size) return;
+    if (![...sold].some(id => !isSwitch(id))) return;
     if (!confirmAll) { confirmAll = true; e.currentTarget.textContent = "Tocca di nuovo per confermare"; setTimeout(() => { confirmAll = false; $("admAll").textContent = "Rimetti tutto disponibile"; }, 3000); return; }
     confirmAll = false;
     e.currentTarget.textContent = "Rimetti tutto disponibile";
-    sold.clear();
+    sold = new Set([...sold].filter(isSwitch));      // i servizi fermati a mano restano fermi
     render();
     scheduleSave();
   });
@@ -188,7 +207,7 @@
   // ---------------- Statistiche (anonime) ----------------
   let statsDays = 7, statsBusy = false;
   const eur = (n) => "€ " + Number(n || 0).toFixed(2).replace(".", ",");
-  const MODE_NAMES = { asporto: "Asporto", tavolo: "Al tavolo", domicilio: "A domicilio" };
+  const MODE_NAMES = { asporto: "Asporto", tavolo: "Al tavolo", domicilio: "A domicilio", piccinino: "Al Piccinino" };
   const POKE_GROUPS = ["BASI", "PROTEINE", "VEGGY", "SALSE", "TOPPING", "CONDIMENTI"];
 
   function showTab(stats) {

@@ -8,7 +8,7 @@ const MAX_QTY = 50;
 const MAX_ITEMS = 60;
 const MAX_TOTAL_QTY = 100;     // pezzi in tutto per ordine
 const MAX_TOTAL_EUR = 1500;    // oltre questa cifra l'ordine va fatto per telefono
-const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio" };
+const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio", piccinino: "Al Piccinino" };
 const CUTLERY = ["Posate", "Bacchette", "Nessuna"];
 const POKE_PRINT_ORDER = ["base", "veggy", "protein", "condimento", "salsa", "topping"];   // come nel messaggio WhatsApp
 
@@ -134,6 +134,7 @@ export function priceOrder(body) {
     if (FEES.deliveryMinOrder > 0 && subtotal < FEES.deliveryMinOrder) throw bad("Non è stato raggiunto l'ordine minimo per la consegna.");
     lines.push({ name: "Consegna a domicilio", description: "", unit: FEES.deliveryFee, qty: 1, fee: true });
   }
+  if (mode === "piccinino") lines.push({ name: "Servizio al Piccinino", description: "", unit: FEES.piccininoFee, qty: 1, fee: true });
   const total = round2(lines.reduce((s, l) => s + l.unit * l.qty, 0));
   if (!Number.isFinite(total) || total <= 0) throw bad(CHANGED);
   if (total > MAX_TOTAL_EUR) throw bad("Ordine troppo grande per il pagamento online: chiama il locale.");

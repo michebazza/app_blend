@@ -1,6 +1,6 @@
 // Elenco di ciò che il locale può segnare come "esaurito": prodotti del menu (o singole varianti)
 // e ingredienti delle poké. Codici uguali a quelli usati dalla pagina (app.js).
-import { POKE_DATA, MENU_SECTIONS } from "./listino.mjs";
+import { FEES, POKE_DATA, MENU_SECTIONS } from "./listino.mjs";
 
 export const CATALOG = [];
 for (const sec of MENU_SECTIONS) {
@@ -25,7 +25,9 @@ for (const sec of MENU_SECTIONS) for (const item of sec.items) for (const opt of
   }
 }
 if (extraGroup.items.length) CATALOG.push(extraGroup);
-export const CATALOG_IDS = new Map(CATALOG.flatMap(g => g.items.map(x => [x.id, x.label])));
+// Servizi che il locale può fermare al volo dalla pagina Gestione (stesso archivio degli esauriti)
+export const SWITCHES = FEES.piccininoActive ? [{ id: "modo|piccinino", label: "📍 Ordini dal Piccinino" }] : [];
+export const CATALOG_IDS = new Map(CATALOG.flatMap(g => g.items).concat(SWITCHES).map(x => [x.id, x.label]));
 
 // Codici di ciò che c'è in un carrello già controllato da priceOrder
 export function cartIds(cart) {

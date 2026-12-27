@@ -88,6 +88,12 @@ si possono tenere senza scadenza. Si vedono nella pagina Gestione (stesso PIN), 
 Archivio D1 (gratuito) `blend-statistiche`, collegato in `wrangler.jsonc` (binding `BLEND_DB`).
 Le tabelle si creano da sole al primo ordine. Senza D1 il sito funziona uguale, solo senza statistiche.
 
+## Sono al Piccinino
+
+Si accende scrivendo il numero in `piccininoNumber` (CONFIG di `public/app.js`, solo cifre con prefisso 39) e rigenerando
+il listino del server; il supplemento è `piccininoFee`. Senza numero la scelta non compare da nessuna parte.
+In emergenza si ferma dalla pagina Gestione, primo interruttore in alto: sul sito sparisce entro circa un minuto.
+
 ## Lingue
 
 Italiano, inglese, francese, tedesco e spagnolo. La lingua la decide il telefono (piccolo script all'inizio di

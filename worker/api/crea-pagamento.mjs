@@ -40,6 +40,8 @@ export default async function creaPagamento(req) {
   if (buyerName.length < 2) return json({ error: "Manca il nome." }, 400);
   if (buyerEmail.length > 50 || !EMAIL.test(buyerEmail)) return json({ error: "Email non valida (massimo 50 caratteri)." }, 400);
 
+  if (body.mode === "piccinino") return json({ error: "Al Piccinino si paga direttamente lì." }, 400);
+
   let order;
   try {
     order = priceOrder(body);

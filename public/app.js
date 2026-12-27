@@ -17,6 +17,10 @@
     whatsappNumber: "393289429747",   // solo cifre, con prefisso 39
     deliveryFee: 2.50,                // costo consegna sull'intero ordine
     eatInFeePerPoke: 1.00,            // supplemento per ogni poké consumata al tavolo
+    // "Sono al Piccinino": il cliente ordina dal tavolo del Piccinino. Dopo l'ordine al Blend il sito gli fa mandare
+    // un secondo messaggio, breve, al Piccinino. Senza numero la scelta non compare. Si accende e si spegne in Gestione.
+    piccininoNumber: "",              // WhatsApp del Piccinino: solo cifre, con prefisso 39
+    piccininoFee: 2.00,               // supplemento sull'intero ordine
     deliveryMinOrder: 0,              // ordine minimo per la consegna (0 = nessun minimo)
     deliveryZones: [],                // es. ["Marina di Pisa", "Tirrenia"]; vuoto = nessun elenco
     premiumCountsInLimit: true,       // true = avocado/mango contano anche nel limite dei veggy
@@ -71,11 +75,14 @@
   const MODES = {
     asporto:   { label: "Lo porto via",  icon: "🛍️" },
     tavolo:    { label: "Lo mangio qui", icon: "🍽️" },
-    domicilio: { label: "A domicilio",   icon: "🛵" }
+    domicilio: { label: "A domicilio",   icon: "🛵" },
+    piccinino: { label: "Sono al Piccinino", icon: "📍", wa: "AL PICCININO" }
   };
+  const PICCININO_READY = /^\d{8,15}$/.test(CONFIG.piccininoNumber);
+  const PICCININO_ID = "modo|piccinino";      // interruttore nella pagina Gestione
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.15";
+  const APP_VERSION = "1.16";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -555,7 +562,7 @@
         clearSaved();
         return;
       }
-      if (hasOwn(MODES, data.mode)) state.mode = data.mode;
+      if (availableModes().includes(data.mode)) state.mode = data.mode;
       if (Array.isArray(data.cart)) state.cart = data.cart.map(normalizeCartItem).filter(Boolean);
     } catch (e) {
       clearSaved();
@@ -610,7 +617,8 @@
     const pokeQty = state.cart.reduce((s, it) => s + (it.type === "poke" ? it.qty : 0), 0);
     const eatIn = state.mode === "tavolo" ? round2(pokeQty * CONFIG.eatInFeePerPoke) : 0;
     const delivery = state.mode === "domicilio" && qty > 0 ? CONFIG.deliveryFee : 0;
-    return { qty, subtotal, pokeQty, eatIn, delivery, total: round2(subtotal + eatIn + delivery) };
+    const piccinino = state.mode === "piccinino" && qty > 0 ? CONFIG.piccininoFee : 0;
+    return { qty, subtotal, pokeQty, eatIn, delivery, piccinino, total: round2(subtotal + eatIn + delivery + piccinino) };
   }
 
   // ===================================================================
@@ -648,7 +656,11 @@
   // ===================================================================
   //  MODALITÀ (unica per pagina e carrello)
   // ===================================================================
+  const piccininoOn = () => PICCININO_READY && !soldOut.has(PICCININO_ID);
+  const availableModes = () => Object.keys(MODES).filter(k => k !== "piccinino" || piccininoOn());
+
   function modeFeeText(key) {
+    if (key === "piccinino") return "+" + eur(CONFIG.piccininoFee).replace("€ ", "") + "€";
     if (key === "tavolo") return tr("+{x}€ a poké", { x: eur(CONFIG.eatInFeePerPoke).replace("€ ", "") });
     if (key === "domicilio") return "+" + eur(CONFIG.deliveryFee).replace("€ ", "") + "€";
     return "";
@@ -664,12 +676,15 @@
   }
 
   function renderModes() {
-    $("builderModes").replaceChildren(...Object.keys(MODES).map(k => modeButton(k, "opt-pill")));
-    $("cartModes").replaceChildren(...Object.keys(MODES).map(k => modeButton(k, "mode-btn")));
+    const keys = availableModes();
+    [["builderModes", "opt-pill"], ["cartModes", "mode-btn"]].forEach(([id, cls]) => {
+      $(id).replaceChildren(...keys.map(k => modeButton(k, cls)));
+      $(id).classList.toggle("four", keys.length === 4);          // quattro scelte: due per riga
+    });
   }
 
   function setMode(key) {
-    if (!hasOwn(MODES, key)) return;
+    if (!availableModes().includes(key)) return;
     state.mode = key;
     document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === key)));
 
@@ -680,11 +695,17 @@
     } else if (key === "domicilio") {
       hint.textContent = tr("Consegna a domicilio: {x} sull'intero ordine. L'indirizzo lo indichi nel carrello.", { x: eur(CONFIG.deliveryFee) });
       hint.hidden = false;
+    } else if (key === "piccinino") {
+      hint.textContent = tr("Ti portiamo l'ordine al Piccinino: {x} su tutto l'ordine. Il tavolo lo indichi nel carrello e paghi al Piccinino.", { x: eur(CONFIG.piccininoFee) });
+      hint.hidden = false;
     } else {
       hint.hidden = true;
     }
 
-    $("tableField").hidden = key !== "tavolo";
+    const atPiccinino = key === "piccinino";
+    $("tableField").hidden = key !== "tavolo" && !atPiccinino;
+    $("custTableLabel").textContent = atPiccinino ? tr("N° tavolo al Piccinino") + " *" : tr("N° tavolo (facoltativo)");
+    $("custTable").inputMode = atPiccinino ? "text" : "numeric";   // al Piccinino si può scrivere anche "banco"
     $("deliveryFields").hidden = key !== "domicilio";
     if ($("paymentOptions")) updatePaymentUI();
     updatePokePrice();
@@ -1139,6 +1160,9 @@
       note.hidden = false;
     } else if (state.mode === "domicilio") {
       note.textContent = "+ " + tr("{x} di consegna sull'ordine", { x: eur(CONFIG.deliveryFee) });
+      note.hidden = false;
+    } else if (state.mode === "piccinino") {
+      note.textContent = "+ " + tr("{x} di servizio al Piccinino sull'ordine", { x: eur(CONFIG.piccininoFee) });
       note.hidden = false;
     } else {
       note.hidden = true;
@@ -1858,6 +1882,8 @@
     $("sumEatIn").textContent = eur(t.eatIn);
     $("deliveryFeeRow").hidden = t.delivery === 0;
     $("sumDelivery").textContent = eur(t.delivery);
+    $("piccininoFeeRow").hidden = t.piccinino === 0;
+    $("sumPiccinino").textContent = eur(t.piccinino);
     $("modalTotal").textContent = eur(t.total);
 
     // Ordine minimo per la consegna
@@ -1956,6 +1982,7 @@
 
   function openCart() {
     $("toast").classList.remove("show");
+    if (Date.now() - soldOutAt > 30000) loadSoldOut();      // pagina aperta da un po': si ricontrolla cosa è esaurito o fermo
     renderCart();
     updateTimeUI();
     openDialog($("cartDialog"));
@@ -2032,6 +2059,8 @@
     const name = $("custName");
     if (clean(name.value, 60).length < 2) fail(name, "Inserisci nome e cognome.");
 
+    if (state.mode === "piccinino" && !clean($("custTable").value, 10)) fail($("custTable"), "Scrivi a quale tavolo sei al Piccinino.");
+
     if (state.mode === "domicilio") {
       if (CONFIG.deliveryZones.length && !$("custZone").value) fail($("custZone"), "Scegli la zona di consegna.");
       const addr = $("custAddress");
@@ -2066,10 +2095,11 @@
 
     const pay = radioValue("payment");
     const email = $("custEmail").value.trim();
-    if (pay === ONLINE && (email.length > 50 || !EMAIL_RE.test(email))) {
+    if (isOnline() && (email.length > 50 || !EMAIL_RE.test(email))) {
       fail($("custEmail"), "Per il pagamento online serve un'email valida (per la ricevuta della banca).");
     }
-    if (!pay) {
+    if (state.mode === "piccinino") { /* si paga al Piccinino: niente da scegliere */ }
+    else if (!pay) {
       errors.push({ el: document.querySelector('input[name="payment"]'), msg: "Scegli come vuoi pagare." });
       document.querySelectorAll('input[name="payment"]').forEach(r => r.setAttribute("aria-invalid", "true"));
     } else if (pay === "contanti" && !$("cashField").hidden && $("custCash").value.trim()) {
@@ -2100,9 +2130,10 @@
     if (CONFIG.onlinePayment.enabled) list.unshift({ id: ONLINE, label: CONFIG.onlinePayment.label, icon: CONFIG.onlinePayment.icon });
     return list;
   }
-  const isOnline = () => radioValue("payment") === ONLINE;
+  const isOnline = () => state.mode !== "piccinino" && radioValue("payment") === ONLINE;
 
   function paymentText(total) {
+    if (state.mode === "piccinino") return "al Piccinino";
     const m = allPaymentMethods().find(p => p.id === radioValue("payment"));
     if (!m) return "-";
     if (m.id === ONLINE) return "online (Banca Sella)";
@@ -2130,8 +2161,10 @@
     const hints = {
       asporto: "Paghi in cassa quando ritiri l'ordine.",
       tavolo: "Paghi al tavolo o in cassa.",
-      domicilio: "Paghi al rider alla consegna."
+      domicilio: "Paghi al rider alla consegna.",
+      piccinino: "Paghi direttamente al Piccinino."
     };
+    $("paymentOptions").hidden = state.mode === "piccinino";
     $("paymentHint").textContent = isOnline()
       ? tr("Paghi subito sulla pagina sicura di Banca Sella, poi invii l'ordine su WhatsApp. I dati della carta li vede solo la banca.")
       : tr(hints[state.mode]) + (CONFIG.onlinePayment.enabled ? "" : " " + tr("Non ti chiederemo mai i dati della carta."));
@@ -2174,8 +2207,8 @@
     lines.push("");
     lines.push(`👤 *Cliente:* ${name}`);
     if (LINGUE_IT[LANG]) lines.push(`🌍 *Lingua del cliente:* ${LINGUE_IT[LANG]}`);
-    lines.push(`📦 *Modalità:* ${MODES[state.mode].label}`);
-    if (state.mode === "tavolo") {
+    lines.push(`📦 *Modalità:* ${MODES[state.mode].wa || MODES[state.mode].label}`);
+    if (state.mode === "tavolo" || state.mode === "piccinino") {
       const table = clean($("custTable").value, 10);
       if (table) lines.push(`🪑 *Tavolo:* ${table}`);
     }
@@ -2219,9 +2252,63 @@
     lines.push(`Subtotale: ${eur(t.subtotal)}`);
     if (t.eatIn > 0) lines.push(`🍽️ Consumo al tavolo (${t.pokeQty} poké): ${eur(t.eatIn)}`);
     if (t.delivery > 0) lines.push(`🛵 Consegna a domicilio: ${eur(t.delivery)}`);
+    if (t.piccinino > 0) lines.push(`📍 Servizio al Piccinino: ${eur(t.piccinino)}`);
     lines.push(`💰 *TOTALE: ${eur(t.total)}*`);
     lines.push("_Totale calcolato dal sito: il locale conferma importo e orario rispondendo a questo messaggio._");
     return lines.join("\n");
+  }
+
+  // ----- Secondo messaggio, per il Piccinino: tavolo, prodotti e totale da incassare. Mai allergie o note. -----
+  function piccininoMessage(code) {
+    const t = getTotals();
+    const lines = ["📍 *ORDINE BLEND PER IL PICCININO*", `🧾 *Ordine:* ${code}`, ""];
+    lines.push(`🪑 *Tavolo:* ${clean($("custTable").value, 10)}`);
+    lines.push(`👤 *Cliente:* ${clean($("custName").value, 60)}`);
+    if (LINGUE_IT[LANG]) lines.push(`🌍 *Lingua del cliente:* ${LINGUE_IT[LANG]}`);
+    lines.push(`🕒 *Orario:* ${radioValue("when") === "time" ? $("custTime").value : "Prima possibile"}`);
+    if (cartHasAlcohol()) lines.push("🔞 *Contiene alcolici: verificare la maggiore età*");
+    lines.push("", "*PRODOTTI:*");
+    state.cart.forEach(it => lines.push(`• ${it.qty}x ${itemTitle(it)}${it.choice ? " · " + it.choice : ""}`));
+    lines.push("", `💰 *DA INCASSARE: ${eur(t.total)}* (compresi ${eur(t.piccinino)} di servizio)`);
+    lines.push("_Lo prepara il Blend, che conferma al cliente importo e orario. Il cliente paga al Piccinino._");
+    return lines.join("\n");
+  }
+  // Se passando a WhatsApp il telefono chiude il sito, alla riapertura il secondo passo è ancora lì (per 30 minuti)
+  const PIC_KEY = "blend-avviso-piccinino-v1";
+  const savePic = (p) => { try { localStorage.setItem(PIC_KEY, JSON.stringify(p)); } catch (e) { /* niente */ } };
+  const clearPic = () => { try { localStorage.removeItem(PIC_KEY); } catch (e) { /* niente */ } };
+  function loadPic() {
+    try {
+      const p = JSON.parse(localStorage.getItem(PIC_KEY) || "null");
+      if (!p) return null;
+      if (!PICCININO_READY || typeof p.code !== "string" || typeof p.msg !== "string" || !(Date.now() - p.savedAt <= 30 * 60000)) { clearPic(); return null; }
+      return p;
+    } catch (e) { return null; }
+  }
+  function showPicDialog(p) {
+    $("picCode").textContent = p.code;
+    openDialog($("picDialog"));
+  }
+  function showSentDialog(code, two) {
+    $("sentCode").textContent = code;
+    $("sentTitle").textContent = tr(two ? "Hai inviato tutti e due i messaggi?" : "Hai inviato il messaggio?");
+    $("sentYes").textContent = tr(two ? "Sì, inviati: svuota il carrello" : "Sì, l'ho inviato: svuota il carrello");
+    openDialog($("sentDialog"));
+  }
+  function setupPicDialog() {
+    $("picSend").addEventListener("click", () => {
+      const p = loadPic();
+      closeDialog($("picDialog"));
+      if (!p) return;
+      openWhatsApp(p.msg, CONFIG.piccininoNumber);
+      clearPic();
+      setTimeout(() => showSentDialog(p.code, true), DIALOG_OUT_MS + 40);
+    });
+    $("picBack").addEventListener("click", () => {
+      clearPic();
+      closeDialog($("picDialog"));
+      setTimeout(openCart, DIALOG_OUT_MS + 40);
+    });
   }
 
   // ----- Scontrino da stampare: PDF da 80 mm per la stampante termica del locale -----
@@ -2247,12 +2334,12 @@
     return {
       code, mode: state.mode,
       name: clean($("custName").value, 60),
-      table: state.mode === "tavolo" ? clean($("custTable").value, 10) : "",
+      table: state.mode === "tavolo" || state.mode === "piccinino" ? clean($("custTable").value, 10) : "",
       address: dom ? clean($("custAddress").value, 120) : "",
       zone: dom && CONFIG.deliveryZones.length ? clean($("custZone").value, 60) : "",
       bell: dom ? clean($("custBell").value, 60) : "",
       when: radioValue("when") === "time" ? $("custTime").value : "asap",
-      payment: { method: radioValue("payment") || "", text: paymentText(t.total) },
+      payment: { method: state.mode === "piccinino" ? "" : radioValue("payment") || "", text: paymentText(t.total) },
       allergies: radioValue("allergy") === "yes" ? allergyText() : "",
       notes: clean($("custNotes").value, 300),
       alcohol: cartHasAlcohol(),
@@ -2300,17 +2387,18 @@
     state.lastOrderCode = code;
     if (isOnline() && !CONFIG.demo) { startOnlinePayment(); return; }
     saveLastOrder();                     // per "Riordina": basta aprire WhatsApp, senza aspettare la conferma
+    const pic = state.mode === "piccinino" ? { code, msg: piccininoMessage(code), savedAt: Date.now() } : null;
+    if (pic) savePic(pic); else clearPic();
     openWhatsApp(withReceiptLink(buildMessage(code), sendReceipt(receiptBody(code))));
     closeDialog($("cartDialog"));
-    $("sentCode").textContent = code;
-    setTimeout(() => openDialog($("sentDialog")), DIALOG_OUT_MS + 40);
+    setTimeout(() => pic ? showPicDialog(pic) : showSentDialog(code), DIALOG_OUT_MS + 40);
   }
 
   // Link con noopener: la pagina aperta non può controllare questa.
   // Indirizzo lungo api.whatsapp.com e non wa.me: il passaggio da wa.me rovina le emoji
   // (arrivano come "?"), soprattutto da computer.
-  function openWhatsApp(text) {
-    const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
+  function openWhatsApp(text, number) {
+    const url = `https://api.whatsapp.com/send?phone=${number || CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
     const a = h("a", { href: url, target: "_blank", rel: "noopener noreferrer", hidden: true });
     document.body.append(a);
     a.click();
@@ -2438,8 +2526,7 @@
       const print = p.print && typeof p.print === "object" ? Object.assign({}, p.print, { payment: { method: ONLINE } }) : null;
       openWhatsApp(withReceiptLink(p.msg, print ? sendReceipt(print) : null));
       closeDialog($("paidDialog"));
-      $("sentCode").textContent = p.code;
-      setTimeout(() => openDialog($("sentDialog")), DIALOG_OUT_MS + 40);
+      setTimeout(() => showSentDialog(p.code), DIALOG_OUT_MS + 40);
     });
   }
 
@@ -2495,6 +2582,7 @@
   //  ESAURITI (li segna il locale dalla pagina gestione.html)
   // ===================================================================
   const soldOut = new Set();
+  let soldOutAt = 0;                     // ultima lettura riuscita
   const menuKey = (secId, name, option) => `m|${secId}|${name}` + (option ? `|${option}` : "");
   const optSoldOut = (secId, item, opt) => soldOut.has(menuKey(secId, item.name, opt ? opt.name : ""));
   const itemAllSoldOut = (sec, item) => item.options ? item.options.every(o => optSoldOut(sec.id, item, o)) : optSoldOut(sec.id, item, null);
@@ -2520,11 +2608,22 @@
       if (!d || !Array.isArray(d.ids)) return;
       soldOut.clear();
       d.ids.filter(x => typeof x === "string" && x.length < 200).slice(0, 500).forEach(x => soldOut.add(x));
+      soldOutAt = Date.now();
       applySoldOut();
     } catch (e) { /* senza rete o senza server: tutto resta disponibile */ }
   }
 
+  // Il locale ha fermato (o riacceso) gli ordini dal Piccinino
+  function applyModes() {
+    if ($("builderModes").childElementCount === availableModes().length) return;
+    renderModes();
+    if (availableModes().includes(state.mode)) return;
+    setMode("asporto");
+    showToast("Ora non portiamo ordini al Piccinino: scegli un'altra modalità");
+  }
+
   function applySoldOut() {
+    applyModes();
     MENU_SECTIONS.forEach(sec => sec.items.forEach(item => {
       const card = document.querySelector(`.dish-card[data-key="${CSS.escape(sec.id + "|" + item.name)}"]`);
       if (!card) return;
@@ -2636,6 +2735,7 @@
         h("li", null, "Nome, modalità di ritiro, indirizzo e orario: servono per preparare e consegnare l'ordine (esecuzione del contratto)."),
         h("li", null, "Allergie e intolleranze: sono dati sulla salute. Li usiamo solo con il tuo consenso esplicito e solo per preparare l'ordine in sicurezza."),
         h("li", null, "Numero di telefono: lo riceviamo da WhatsApp quando invii il messaggio, per risponderti sull'ordine."),
+        PICCININO_READY ? h("li", null, "Se scegli \"Sono al Piccinino\", nome, tavolo, prodotti e totale li invii tu anche al Piccinino su WhatsApp, per ricevere l'ordine al tavolo e pagare lì. Allergie e note arrivano solo al Blend.") : null,
         CONFIG.onlinePayment.enabled ? h("li", null, "Pagamento online: nome ed email vengono inviati a Banca Sella (Axerve) per gestire il pagamento e la ricevuta. I dati della carta li tratta solo la banca: noi non li vediamo e non li conserviamo.") : null
       ),
       h("h4", { text: "Come avviene l'invio" }),
@@ -2777,6 +2877,7 @@
     renderPayments();
     setupCheckout();
     setupPaidDialog();
+    setupPicDialog();
 
     renderModes();
     renderSizes();
@@ -2805,6 +2906,8 @@
     setInterval(updateOpenStatus, 60 * 1000);
     setupReveal();
     handlePaymentReturn();
+    const pic = loadPic();                   // secondo messaggio rimasto in sospeso
+    if (pic) setTimeout(() => showPicDialog(pic), $("splash") ? 1800 : 300);
     const top = $("stickyTop");
     let ticking = false, scrolled = null;
     const onScroll = () => {

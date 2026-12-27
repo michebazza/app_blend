@@ -225,6 +225,7 @@ main { max-width: 820px; margin: 0 auto; padding: 18px 16px 8px; }
 
 #builderModes, .cutlery-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 #builderModes .opt-pill, .cutlery-row .opt-pill { text-align: center; padding: 10px 4px; font-size: 0.84rem; overflow-wrap: break-word; }
+#builderModes.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .allergy-picks { margin: 6px 0 10px; }
 .allergy-picks[hidden] { display: none; }
 .mode-icon { display: block; font-size: 1.15rem; line-height: 1.2; margin-bottom: 2px; }
@@ -673,6 +674,7 @@ fieldset.form-block legend { margin-bottom: 4px; }
 .checkout-form { display: flex; flex-direction: column; }
 
 .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode-switch.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mode-btn { padding: 10px 6px; text-align: center; font-size: 0.82rem; }
 .mode-btn[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); color: var(--primary); font-weight: 600; }
 
@@ -1282,6 +1284,8 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
 .adm-status.err { color: var(--danger); font-weight: 600; }
 .adm-count { font-weight: 600; margin: 4px 0 10px; }
 .adm-group { margin-top: 18px; }
+#admSwitches:not(:empty) { margin-bottom: 12px; }
+#picDialog .wa-btn { margin: 10px 0 8px; }
 .adm-group-title { font-size: 1rem; margin-bottom: 8px; }
 .adm-items { display: grid; gap: 6px; }
 .adm-item {

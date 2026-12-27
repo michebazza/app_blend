@@ -328,7 +328,7 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
             <input type="text" id="custName" autocomplete="name" maxlength="60" placeholder="Es. Marco Rossi">
           </div>
           <div class="field" id="tableField" hidden>
-            <label for="custTable">N° tavolo (facoltativo)</label>
+            <label for="custTable" id="custTableLabel">N° tavolo (facoltativo)</label>
             <input type="text" id="custTable" inputmode="numeric" maxlength="10" placeholder="Es. 4">
           </div>
           <div id="deliveryFields" hidden>
@@ -405,6 +405,7 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
           <div class="summary-row"><span>Subtotale</span><span id="sumSubtotal">€ 0,00</span></div>
           <div class="summary-row" id="eatInRow" hidden><span id="eatInLabel">Consumo al tavolo</span><span id="sumEatIn">€ 0,00</span></div>
           <div class="summary-row" id="deliveryFeeRow" hidden><span>Consegna a domicilio</span><span id="sumDelivery">€ 0,00</span></div>
+          <div class="summary-row" id="piccininoFeeRow" hidden><span>Servizio al Piccinino</span><span id="sumPiccinino">€ 0,00</span></div>
           <div class="summary-total"><span>Totale</span><span id="modalTotal">€ 0,00</span></div>
           <p class="summary-note">Il locale conferma importo e orario rispondendo al tuo messaggio su WhatsApp.</p>
         </div>
@@ -446,6 +447,17 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
       <p>Hai pagato <strong id="paidAmount"></strong> per l'ordine <strong id="paidCode"></strong>.</p>
       <p><strong>Ultimo passo:</strong> invia l'ordine al locale su WhatsApp, così iniziamo a prepararlo.</p>
       <button type="button" class="wa-btn" id="paidSend">Invia l'ordine su WhatsApp</button>
+    </div>
+  </dialog>
+
+  <!-- FINESTRA: SECONDO MESSAGGIO, PER IL PICCININO -->
+  <dialog class="sheet" id="picDialog" aria-labelledby="picTitle">
+    <div class="sheet-inner sent-inner">
+      <div class="sent-icon" aria-hidden="true">📍</div>
+      <h3 id="picTitle">Ultimo passo: avvisa il Piccinino</h3>
+      <p>Hai inviato al Blend l'ordine <strong id="picCode"></strong>? Ora manda il secondo messaggio al Piccinino, così sanno a che tavolo sei.</p>
+      <button type="button" class="wa-btn" id="picSend">Avvisa il Piccinino su WhatsApp</button>
+      <button type="button" class="btn-secondary btn-block" id="picBack">No, torna al carrello</button>
     </div>
   </dialog>
 

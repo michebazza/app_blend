@@ -14,7 +14,8 @@ const CODE = /^BL\d{4}-\d{4}-[A-Z0-9]{3,6}$/;
 const TTL_SECONDS = 48 * 3600;
 const MAX_BODY = 60000;
 const KEY = (t) => "scontrino:" + t;
-const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio" };
+const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio", piccinino: "Al Piccinino" };
+const WITH_TABLE = ["tavolo", "piccinino"];
 const POKE_KEYS = [["base", "BASI"], ["veggy", "VEGGY"], ["protein", "PROTEINE"], ["condimento", "CONDIMENTI"], ["salsa", "SALSE"], ["topping", "TOPPING"]];
 
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -111,7 +112,7 @@ export async function salvaScontrino(req) {
     code: body.code,
     created: nowRome(),
     mode: body.mode,
-    table: body.mode === "tavolo" ? plain(body.table, 10) : "",
+    table: WITH_TABLE.includes(body.mode) ? plain(body.table, 10) : "",
     address: body.mode === "domicilio" ? plain(body.address, 120) : "",
     zone: body.mode === "domicilio" ? plain(body.zone, 60) : "",
     bell: body.mode === "domicilio" ? plain(body.bell, 60) : "",
@@ -156,8 +157,10 @@ function blocksFor(m) {
   B.push({ t: "row", left: "Ricevuto", right: m.created, size: 10.5 });
   B.push(solid);
 
-  const mode = MODES[m.mode].toUpperCase() + (m.mode === "tavolo" && m.table ? " · TAVOLO " + m.table : "");
-  B.push({ t: "text", text: [{ s: mode, b: true }], size: 15, align: "center" });
+  const pic = m.mode === "piccinino";          // da portare in un altro locale: tavolo su una riga sua, in grande
+  const mode = MODES[m.mode].toUpperCase() + (!pic && WITH_TABLE.includes(m.mode) && m.table ? " · TAVOLO " + m.table : "");
+  B.push({ t: "text", text: [{ s: mode, b: true }], size: pic ? 18 : 15, align: "center" });
+  if (pic && m.table) B.push({ t: "text", text: [{ s: "TAVOLO " + m.table.toUpperCase(), b: true }], size: 18, align: "center" });
   B.push({ t: "text", text: [{ s: m.when === "asap" ? "PRIMA POSSIBILE" : "ORE " + m.when, b: true }], size: 12.5, align: "center", gap: 1 });
   B.push({ t: "rule", dash: true, pad: 5 });
 
@@ -281,7 +284,7 @@ box-shadow:0 8px 24px rgba(31,107,69,.35);-webkit-tap-highlight-color:transparen
 </style></head><body>
 <div class="info">
 <div class="code">Ordine ${esc(model.code)} · ricevuto ${esc(model.created)}</div>
-<div class="mode">${esc(MODES[model.mode] || "")}${model.mode === "tavolo" && model.table ? " · Tavolo " + esc(model.table) : ""} · ${esc(when)}</div>
+<div class="mode">${esc(MODES[model.mode] || "")}${WITH_TABLE.includes(model.mode) && model.table ? " · Tavolo " + esc(model.table) : ""} · ${esc(when)}</div>
 <div class="row"><span>${esc(model.name)}</span><b>${esc(total)}</b></div>
 <div class="row"><span>${pezzi} ${pezzi === 1 ? "prodotto" : "prodotti"}</span><span>${esc(String(model.payment).slice(0, 40))}</span></div>
 ${poke ? `<div class="poke">Poké: ${esc(poke)}</div>` : ""}
