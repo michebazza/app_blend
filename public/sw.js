@@ -1,27 +1,37 @@
 // Service worker di BLEND: apre subito dalla copia salvata e aggiorna in sottofondo (rete se manca la copia).
 // Quando si cambiano i file del sito, aumentare il numero di versione.
-const CACHE = "blend-pwa-v42";
+const CACHE = "blend-pwa-v43";
 const MAX_ENTRIES = 80;
 const PRECACHE = [
   "./", "index.html", "404.html", "styles.css", "app.js",
   "manifest.json", "logo-tile.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"
 ];
 
+let installedAt = 0;
 self.addEventListener("install", (event) => {
+  installedAt = Date.now();
+  // "reload": sempre dal sito, mai dalla memoria del browser, così i file salvati sono tutti della stessa versione.
   // Ogni file è aggiunto da solo: se uno manca, gli altri vengono salvati lo stesso
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => Promise.all(PRECACHE.map((url) => cache.add(url).catch(() => null))))
+      .then((cache) => Promise.all(PRECACHE.map((url) => cache.add(new Request(url, { cache: "reload" })).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter((k) => k !== CACHE);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    // Chi ha appena aperto il sito con una copia vecchia (forse mescolata e bloccata) riparte subito da quella nuova.
+    // Solo nei primi secondi: chi sta già ordinando non viene interrotto.
+    if (old.length && installedAt && Date.now() - installedAt < 10000) {
+      const open = await self.clients.matchAll({ type: "window" });
+      // Mai "await" su navigate qui: la pagina aspetterebbe la fine di questa attivazione, e viceversa
+      open.filter((c) => !c.url.includes("/scontrino/") && !c.url.includes("gestione")).forEach((c) => { c.navigate(c.url).catch(() => null); });
+    }
+  })());
 });
 
 async function trimCache() {

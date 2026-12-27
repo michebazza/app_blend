@@ -3,6 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.16.1 – 27 dicembre 2026 (correzione urgente)
+- Sui telefoni che avevano già aperto il sito poteva restare salvata la pagina vecchia insieme al codice nuovo: il sito
+  si fermava sulla schermata di caricamento. Ora la copia salvata si scarica tutta insieme dal sito, chi è bloccato riparte
+  da solo alla prima apertura, e se pagina e codice non corrispondono il sito si ripara e si riapre.
+
 ## 1.16 – 27 dicembre 2026
 - **"Sono al Piccinino"** (pronta, compare quando si inserisce il numero WhatsApp del Piccinino): quarta modalità,
   € 2,00 su tutto l'ordine, tavolo obbligatorio, si paga al Piccinino.

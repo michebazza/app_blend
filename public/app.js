@@ -10,6 +10,23 @@
     if (!paying) { location.replace("https://blend.nologohub.com" + location.pathname + location.search + location.hash); return; }
   }
 
+  // La pagina salvata sul telefono è di una versione più vecchia di questo codice (manca un suo pezzo):
+  // si butta la copia salvata, si riscarica tutto e si riapre. Un solo tentativo al minuto, per non girare a vuoto.
+  function repair() {
+    const KEY = "blend-riparazione";
+    try {
+      if (Date.now() - (Number(sessionStorage.getItem(KEY)) || 0) < 60000) return false;
+      sessionStorage.setItem(KEY, String(Date.now()));
+    } catch (e) { return false; }
+    (async () => {
+      try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* niente copia salvata */ }
+      await Promise.all(["./", "index.html", "app.js", "styles.css"].map(u => fetch(u, { cache: "reload" }).catch(() => null)));
+      location.reload();
+    })();
+    return true;
+  }
+  if (["picDialog", "custTableLabel", "piccininoFeeRow", "allergyPicks"].some(id => !document.getElementById(id)) && repair()) return;
+
   // ===================================================================
   //  CONFIGURAZIONE — da compilare e verificare a cura del locale
   // ===================================================================
@@ -82,7 +99,7 @@
   const PICCININO_ID = "modo|piccinino";      // interruttore nella pagina Gestione
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.16";
+  const APP_VERSION = "1.16.1";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
