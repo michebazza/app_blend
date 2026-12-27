@@ -1,0 +1,293 @@
+# Traduzioni di pulsanti, avvisi e testi della pagina.  italiano | inglese | francese | tedesco | spagnolo
+# Le parti tra graffe ({x}, {n}…) si sostituiscono da sole con numeri, prezzi o nomi: vanno lasciate.
+# Un _ in fondo a una traduzione è uno spazio.
+BLEND Marina di Pisa – Ordina Online | BLEND Marina di Pisa – Order Online | BLEND Marina di Pisa – Commander en ligne | BLEND Marina di Pisa – Online bestellen | BLEND Marina di Pisa – Pedir online
+BLEND Marina di Pisa | = | = | = | =
+Vai al menu | Skip to menu | Aller au menu | Zum Menü | Ir al menú
+Ordina online · invio su WhatsApp | Order online · sent via WhatsApp | Commande en ligne · via WhatsApp | Online bestellen · per WhatsApp | Pide online · envío por WhatsApp
+Lingua del sito | Site language | Langue du site | Sprache der Website | Idioma del sitio
+Installa l'app | Install the app | Installer l'appli | App installieren | Instalar la app
+Sezioni del menu | Menu sections | Sections du menu | Menübereiche | Secciones del menú
+Crea il tuo Blend | Create your Blend | Crée ton Blend | Stell dein Blend zusammen | Crea tu Blend
+Componi la tua poké in tre passaggi | Build your poké in three steps | Compose ton poké en trois étapes | Deine Poké in drei Schritten | Prepara tu poké en tres pasos
+Come la vuoi? | How would you like it? | Comment le veux-tu ? | Wie möchtest du sie? | ¿Cómo la quieres?
+Lo porto via | Takeaway | À emporter | Zum Mitnehmen | Para llevar
+Lo mangio qui | Eat in | Sur place | Hier essen | Comer aquí
+A domicilio | Delivery | Livraison | Lieferung | A domicilio
++{x}€ a poké | +{x}€ per poké | +{x}€ par poké | +{x}€ pro Poké | +{x}€ por poké
+Misura e posate | Size and cutlery | Taille et couverts | Größe und Besteck | Tamaño y cubiertos
+Posate | Cutlery | Couverts | Besteck | Cubiertos
+Bacchette | Chopsticks | Baguettes | Stäbchen | Palillos
+Niente, grazie | No, thanks | Non, merci | Nein, danke | No, gracias
+Incluso | Included | Inclus | Inklusive | Incluido
+base | base | base | Basis | base
+basi | bases | bases | Basis | bases
+proteina | protein | protéine | Protein | proteína
+proteine | proteins | protéines | Proteine | proteínas
+veggy | veggies | légumes | Gemüse | verduras
+salsa | sauce | sauce | Soße | salsa
+salse | sauces | sauces | Soßen | salsas
+topping | = | = | Topping | =
+#topping | toppings | toppings | Toppings | toppings
+Scegli gli ingredienti | Choose the ingredients | Choisis les ingrédients | Wähle die Zutaten | Elige los ingredientes
+La tua poké | Your poké | Ton poké | Deine Poké | Tu poké
+Gli ingredienti della poké comprendono tutti i 14 allergeni principali: se hai allergie indicale nel carrello. | The poké ingredients include all 14 major allergens: if you have allergies, tell us in the cart. | Les ingrédients du poké contiennent les 14 allergènes principaux : si tu as des allergies, indique-les dans le panier. | Die Poké-Zutaten enthalten alle 14 Hauptallergene: Wenn du Allergien hast, gib sie im Warenkorb an. | Los ingredientes de la poké incluyen los 14 alérgenos principales: si tienes alergias, indícalas en el carrito.
+Ogni misura include un certo numero di ingredienti. Oltre il limite: +{a}€ per aggiunta, +{b}€ per proteina. Avocado e mango +{a}€. | Each size includes a set number of ingredients. Beyond that: +{a}€ per extra, +{b}€ per protein. Avocado and mango +{a}€. | Chaque taille comprend un certain nombre d'ingrédients. Au-delà : +{a}€ par ajout, +{b}€ par protéine. Avocat et mangue +{a}€. | Jede Größe enthält eine bestimmte Anzahl Zutaten. Darüber hinaus: +{a}€ pro Extra, +{b}€ pro Protein. Avocado und Mango +{a}€. | Cada tamaño incluye un número de ingredientes. A partir de ahí: +{a}€ por extra, +{b}€ por proteína. Aguacate y mango +{a}€.
+{n} selezionati | {n} selected | {n} sélectionnés | {n} ausgewählt | {n} seleccionados
+incl. | incl. | incl. | inkl. | incl.
+ingrediente | ingredient | ingrédient | Zutat | ingrediente
+ingredienti | ingredients | ingrédients | Zutaten | ingredientes
+Prezzo della tua poké | Price of your poké | Prix de ton poké | Preis deiner Poké | Precio de tu poké
+Consumo al tavolo: {x} in più per ogni poké. Il numero del tavolo lo indichi nel carrello. | Eating in: {x} extra per poké. You can add your table number in the cart. | Sur place : {x} de plus par poké. Tu indiques le numéro de table dans le panier. | Hier essen: {x} mehr pro Poké. Die Tischnummer gibst du im Warenkorb an. | Comer aquí: {x} más por cada poké. El número de mesa lo indicas en el carrito.
+Consegna a domicilio: {x} sull'intero ordine. L'indirizzo lo indichi nel carrello. | Delivery: {x} for the whole order. You can add your address in the cart. | Livraison : {x} pour toute la commande. Tu indiques l'adresse dans le panier. | Lieferung: {x} für die gesamte Bestellung. Die Adresse gibst du im Warenkorb an. | A domicilio: {x} por todo el pedido. La dirección la indicas en el carrito.
+Include {x} di consumo al tavolo | Includes {x} for eating in | Comprend {x} de service sur place | Enthält {x} für den Verzehr vor Ort | Incluye {x} por consumo en mesa
+{x} di consegna sull'ordine | {x} delivery per order | {x} de livraison par commande | {x} Lieferung pro Bestellung | {x} de envío por pedido
+Scegli almeno una base per la tua poké. | Choose at least one base for your poké. | Choisis au moins une base pour ton poké. | Wähle mindestens eine Basis für deine Poké. | Elige al menos una base para tu poké.
+Poké aggiunta al carrello 🥗 | Poké added to the cart 🥗 | Poké ajouté au panier 🥗 | Poké im Warenkorb 🥗 | Poké añadida al carrito 🥗
+{x} oggi è finito | {x}: sold out today | {x} : épuisé aujourd'hui | {x} ist heute aus | {x}: agotado hoy
+Alcuni ingredienti sono finiti e li abbiamo tolti dalla tua poké | Some ingredients have run out and were removed from your poké | Certains ingrédients sont épuisés : nous les avons retirés de ton poké | Einige Zutaten sind aus und wurden aus deiner Poké entfernt | Algunos ingredientes se han agotado y los hemos quitado de tu poké
+Aggiungi al carrello | Add to cart | Ajouter au panier | In den Warenkorb | Añadir al carrito
+Aggiungi | Add | Ajouter | Hinzufügen | Añadir
+Filtra il menu | Filter the menu | Filtrer le menu | Menü filtern | Filtrar el menú
+Senza glutine | Gluten-free | Sans gluten | Ohne Gluten | Sin gluten
+Senza latte | Dairy-free | Sans lait | Ohne Milch | Sin leche
+Vedi solo i prodotti con le indicazioni del locale. Con un'allergia grave chiedi sempre al personale. | You only see products with information from the restaurant. With a severe allergy, always ask the staff. | Tu ne vois que les produits avec les indications du restaurant. En cas d'allergie grave, demande toujours au personnel. | Du siehst nur Produkte mit Angaben des Lokals. Frag bei einer schweren Allergie immer das Personal. | Solo ves los productos con indicaciones del local. Con una alergia grave, pregunta siempre al personal.
+Nessun prodotto di questa sezione con i filtri scelti. | No products in this section match your filters. | Aucun produit de cette section avec les filtres choisis. | Kein Produkt in diesem Bereich passt zu den Filtern. | Ningún producto de esta sección con los filtros elegidos.
+{a} di {b} proposte | {a} of {b} items | {a} sur {b} propositions | {a} von {b} Angeboten | {a} de {b} propuestas
+{n} proposte | {n} items | {n} propositions | {n} Angebote | {n} propuestas
+da {x} | from {x} | dès {x} | ab {x} | desde {x}
+Varianti | Options | Variantes | Varianten | Variantes
+{n} varianti | {n} options | {n} variantes | {n} Varianten | {n} variantes
+Varianti di {x} | Options for {x} | Variantes : {x} | Varianten: {x} | Variantes de {x}
+Varianti · base: {x} | Options · base: {x} | Variantes · base : {x} | Varianten · Standard: {x} | Variantes · base: {x}
+stesso prezzo | same price | même prix | gleicher Preis | mismo precio
+Scegli la variante | Choose an option | Choisir la variante | Variante wählen | Elegir variante
+Scegli {x} | Choose {x} | Choisir : {x} | {x} wählen | Elegir {x}
+Scegli: {x}. | Please choose: {x}. | À choisir : {x}. | Bitte wählen: {x}. | Elige: {x}.
+Aggiungi {x} al carrello | Add {x} to the cart | Ajouter {x} au panier | {x} in den Warenkorb | Añadir {x} al carrito
+Modifica | Customise | Modifier | Ändern | Modificar
+Modifica {x} | Customise {x} | Modifier {x} | {x} ändern | Modificar {x}
+18+ alcolico | 18+ alcoholic | 18+ alcoolisé | 18+ alkoholisch | 18+ alcohólico
+Questo prodotto oggi è esaurito | This product is sold out today | Ce produit est épuisé aujourd'hui | Dieses Produkt ist heute ausverkauft | Este producto está agotado hoy
+Esaurito | Sold out | Épuisé | Ausverkauft | Agotado
+(esaurito) | (sold out) | (épuisé) | (ausverkauft) | (agotado)
+{x} nel carrello ✓ | {x} in the cart ✓ | {x} dans le panier ✓ | {x} im Warenkorb ✓ | {x} en el carrito ✓
+Massimo {n} pezzi per ordine: per ordini più grandi chiama il locale | Maximum {n} items per order: for larger orders, call the restaurant | Maximum {n} articles par commande : pour plus, appelle le restaurant | Höchstens {n} Stück pro Bestellung: für größere Bestellungen ruf das Lokal an | Máximo {n} unidades por pedido: para pedidos mayores llama al local
+Allergeni | Allergens | Allergènes | Allergene | Alérgenos
+Allergeni, secondo la scelta | Allergens, depending on your choice | Allergènes, selon le choix | Allergene, je nach Auswahl | Alérgenos, según la elección
+Allergeni: chiedi al personale prima di ordinare | Allergens: ask the staff before ordering | Allergènes : demande au personnel avant de commander | Allergene: Frag vor der Bestellung das Personal | Alérgenos: pregunta al personal antes de pedir
+nessuno dei 14 principali | none of the 14 major ones | aucun des 14 principaux | keines der 14 Hauptallergene | ninguno de los 14 principales
+per alcune varianti chiedi al personale | for some options, ask the staff | pour certaines variantes, demande au personnel | bei einigen Varianten bitte das Personal fragen | para algunas variantes pregunta al personal
+Anche vegano | Vegan option | Aussi en végane | Auch vegan | También vegano
+Anche vegetariano | Vegetarian option | Aussi en végétarien | Auch vegetarisch | También vegetariano
+Piccante | Spicy | Piquant | Scharf | Picante
+Può essere surgelato | May be frozen | Peut être surgelé | Kann tiefgekühlt sein | Puede ser congelado
+Alcuni ingredienti possono essere surgelati o abbattuti | Some ingredients may be frozen or blast-chilled | Certains ingrédients peuvent être surgelés ou refroidis rapidement | Einige Zutaten können tiefgekühlt oder schockgefrostet sein | Algunos ingredientes pueden ser congelados o ultracongelados
+Scegli e personalizza | Choose and customise | Choisis et personnalise | Wählen und anpassen | Elige y personaliza
+Tocca per togliere (gratis) | Tap to remove (free) | Touche pour retirer (gratuit) | Zum Weglassen antippen (gratis) | Toca para quitar (gratis)
+Togli {x} | Remove {x} | Retirer {x} | {x} weglassen | Quitar {x}
+Rimetti {x} | Put back {x} | Remettre {x} | {x} wieder hinzufügen | Volver a poner {x}
+(gratis) | (free) | (gratuit) | (gratis) | (gratis)
+senza {x} | without {x} | sans {x} | ohne {x} | sin {x}
+con aggiunta di {x} | with extra {x} | avec en plus {x} | mit extra {x} | con extra de {x}
+Questa scelta oggi è esaurita. | This choice is sold out today. | Ce choix est épuisé aujourd'hui. | Diese Auswahl ist heute ausverkauft. | Esta opción está agotada hoy.
+Una delle scelte oggi è esaurita. | One of your choices is sold out today. | L'un des choix est épuisé aujourd'hui. | Eine deiner Auswahlen ist heute ausverkauft. | Una de las opciones está agotada hoy.
+Lascia almeno un ingrediente. | Leave at least one ingredient. | Laisse au moins un ingrédient. | Lass mindestens eine Zutat übrig. | Deja al menos un ingrediente.
+Uno in meno | One less | Un de moins | Eins weniger | Uno menos
+Uno in più | One more | Un de plus | Eins mehr | Uno más
+Cereali contenenti glutine | Cereals containing gluten | Céréales contenant du gluten | Glutenhaltiges Getreide | Cereales que contienen gluten
+Glutine | Gluten | Gluten | Gluten | Gluten
+Crostacei | Crustaceans | Crustacés | Krebstiere | Crustáceos
+Uova | Eggs | Œufs | Eier | Huevos
+Pesce | Fish | Poisson | Fisch | Pescado
+Arachidi | Peanuts | Arachides | Erdnüsse | Cacahuetes
+Soia | Soy | Soja | Soja | Soja
+Frutta a guscio | Tree nuts | Fruits à coque | Schalenfrüchte (Nüsse) | Frutos de cáscara
+Sedano | Celery | Céleri | Sellerie | Apio
+Senape | Mustard | Moutarde | Senf | Mostaza
+Sesamo | Sesame | Sésame | Sesam | Sésamo
+Anidride solforosa e solfiti | Sulphur dioxide and sulphites | Anhydride sulfureux et sulfites | Schwefeldioxid und Sulfite | Dióxido de azufre y sulfitos
+Solfiti | Sulphites | Sulfites | Sulfite | Sulfitos
+Lupini | Lupin | Lupin | Lupinen | Altramuces
+Molluschi | Molluscs | Mollusques | Weichtiere | Moluscos
+I nostri piatti possono contenere questi allergeni (Reg. UE 1169/2011): | Our dishes may contain these allergens (EU Reg. 1169/2011): | Nos plats peuvent contenir ces allergènes (Règl. UE 1169/2011) : | Unsere Gerichte können diese Allergene enthalten (EU-VO 1169/2011): | Nuestros platos pueden contener estos alérgenos (Regl. UE 1169/2011):
+Ogni prodotto riporta i suoi allergeni, presi dal menu del locale. Le poké di "Crea il tuo Blend" possono contenere tutti i 14 allergeni. Se un prodotto dice "chiedi al personale", o se hai un'allergia grave, contattaci prima di ordinare. Nel carrello puoi sempre indicare allergie e intolleranze. | Each product lists its allergens, taken from the restaurant's menu. "Create your Blend" pokés may contain all 14 allergens. If a product says "ask the staff", or if you have a severe allergy, contact us before ordering. You can always tell us about allergies and intolerances in the cart. | Chaque produit indique ses allergènes, tirés du menu du restaurant. Les pokés « Crée ton Blend » peuvent contenir les 14 allergènes. Si un produit indique « demande au personnel », ou si tu as une allergie grave, contacte-nous avant de commander. Dans le panier, tu peux toujours indiquer allergies et intolérances. | Jedes Produkt zeigt seine Allergene laut Speisekarte des Lokals. Die Pokés aus „Stell dein Blend zusammen“ können alle 14 Allergene enthalten. Wenn bei einem Produkt „Frag das Personal“ steht oder du eine schwere Allergie hast, kontaktiere uns vor der Bestellung. Allergien und Unverträglichkeiten kannst du immer im Warenkorb angeben. | Cada producto indica sus alérgenos, tomados de la carta del local. Las pokés de «Crea tu Blend» pueden contener los 14 alérgenos. Si un producto dice «pregunta al personal», o si tienes una alergia grave, contáctanos antes de pedir. En el carrito siempre puedes indicar alergias e intolerancias.
+Alcuni prodotti possono essere surgelati o abbattuti all'origine. | Some products may be frozen or blast-chilled at source. | Certains produits peuvent être surgelés ou refroidis rapidement à l'origine. | Einige Produkte können ab Hersteller tiefgekühlt oder schockgefrostet sein. | Algunos productos pueden ser congelados o ultracongelados en origen.
+Dove siamo | Where we are | Où nous trouver | Hier findest du uns | Dónde estamos
+Come arrivare | Get directions | Itinéraire | Route anzeigen | Cómo llegar
+Scrivici su WhatsApp | Message us on WhatsApp | Écris-nous sur WhatsApp | Schreib uns auf WhatsApp | Escríbenos por WhatsApp
+Chiama | Call | Appeler | Anrufen | Llamar
+Instagram | = | = | = | =
+Vedi carrello e ordina | View cart and order | Voir le panier et commander | Warenkorb ansehen und bestellen | Ver carrito y pedir
+Apri il carrello: {n} prodotti, totale {x} | Open the cart: {n} items, total {x} | Ouvrir le panier : {n} articles, total {x} | Warenkorb öffnen: {n} Produkte, gesamt {x} | Abrir el carrito: {n} productos, total {x}
+Il tuo ordine | Your order | Ta commande | Deine Bestellung | Tu pedido
+Chiudi il carrello | Close the cart | Fermer le panier | Warenkorb schließen | Cerrar el carrito
+Prodotti | Items | Articles | Produkte | Productos
+Il carrello è vuoto. | Your cart is empty. | Le panier est vide. | Der Warenkorb ist leer. | El carrito está vacío.
+Carrello svuotato | Cart emptied | Panier vidé | Warenkorb geleert | Carrito vaciado
+Abbiamo ritrovato il tuo carrello 🛒 | We found your cart 🛒 | Nous avons retrouvé ton panier 🛒 | Wir haben deinen Warenkorb wiedergefunden 🛒 | Hemos recuperado tu carrito 🛒
+Esaurito: toglilo dal carrello | Sold out: remove it from the cart | Épuisé : retire-le du panier | Ausverkauft: bitte aus dem Warenkorb nehmen | Agotado: quítalo del carrito
+Togli uno: {x} | Remove one: {x} | En retirer un : {x} | Eins entfernen: {x} | Quitar uno: {x}
+Aggiungi uno: {x} | Add one: {x} | En ajouter un : {x} | Eins hinzufügen: {x} | Añadir uno: {x}
+Poké personalizzata | Custom poké | Poké personnalisé | Eigene Poké | Poké personalizada
+Scelta | Choice | Choix | Auswahl | Elección
+Senza | Without | Sans | Ohne | Sin
+Aggiunte | Extras | Suppléments | Extras | Extras
+Modalità | Order type | Mode | Art der Bestellung | Modalidad
+I tuoi dati | Your details | Tes coordonnées | Deine Angaben | Tus datos
+Nome e cognome | Full name | Nom et prénom | Vor- und Nachname | Nombre y apellidos
+Es. Marco Rossi | e.g. John Smith | Ex. Marie Dupont | z. B. Anna Müller | Ej. Ana García
+N° tavolo (facoltativo) | Table number (optional) | N° de table (facultatif) | Tischnummer (optional) | N.º de mesa (opcional)
+Es. 4 | e.g. 4 | Ex. 4 | z. B. 4 | Ej. 4
+Zona di consegna | Delivery area | Zone de livraison | Liefergebiet | Zona de entrega
+Scegli la zona | Choose the area | Choisis la zone | Gebiet wählen | Elige la zona
+Indirizzo di consegna | Delivery address | Adresse de livraison | Lieferadresse | Dirección de entrega
+Via e numero civico | Street and number | Rue et numéro | Straße und Hausnummer | Calle y número
+Citofono, scala, piano (facoltativo) | Doorbell, staircase, floor (optional) | Interphone, escalier, étage (facultatif) | Klingel, Treppenhaus, Stockwerk (optional) | Timbre, escalera, piso (opcional)
+Ordine minimo per la consegna: {x}. Mancano {y}. | Minimum order for delivery: {x}. {y} to go. | Commande minimum pour la livraison : {x}. Il manque {y}. | Mindestbestellwert für Lieferung: {x}. Es fehlen {y}. | Pedido mínimo a domicilio: {x}. Faltan {y}.
+Ordine minimo per la consegna raggiunto ({x}). | Minimum order for delivery reached ({x}). | Commande minimum pour la livraison atteinte ({x}). | Mindestbestellwert für Lieferung erreicht ({x}). | Pedido mínimo a domicilio alcanzado ({x}).
+Orario | Time | Heure | Uhrzeit | Hora
+Prima possibile | As soon as possible | Dès que possible | So bald wie möglich | Lo antes posible
+Scelgo un orario | Choose a time | Choisir une heure | Uhrzeit wählen | Elegir una hora
+Orario richiesto | Requested time | Heure souhaitée | Gewünschte Uhrzeit | Hora deseada
+Orari di oggi: {x}. | Today's hours: {x}. | Horaires du jour : {x}. | Heute geöffnet: {x}. | Horario de hoy: {x}.
+chiuso | closed | fermé | geschlossen | cerrado
+Ora siamo chiusi. Puoi ordinare scegliendo un orario di oggi: {orari}. | We are closed right now. You can order by choosing a time today: {orari}. | Nous sommes fermés. Tu peux commander en choisissant une heure aujourd'hui : {orari}. | Wir haben gerade geschlossen. Du kannst für heute eine Uhrzeit wählen: {orari}. | Ahora estamos cerrados. Puedes pedir eligiendo una hora de hoy: {orari}.
+Per oggi siamo chiusi. Ti aspettiamo nei prossimi giorni! | We are closed for today. See you soon! | Nous sommes fermés pour aujourd'hui. À bientôt ! | Für heute haben wir geschlossen. Bis bald! | Por hoy estamos cerrados. ¡Te esperamos pronto!
+Per oggi siamo chiusi. | We are closed for today. | Nous sommes fermés pour aujourd'hui. | Für heute haben wir geschlossen. | Por hoy estamos cerrados.
+Ora siamo chiusi: scegli un orario di apertura di oggi ({x}). | We are closed right now: choose a time within today's hours ({x}). | Nous sommes fermés : choisis une heure d'ouverture d'aujourd'hui ({x}). | Wir haben gerade geschlossen: Wähle eine heutige Öffnungszeit ({x}). | Ahora estamos cerrados: elige una hora de apertura de hoy ({x}).
+Pagamento | Payment | Paiement | Zahlung | Pago
+Contanti | Cash | Espèces | Bar | Efectivo
+Carta o bancomat | Card | Carte bancaire | Karte | Tarjeta
+Satispay | = | = | = | =
+Paghi in cassa quando ritiri l'ordine. | You pay at the till when you collect your order. | Tu paies à la caisse en retirant ta commande. | Du zahlst beim Abholen an der Kasse. | Pagas en caja al recoger el pedido.
+Paghi al tavolo o in cassa. | You pay at the table or at the till. | Tu paies à table ou à la caisse. | Du zahlst am Tisch oder an der Kasse. | Pagas en la mesa o en caja.
+Paghi al rider alla consegna. | You pay the rider on delivery. | Tu paies le livreur à la livraison. | Du zahlst bei der Lieferung beim Fahrer. | Pagas al repartidor en la entrega.
+Non ti chiederemo mai i dati della carta. | We will never ask for your card details. | Nous ne te demanderons jamais les données de ta carte. | Wir fragen dich nie nach deinen Kartendaten. | Nunca te pediremos los datos de la tarjeta.
+Email per la ricevuta del pagamento | Email for the payment receipt | E-mail pour le reçu du paiement | E-Mail für die Zahlungsbestätigung | Email para el recibo del pago
+nome@esempio.it | name@example.com | nom@exemple.fr | name@beispiel.de | nombre@ejemplo.es
+Paghi con una banconota? (facoltativo) | Paying with a banknote? (optional) | Tu paies avec un billet ? (facultatif) | Zahlst du mit einem Schein? (optional) | ¿Pagas con un billete? (opcional)
+Es. 50, così il rider porta il resto | e.g. 50, so the rider brings change | Ex. 50, pour que le livreur ait la monnaie | z. B. 50, damit der Fahrer Wechselgeld hat | Ej. 50, así el repartidor lleva cambio
+Allergie o intolleranze | Allergies or intolerances | Allergies ou intolérances | Allergien oder Unverträglichkeiten | Alergias o intolerancias
+Nessuna | None | Aucune | Keine | Ninguna
+Sì, le indico qui sotto | Yes, listed below | Oui, indiquées ci-dessous | Ja, siehe unten | Sí, las indico abajo
+Es. frutta a guscio, glutine | Tap above. Anything else? Write it here, in Italian or English if you can | Touche ci-dessus. Autre chose ? Écris-le ici, si possible en italien ou en anglais | Oben antippen. Noch etwas? Hier eintragen, wenn möglich auf Italienisch oder Englisch | Toca arriba. ¿Algo más? Escríbelo aquí, si puedes en italiano o inglés
+Acconsento all'uso di queste informazioni sulla salute solo per preparare il mio ordine in sicurezza. | I consent to the use of this health information only to prepare my order safely. | J'accepte l'utilisation de ces informations de santé uniquement pour préparer ma commande en toute sécurité. | Ich willige ein, dass diese Gesundheitsangaben nur für die sichere Zubereitung meiner Bestellung verwendet werden. | Doy mi consentimiento para usar esta información de salud solo para preparar mi pedido con seguridad.
+Note | Notes | Remarques | Anmerkungen | Notas
+Note per il locale (facoltative) | Notes for the restaurant (optional) | Remarques pour le restaurant (facultatif) | Anmerkungen für das Lokal (optional) | Notas para el local (opcional)
+Es. senza cipolla, liquore per il caffè corretto | e.g. no onion. In Italian or English if you can | Ex. sans oignon. Si possible en italien ou en anglais | z. B. ohne Zwiebel. Wenn möglich auf Italienisch oder Englisch | Ej. sin cebolla. Si puedes, en italiano o inglés
+Confermo di essere maggiorenne. L'ordine contiene alcolici: al ritiro o alla consegna può essere chiesto un documento. | I confirm I am over 18. The order contains alcohol: you may be asked for ID on collection or delivery. | Je confirme être majeur. La commande contient de l'alcool : une pièce d'identité peut être demandée au retrait ou à la livraison. | Ich bestätige, dass ich volljährig bin. Die Bestellung enthält Alkohol: Bei Abholung oder Lieferung kann ein Ausweis verlangt werden. | Confirmo que soy mayor de edad. El pedido contiene alcohol: al recogerlo o recibirlo pueden pedirte un documento.
+Ho letto l' | I have read the_ | J'ai lu la_ | Ich habe die_ | He leído la_
+informativa privacy | privacy notice | politique de confidentialité | Datenschutzhinweise gelesen | política de privacidad
+Informativa privacy | Privacy notice | Politique de confidentialité | Datenschutzhinweise | Política de privacidad
+Subtotale | Subtotal | Sous-total | Zwischensumme | Subtotal
+Consumo al tavolo | Eating in | Service sur place | Verzehr vor Ort | Consumo en mesa
+Consegna a domicilio | Delivery | Livraison | Lieferung | Entrega a domicilio
+Totale | Total | Total | Gesamt | Total
+Il locale conferma importo e orario rispondendo al tuo messaggio su WhatsApp. | The message is written in Italian for our staff. The restaurant confirms amount and time by replying on WhatsApp. | Le message est rédigé en italien pour notre équipe. Le restaurant confirme le montant et l'heure en répondant sur WhatsApp. | Die Nachricht ist für unser Team auf Italienisch verfasst. Das Lokal bestätigt Betrag und Uhrzeit per Antwort auf WhatsApp. | El mensaje va en italiano para nuestro personal. El local confirma el importe y la hora respondiendo por WhatsApp.
+Invia l'ordine su WhatsApp | Send the order on WhatsApp | Envoyer la commande sur WhatsApp | Bestellung per WhatsApp senden | Enviar el pedido por WhatsApp
+Paga {x} e invia l'ordine | Pay {x} and send the order | Payer {x} et envoyer la commande | {x} zahlen und Bestellung senden | Pagar {x} y enviar el pedido
+Controlla questi punti: | Please check: | À vérifier : | Bitte prüfe: | Revisa estos puntos:
+Nel carrello c'è un prodotto esaurito: toglilo per continuare. | There is a sold-out product in your cart: remove it to continue. | Il y a un produit épuisé dans le panier : retire-le pour continuer. | Im Warenkorb ist ein ausverkauftes Produkt: Entferne es, um fortzufahren. | Hay un producto agotado en el carrito: quítalo para continuar.
+Massimo {n} pezzi per ordine: togli qualcosa o chiama il locale. | Maximum {n} items per order: remove something or call the restaurant. | Maximum {n} articles par commande : retire quelque chose ou appelle le restaurant. | Höchstens {n} Stück pro Bestellung: Entferne etwas oder ruf das Lokal an. | Máximo {n} unidades por pedido: quita algo o llama al local.
+Inserisci nome e cognome. | Enter your full name. | Indique ton nom et prénom. | Gib deinen Vor- und Nachnamen ein. | Escribe tu nombre y apellidos.
+Scegli la zona di consegna. | Choose the delivery area. | Choisis la zone de livraison. | Wähle das Liefergebiet. | Elige la zona de entrega.
+Inserisci l'indirizzo di consegna completo. | Enter the full delivery address. | Indique l'adresse de livraison complète. | Gib die vollständige Lieferadresse ein. | Escribe la dirección de entrega completa.
+Per la consegna serve un ordine minimo di {x}. | Delivery requires a minimum order of {x}. | La livraison nécessite une commande minimum de {x}. | Für die Lieferung gilt ein Mindestbestellwert von {x}. | Para la entrega hace falta un pedido mínimo de {x}.
+Scegli l'orario che preferisci. | Choose the time you prefer. | Choisis l'heure qui te convient. | Wähle deine Wunschzeit. | Elige la hora que prefieras.
+L'orario scelto è già passato o troppo vicino: scegline uno più avanti. | The chosen time has passed or is too soon: pick a later one. | L'heure choisie est passée ou trop proche : choisis-en une plus tard. | Die gewählte Uhrzeit ist vorbei oder zu knapp: Wähle eine spätere. | La hora elegida ya ha pasado o está muy cerca: elige una más tarde.
+A quell'orario siamo chiusi. Orari di oggi: {x}. | We are closed at that time. Today's hours: {x}. | Nous sommes fermés à cette heure. Horaires du jour : {x}. | Zu dieser Zeit haben wir geschlossen. Heute geöffnet: {x}. | A esa hora estamos cerrados. Horario de hoy: {x}.
+Indica se hai allergie o intolleranze. | Tell us whether you have allergies or intolerances. | Indique si tu as des allergies ou des intolérances. | Gib an, ob du Allergien oder Unverträglichkeiten hast. | Indica si tienes alergias o intolerancias.
+Scrivi quali allergie o intolleranze hai. | Tell us which allergies or intolerances you have. | Indique quelles allergies ou intolérances tu as. | Gib an, welche Allergien oder Unverträglichkeiten du hast. | Indica qué alergias o intolerancias tienes.
+Serve il consenso per usare le informazioni sulle allergie. | We need your consent to use the allergy information. | Il faut ton accord pour utiliser les informations sur les allergies. | Wir brauchen deine Einwilligung, um die Allergieangaben zu verwenden. | Necesitamos tu consentimiento para usar la información sobre alergias.
+Per il pagamento online serve un'email valida (per la ricevuta della banca). | Online payment needs a valid email (for the bank receipt). | Le paiement en ligne nécessite un e-mail valide (pour le reçu de la banque). | Für die Online-Zahlung ist eine gültige E-Mail nötig (für den Bankbeleg). | Para el pago online hace falta un email válido (para el recibo del banco).
+Scegli come vuoi pagare. | Choose how you want to pay. | Choisis comment tu veux payer. | Wähle, wie du bezahlen möchtest. | Elige cómo quieres pagar.
+Scrivi l'importo della banconota solo in numeri, es. 50. | Enter the banknote amount in numbers only, e.g. 50. | Écris le montant du billet en chiffres uniquement, ex. 50. | Gib den Betrag des Scheins nur in Zahlen an, z. B. 50. | Escribe el importe del billete solo en números, ej. 50.
+La cifra con cui paghi deve coprire il totale ({x}). | The amount you pay with must cover the total ({x}). | Le montant doit couvrir le total ({x}). | Der Betrag muss die Gesamtsumme decken ({x}). | La cantidad con la que pagas debe cubrir el total ({x}).
+L'ordine contiene alcolici: conferma di essere maggiorenne. | The order contains alcohol: confirm you are over 18. | La commande contient de l'alcool : confirme que tu es majeur. | Die Bestellung enthält Alkohol: Bestätige, dass du volljährig bist. | El pedido contiene alcohol: confirma que eres mayor de edad.
+Conferma di aver letto l'informativa privacy. | Confirm you have read the privacy notice. | Confirme avoir lu la politique de confidentialité. | Bestätige, dass du die Datenschutzhinweise gelesen hast. | Confirma que has leído la política de privacidad.
+Paghi subito sulla pagina sicura di Banca Sella, poi invii l'ordine su WhatsApp. I dati della carta li vede solo la banca. | You pay now on Banca Sella's secure page, then send the order on WhatsApp. Only the bank sees your card details. | Tu paies maintenant sur la page sécurisée de Banca Sella, puis tu envoies la commande sur WhatsApp. Seule la banque voit les données de ta carte. | Du zahlst jetzt auf der sicheren Seite der Banca Sella und sendest dann die Bestellung per WhatsApp. Deine Kartendaten sieht nur die Bank. | Pagas ahora en la página segura de Banca Sella y luego envías el pedido por WhatsApp. Los datos de la tarjeta solo los ve el banco.
+Online: Apple Pay, Google Pay o carta | Online: Apple Pay, Google Pay or card | En ligne : Apple Pay, Google Pay ou carte | Online: Apple Pay, Google Pay oder Karte | Online: Apple Pay, Google Pay o tarjeta
+Apro il pagamento sicuro… | Opening secure payment… | Ouverture du paiement sécurisé… | Sichere Zahlung wird geöffnet… | Abriendo el pago seguro…
+Troppi tentativi in poco tempo: aspetta un minuto e riprova. | Too many attempts: wait a minute and try again. | Trop de tentatives : attends une minute et réessaie. | Zu viele Versuche: Warte eine Minute und versuch es erneut. | Demasiados intentos: espera un minuto y vuelve a probar.
+Il pagamento online non è disponibile in questo momento. Scegli un altro metodo. | Online payment is not available right now. Choose another method. | Le paiement en ligne n'est pas disponible pour le moment. Choisis un autre moyen. | Die Online-Zahlung ist gerade nicht verfügbar. Wähle eine andere Zahlungsart. | El pago online no está disponible ahora. Elige otro método.
+Risposta del pagamento non valida: riprova o scegli un altro metodo. | Invalid payment response: try again or choose another method. | Réponse de paiement non valide : réessaie ou choisis un autre moyen. | Ungültige Zahlungsantwort: Versuch es erneut oder wähle eine andere Zahlungsart. | Respuesta de pago no válida: vuelve a probar o elige otro método.
+I prezzi sono stati aggiornati (totale corretto {x}): ricarica la pagina e rifai l'ordine. | Prices have been updated (correct total {x}): reload the page and order again. | Les prix ont été mis à jour (total correct {x}) : recharge la page et refais la commande. | Die Preise wurden aktualisiert (richtige Summe {x}): Lade die Seite neu und bestell erneut. | Los precios se han actualizado (total correcto {x}): recarga la página y repite el pedido.
+Il pagamento online non è riuscito. Riprova o scegli un altro metodo. | Online payment failed. Try again or choose another method. | Le paiement en ligne a échoué. Réessaie ou choisis un autre moyen. | Die Online-Zahlung ist fehlgeschlagen. Versuch es erneut oder wähle eine andere Zahlungsart. | El pago online no se ha completado. Vuelve a probar o elige otro método.
+Pagamento annullato: il carrello è ancora qui | Payment cancelled: your cart is still here | Paiement annulé : ton panier est toujours là | Zahlung abgebrochen: Dein Warenkorb ist noch da | Pago cancelado: tu carrito sigue aquí
+Verifico il pagamento con la banca… | Checking the payment with the bank… | Vérification du paiement auprès de la banque… | Zahlung wird bei der Bank geprüft… | Verificando el pago con el banco…
+Il pagamento è ancora in verifica: riprova tra qualche minuto ricaricando la pagina | The payment is still being checked: reload the page in a few minutes | Le paiement est encore en cours de vérification : recharge la page dans quelques minutes | Die Zahlung wird noch geprüft: Lade die Seite in ein paar Minuten neu | El pago aún se está verificando: recarga la página en unos minutos
+Il pagamento non risulta completato. Puoi riprovare o scegliere un altro metodo | The payment was not completed. You can try again or choose another method | Le paiement n'est pas terminé. Tu peux réessayer ou choisir un autre moyen | Die Zahlung wurde nicht abgeschlossen. Versuch es erneut oder wähle eine andere Zahlungsart | El pago no consta como completado. Puedes volver a probar o elegir otro método
+Non riesco a verificare il pagamento ora: ricarica la pagina tra poco | Cannot check the payment right now: reload the page shortly | Impossible de vérifier le paiement pour l'instant : recharge la page dans un moment | Die Zahlung kann gerade nicht geprüft werden: Lade die Seite gleich neu | No se puede verificar el pago ahora: recarga la página en un momento
+Pagamento riuscito! | Payment successful! | Paiement réussi ! | Zahlung erfolgreich! | ¡Pago realizado!
+Hai pagato | You paid | Tu as payé | Du hast bezahlt: | Has pagado
+per l'ordine | for order | pour la commande | für die Bestellung | por el pedido
+Ultimo passo: | Last step: | Dernière étape : | Letzter Schritt: | Último paso:
+invia l'ordine al locale su WhatsApp, così iniziamo a prepararlo. | send the order to the restaurant on WhatsApp so we can start preparing it. | envoie la commande au restaurant sur WhatsApp pour que nous commencions à la préparer. | Sende die Bestellung per WhatsApp an das Lokal, damit wir mit der Zubereitung beginnen. | envía el pedido al local por WhatsApp para que empecemos a prepararlo.
+Hai inviato il messaggio? | Did you send the message? | As-tu envoyé le message ? | Hast du die Nachricht gesendet? | ¿Has enviado el mensaje?
+Abbiamo aperto WhatsApp con l'ordine | We opened WhatsApp with order | Nous avons ouvert WhatsApp avec la commande | Wir haben WhatsApp geöffnet mit der Bestellung | Hemos abierto WhatsApp con el pedido
+. L'ordine è valido solo dopo che premi | . The order is only valid once you press | . La commande n'est valable qu'après avoir appuyé sur | . Die Bestellung gilt erst, wenn du auf | . El pedido solo es válido cuando pulsas
+Invia | Send | Envoyer | Senden | Enviar
+su WhatsApp e il locale ti risponde. | in WhatsApp and the restaurant replies. | dans WhatsApp et que le restaurant t'a répondu. | in WhatsApp tippst und das Lokal dir antwortet. | en WhatsApp y el local te responde.
+Sì, l'ho inviato: svuota il carrello | Yes, sent: empty the cart | Oui, envoyé : vider le panier | Ja, gesendet: Warenkorb leeren | Sí, enviado: vaciar el carrito
+No, torna al carrello | No, back to the cart | Non, retour au panier | Nein, zurück zum Warenkorb | No, volver al carrito
+Grazie! Attendi la conferma del locale su WhatsApp 💚 | Thank you! Wait for the restaurant to confirm on WhatsApp 💚 | Merci ! Attends la confirmation du restaurant sur WhatsApp 💚 | Danke! Warte auf die Bestätigung des Lokals per WhatsApp 💚 | ¡Gracias! Espera la confirmación del local por WhatsApp 💚
+Il tuo ultimo ordine | Your last order | Ta dernière commande | Deine letzte Bestellung | Tu último pedido
+e altri {n} | and {n} more | et {n} de plus | und {n} weitere | y {n} más
+Oggi {x} | Today {x} | Aujourd'hui {x} | Heute {x} | Hoy {x}
+Riordina | Order again | Recommander | Erneut bestellen | Repetir pedido
+Dimentica l'ultimo ordine | Forget the last order | Oublier la dernière commande | Letzte Bestellung vergessen | Olvidar el último pedido
+I prodotti del tuo ultimo ordine oggi non sono disponibili | The items in your last order are not available today | Les articles de ta dernière commande ne sont pas disponibles aujourd'hui | Die Produkte deiner letzten Bestellung sind heute nicht verfügbar | Los productos de tu último pedido no están disponibles hoy
+Aggiunti {n} prodotti ({m} non disponibili oggi) | {n} items added ({m} not available today) | {n} articles ajoutés ({m} indisponibles aujourd'hui) | {n} Produkte hinzugefügt ({m} heute nicht verfügbar) | {n} productos añadidos ({m} no disponibles hoy)
+Il tuo ultimo ordine è nel carrello ✓ | Your last order is in the cart ✓ | Ta dernière commande est dans le panier ✓ | Deine letzte Bestellung ist im Warenkorb ✓ | Tu último pedido está en el carrito ✓
+Installa l'app BLEND | Install the BLEND app | Installer l'appli BLEND | BLEND-App installieren | Instalar la app BLEND
+Aggiungi BLEND Marina di Pisa alla schermata Home per ordinare con un tocco. | Add BLEND Marina di Pisa to your Home Screen to order with one tap. | Ajoute BLEND Marina di Pisa à l'écran d'accueil pour commander d'un geste. | Füge BLEND Marina di Pisa zum Home-Bildschirm hinzu und bestell mit einem Fingertipp. | Añade BLEND Marina di Pisa a la pantalla de inicio para pedir con un toque.
+iPhone, con Safari: | iPhone, with Safari: | iPhone, avec Safari : | iPhone, mit Safari: | iPhone, con Safari:
+iPhone, con Chrome o Firefox: | iPhone, with Chrome or Firefox: | iPhone, avec Chrome ou Firefox : | iPhone, mit Chrome oder Firefox: | iPhone, con Chrome o Firefox:
+Android, con Chrome: | Android, with Chrome: | Android, avec Chrome : | Android, mit Chrome: | Android, con Chrome:
+tocca | tap | touche | tippe auf | toca
+Condividi | Share | Partager | Teilen | Compartir
+(il quadrato con la freccia), poi | (the square with the arrow), then | (le carré avec la flèche), puis | (das Quadrat mit dem Pfeil), dann auf | (el cuadrado con la flecha), luego
+"Aggiungi alla schermata Home" | "Add to Home Screen" | « Sur l'écran d'accueil » | „Zum Home-Bildschirm“ | «Añadir a pantalla de inicio»
+apri il menu del browser, tocca | open the browser menu, tap | ouvre le menu du navigateur, touche | öffne das Browsermenü, tippe auf | abre el menú del navegador, toca
+, poi | , then | , puis | , dann auf | , luego
+tocca i | tap the | touche les | tippe auf die | toca los
+3 puntini ⋮ | 3 dots ⋮ | 3 points ⋮ | 3 Punkte ⋮ | 3 puntos ⋮
+in alto a destra, poi | at the top right, then | en haut à droite, puis | oben rechts, dann auf | arriba a la derecha, luego
+"Installa app" | "Install app" | « Installer l'application » | „App installieren“ | «Instalar aplicación»
+o | or | ou | oder | o
+"Aggiungi a schermata Home" | "Add to Home screen" | « Ajouter à l'écran d'accueil » | „Zum Startbildschirm hinzufügen“ | «Añadir a pantalla de inicio»
+Ho capito | Got it | Compris | Verstanden | Entendido
+App installata 🎉 | App installed 🎉 | Appli installée 🎉 | App installiert 🎉 | App instalada 🎉
+Chiudi | Close | Fermer | Schließen | Cerrar
+Grazie per averci scelto 💚 | Thank you for choosing us 💚 | Merci de nous avoir choisis 💚 | Danke, dass du uns gewählt hast 💚 | Gracias por elegirnos 💚
+P.IVA | VAT no. (P.IVA) | N° TVA (P.IVA) | USt-IdNr. (P.IVA) | NIF-IVA (P.IVA)
+Tel. | = | Tél. | = | =
+Orari | Opening hours | Horaires | Öffnungszeiten | Horario
+Domenica | Sunday | Dimanche | Sonntag | Domingo
+Lunedì | Monday | Lundi | Montag | Lunes
+Martedì | Tuesday | Mardi | Dienstag | Martes
+Mercoledì | Wednesday | Mercredi | Mittwoch | Miércoles
+Giovedì | Thursday | Jeudi | Donnerstag | Jueves
+Venerdì | Friday | Vendredi | Freitag | Viernes
+Sabato | Saturday | Samedi | Samstag | Sábado
+Versione {v} | Version {v} | Version {v} | Version {v} | Versión {v}
+# Informativa privacy
+Chi tratta i dati | Who processes your data | Qui traite les données | Wer die Daten verarbeitet | Quién trata los datos
+Titolare del trattamento: | Data controller: | Responsable du traitement : | Verantwortlicher: | Responsable del tratamiento:
+Contatti: | Contact: | Contact : | Kontakt: | Contacto:
+Quali dati e perché | Which data and why | Quelles données et pourquoi | Welche Daten und warum | Qué datos y por qué
+Nome, modalità di ritiro, indirizzo e orario: servono per preparare e consegnare l'ordine (esecuzione del contratto). | Name, collection method, address and time: needed to prepare and deliver your order (performance of the contract). | Nom, mode de retrait, adresse et heure : nécessaires pour préparer et livrer la commande (exécution du contrat). | Name, Abholart, Adresse und Uhrzeit: nötig, um die Bestellung zuzubereiten und zu liefern (Vertragserfüllung). | Nombre, modalidad de recogida, dirección y hora: necesarios para preparar y entregar el pedido (ejecución del contrato).
+Allergie e intolleranze: sono dati sulla salute. Li usiamo solo con il tuo consenso esplicito e solo per preparare l'ordine in sicurezza. | Allergies and intolerances: this is health data. We use it only with your explicit consent and only to prepare your order safely. | Allergies et intolérances : ce sont des données de santé. Nous les utilisons uniquement avec ton consentement explicite et uniquement pour préparer la commande en toute sécurité. | Allergien und Unverträglichkeiten: Das sind Gesundheitsdaten. Wir verwenden sie nur mit deiner ausdrücklichen Einwilligung und nur für die sichere Zubereitung der Bestellung. | Alergias e intolerancias: son datos de salud. Los usamos solo con tu consentimiento explícito y solo para preparar el pedido con seguridad.
+Numero di telefono: lo riceviamo da WhatsApp quando invii il messaggio, per risponderti sull'ordine. | Phone number: we receive it from WhatsApp when you send the message, to reply about your order. | Numéro de téléphone : nous le recevons de WhatsApp quand tu envoies le message, pour te répondre au sujet de la commande. | Telefonnummer: Wir erhalten sie von WhatsApp, wenn du die Nachricht sendest, um dir zur Bestellung zu antworten. | Número de teléfono: lo recibimos de WhatsApp cuando envías el mensaje, para responderte sobre el pedido.
+Pagamento online: nome ed email vengono inviati a Banca Sella (Axerve) per gestire il pagamento e la ricevuta. I dati della carta li tratta solo la banca: noi non li vediamo e non li conserviamo. | Online payment: name and email are sent to Banca Sella (Axerve) to handle the payment and the receipt. Card details are processed only by the bank: we neither see nor store them. | Paiement en ligne : le nom et l'e-mail sont transmis à Banca Sella (Axerve) pour gérer le paiement et le reçu. Les données de la carte ne sont traitées que par la banque : nous ne les voyons pas et ne les conservons pas. | Online-Zahlung: Name und E-Mail werden an Banca Sella (Axerve) übermittelt, um Zahlung und Beleg abzuwickeln. Kartendaten verarbeitet nur die Bank: Wir sehen und speichern sie nicht. | Pago online: el nombre y el email se envían a Banca Sella (Axerve) para gestionar el pago y el recibo. Los datos de la tarjeta los trata solo el banco: nosotros no los vemos ni los guardamos.
+Come avviene l'invio | How the order is sent | Comment se fait l'envoi | Wie die Bestellung gesendet wird | Cómo se envía
+Il sito compone un messaggio che invii tu su WhatsApp (servizio di Meta). Per la stampa in cucina, una copia dell'ordine (lo scontrino, con nome, modalità, indirizzo, allergie e note) resta sul server del sito (Cloudflare) per al massimo 48 ore: si apre solo con il link segreto in fondo al messaggio e poi si cancella da sola. | The site writes a message that you send on WhatsApp (a Meta service). For printing in the kitchen, a copy of the order (the receipt, with name, order type, address, allergies and notes) stays on the site's server (Cloudflare) for at most 48 hours: it can only be opened with the secret link at the end of the message and is then deleted automatically. | Le site rédige un message que tu envoies toi-même sur WhatsApp (service de Meta). Pour l'impression en cuisine, une copie de la commande (le ticket, avec nom, mode, adresse, allergies et remarques) reste sur le serveur du site (Cloudflare) pendant 48 heures au maximum : elle ne s'ouvre qu'avec le lien secret à la fin du message, puis s'efface automatiquement. | Die Website erstellt eine Nachricht, die du selbst per WhatsApp (Dienst von Meta) sendest. Für den Ausdruck in der Küche bleibt eine Kopie der Bestellung (der Bon mit Name, Bestellart, Adresse, Allergien und Anmerkungen) höchstens 48 Stunden auf dem Server der Website (Cloudflare): Sie lässt sich nur mit dem geheimen Link am Ende der Nachricht öffnen und wird dann automatisch gelöscht. | El sitio redacta un mensaje que envías tú por WhatsApp (servicio de Meta). Para imprimir en cocina, una copia del pedido (el tique, con nombre, modalidad, dirección, alergias y notas) permanece en el servidor del sitio (Cloudflare) 48 horas como máximo: solo se abre con el enlace secreto al final del mensaje y luego se borra sola.
+Il carrello resta solo sul tuo telefono per al massimo {h} ore; con il pagamento online, i dati dell'ordine in attesa al massimo 3 ore. Dopo l'invio, per il tasto "Riordina" il telefono ricorda solo i prodotti dell'ultimo ordine (mai nome, indirizzo o allergie) per al massimo {g} giorni: puoi cancellarli con la ✕. Se cambi lingua, il telefono ricorda anche quella scelta. | The cart stays only on your phone for at most {h} hours; with online payment, pending order data at most 3 hours. After sending, for the "Order again" button your phone remembers only the items of the last order (never name, address or allergies) for at most {g} days: you can delete them with ✕. If you change language, your phone remembers that choice too. | Le panier reste uniquement sur ton téléphone pendant {h} heures au maximum ; avec le paiement en ligne, les données de la commande en attente 3 heures au maximum. Après l'envoi, pour le bouton « Recommander », le téléphone ne retient que les articles de la dernière commande (jamais le nom, l'adresse ou les allergies) pendant {g} jours au maximum : tu peux les effacer avec ✕. Si tu changes de langue, le téléphone retient aussi ce choix. | Der Warenkorb bleibt höchstens {h} Stunden und nur auf deinem Handy; bei Online-Zahlung bleiben die Daten der offenen Bestellung höchstens 3 Stunden. Nach dem Senden merkt sich dein Handy für die Taste „Erneut bestellen“ nur die Produkte der letzten Bestellung (nie Name, Adresse oder Allergien), höchstens {g} Tage: Mit ✕ kannst du sie löschen. Wenn du die Sprache änderst, merkt sich dein Handy auch diese Wahl. | El carrito permanece solo en tu teléfono {h} horas como máximo; con el pago online, los datos del pedido pendiente 3 horas como máximo. Tras el envío, para el botón «Repetir pedido» el teléfono recuerda solo los productos del último pedido (nunca nombre, dirección ni alergias) durante {g} días como máximo: puedes borrarlos con la ✕. Si cambias de idioma, el teléfono recuerda también esa elección.
+Per quanto tempo | For how long | Pendant combien de temps | Wie lange | Durante cuánto tiempo
+Sul server del sito lo scontrino resta al massimo 48 ore e i registri tecnici (pagina richiesta, orario, errori) al massimo 3 giorni. Le chat WhatsApp degli ordini si cancellano automaticamente dopo 90 giorni, grazie ai messaggi temporanei attivi sul nostro numero. | On the site's server the receipt stays for at most 48 hours and technical logs (page requested, time, errors) for at most 3 days. WhatsApp order chats are deleted automatically after 90 days, thanks to the disappearing messages enabled on our number. | Sur le serveur du site, le ticket reste 48 heures au maximum et les journaux techniques (page demandée, heure, erreurs) 3 jours au maximum. Les discussions WhatsApp des commandes s'effacent automatiquement après 90 jours, grâce aux messages éphémères activés sur notre numéro. | Auf dem Server der Website bleibt der Bon höchstens 48 Stunden, technische Protokolle (aufgerufene Seite, Uhrzeit, Fehler) höchstens 3 Tage. Die WhatsApp-Chats zu Bestellungen werden nach 90 Tagen automatisch gelöscht, dank der selbstlöschenden Nachrichten auf unserer Nummer. | En el servidor del sitio el tique permanece 48 horas como máximo y los registros técnicos (página solicitada, hora, errores) 3 días como máximo. Los chats de WhatsApp de los pedidos se borran automáticamente a los 90 días, gracias a los mensajes temporales activados en nuestro número.
+Per statistiche interne contiamo, in forma anonima, i prodotti ordinati, le scelte (es. ingredienti), il giorno e la fascia oraria: senza nome, telefono, indirizzo, note o allergie. Da questi numeri non si può risalire a nessuno, quindi non sono dati personali e restano senza scadenza. | For internal statistics we anonymously count the items ordered, the choices (e.g. ingredients), the day and the time slot: without name, phone, address, notes or allergies. These numbers cannot be traced back to anyone, so they are not personal data and are kept without a time limit. | Pour des statistiques internes, nous comptons de façon anonyme les articles commandés, les choix (ex. ingrédients), le jour et la tranche horaire : sans nom, téléphone, adresse, remarques ni allergies. Ces chiffres ne permettent d'identifier personne : ce ne sont donc pas des données personnelles et ils sont conservés sans limite de durée. | Für interne Statistiken zählen wir anonym die bestellten Produkte, die Auswahl (z. B. Zutaten), den Tag und das Zeitfenster: ohne Name, Telefon, Adresse, Anmerkungen oder Allergien. Diese Zahlen lassen sich niemandem zuordnen, sind also keine personenbezogenen Daten und bleiben unbefristet gespeichert. | Para estadísticas internas contamos, de forma anónima, los productos pedidos, las elecciones (ej. ingredientes), el día y la franja horaria: sin nombre, teléfono, dirección, notas ni alergias. Con estos números no se puede identificar a nadie, así que no son datos personales y se conservan sin plazo.
+I tuoi diritti | Your rights | Tes droits | Deine Rechte | Tus derechos
+Puoi chiedere accesso, rettifica o cancellazione dei dati e revocare il consenso scrivendo a | You can ask to access, correct or delete your data and withdraw your consent by writing to | Tu peux demander l'accès, la rectification ou l'effacement de tes données et retirer ton consentement en écrivant à | Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen und deine Einwilligung widerrufen. Schreib an | Puedes pedir el acceso, la rectificación o la supresión de tus datos y retirar el consentimiento escribiendo a
+Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it). | You can also lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it). | Tu peux aussi déposer une réclamation auprès de l'autorité italienne de protection des données (garanteprivacy.it). | Du kannst dich auch bei der italienischen Datenschutzbehörde beschweren (garanteprivacy.it). | También puedes presentar una reclamación ante la autoridad italiana de protección de datos (garanteprivacy.it).
+Traduzione di cortesia: in caso di dubbio vale il testo italiano. | Courtesy translation: in case of doubt, the Italian text prevails. | Traduction de courtoisie : en cas de doute, le texte italien fait foi. | Übersetzung zur Information: Im Zweifel gilt der italienische Text. | Traducción de cortesía: en caso de duda prevalece el texto italiano.

@@ -88,6 +88,15 @@ si possono tenere senza scadenza. Si vedono nella pagina Gestione (stesso PIN), 
 Archivio D1 (gratuito) `blend-statistiche`, collegato in `wrangler.jsonc` (binding `BLEND_DB`).
 Le tabelle si creano da sole al primo ordine. Senza D1 il sito funziona uguale, solo senza statistiche.
 
+## Lingue
+
+Italiano, inglese, francese, tedesco e spagnolo. La lingua la decide il telefono (piccolo script all'inizio di
+`public/index.html`); il pulsante 🌐 in alto la cambia a mano. Messaggio WhatsApp e scontrino sono sempre in italiano.
+I testi stanno in `traduzioni/menu.txt` (piatti e ingredienti) e `traduzioni/pagina.txt` (pulsanti e avvisi), una riga
+per testo: italiano | inglese | francese | tedesco | spagnolo. Dopo una modifica: `node traduzioni/crea-lingue.mjs`,
+che riscrive `public/lingue/*.json`. **Quando si aggiunge un piatto o si cambia una descrizione va aggiunta anche la sua
+riga**: un testo senza traduzione si vede in italiano.
+
 ## Aggiornamenti e apertura veloce
 
 Il sito si apre dalla copia salvata sul telefono (apertura immediata) e intanto scarica la versione nuova:

@@ -3,6 +3,16 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.15 – 27 dicembre 2026
+- **Lingue**: il sito si apre da solo nella lingua del telefono: italiano, inglese, francese, tedesco o spagnolo
+  (qualsiasi altra lingua: inglese). In alto a destra il pulsante 🌐 permette di cambiarla a mano; il telefono la ricorda.
+  Tradotti menu, ingredienti, allergeni, carrello, avvisi e informativa privacy.
+- Il messaggio WhatsApp e lo scontrino restano sempre in italiano. Per i clienti stranieri il messaggio ha in più la
+  riga "Lingua del cliente". Chi usa un'altra lingua sceglie gli allergeni toccandoli: al locale arrivano in italiano.
+- Nuovo prodotto **Acqua** (50 cl, naturale o frizzante, € 1,00) in Bibite & Birre.
+- Posate: nuovo pulsante **"Niente, grazie"** (nel messaggio e sullo scontrino: "Posate: Nessuna").
+- Barra in alto: logo meno saturo, con il nero virato al verde dell'app.
+
 ## 1.14.3 – 15 dicembre 2026
 - iPhone, apertura dopo una pausa: schermata nera ridotta al minimo.
   - Il logo della pagina di caricamento è dentro la pagina stessa: la pagina di caricamento si disegna completa

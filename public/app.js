@@ -75,7 +75,7 @@
   };
 
   // Numero di versione del sito: si aumenta a ogni consegna (vedi VERSIONI.md)
-  const APP_VERSION = "1.14.3";
+  const APP_VERSION = "1.15";
 
   const EU_ALLERGENS = [
     "Cereali contenenti glutine", "Crostacei", "Uova", "Pesce", "Arachidi", "Soia",
@@ -120,7 +120,7 @@
   const POKE_WA_ORDER = ["base", "veggy", "protein", "condimento", "salsa", "topping"];        // ordine nel messaggio WhatsApp
   // Titoli dei gruppi nel messaggio WhatsApp (maiuscolo e grassetto, un ingrediente per riga)
   const POKE_WA_HEAD = { base: "BASI", protein: "PROTEINE", veggy: "VEGGY", salsa: "SALSE", topping: "TOPPING", condimento: "CONDIMENTI" };
-  const CUTLERY = ["Posate", "Bacchette"];
+  const CUTLERY = ["Posate", "Bacchette", "Nessuna"];   // "Nessuna" = pulsante "Niente, grazie"
 
   // ===================================================================
   //  MENU
@@ -246,6 +246,7 @@
       ]}
     ]},
     { id: "bibite-birre", title: "🍺 Bibite & Birre", items: [
+      { name: "Acqua", price: 1.00, desc: "Bottiglietta da 50 cl.", choose: { label: "Tipo", values: ["Naturale", "Frizzante"] } },
       { name: "Fuze Tea", price: 3.00, desc: "Tè freddo.", choose: { label: "Gusto", values: ["Limone e Lemongrass", "Pesca e Rosa"] } },
       { name: "Succhi", desc: "Classici o biologici.", options: [
         { name: "Classici", price: 3.00, choose: { label: "Gusto", values: ["Albicocca", "ACE", "Arancia", "Pesca", "Ananas"] } },
@@ -311,7 +312,7 @@
     "Orzo e ginseng|Orzo": "G L", "Orzo e ginseng|Ginseng": "G L F U",
     "Tè caldo o tisana": "",
     "Ponce": "",
-    "Fuze Tea": "", "Succhi": "", "Bibite Acheo": "",
+    "Acqua": "", "Fuze Tea": "", "Succhi": "", "Bibite Acheo": "",
     "Birre": "G", "Birre artigianali": "G"
   };
   const SURGELATI = new Set(["Venerade", "Mini panini colorati", "Croissant salato", "Cornetti e pezzi dolci", "Budino",
@@ -348,23 +349,87 @@
   }
   const hasOwn = (obj, key) => typeof key === "string" && Object.prototype.hasOwnProperty.call(obj, key);
 
+  // ===================================================================
+  //  LINGUE
+  //  I testi nascono in italiano. Se il telefono è in un'altra lingua si legge lingue/<codice>.json, che
+  //  abbina a ogni testo italiano la sua traduzione; un testo senza traduzione resta in italiano.
+  //  Carrello, messaggio WhatsApp e scontrino usano SEMPRE i nomi italiani: li leggono in cucina.
+  //  La lingua la riconosce il piccolo script all'inizio di index.html. Testi: cartella "traduzioni".
+  // ===================================================================
+  const LINGUE = { it: "Italiano", en: "English", fr: "Français", de: "Deutsch", es: "Español" };
+  const LINGUE_IT = { en: "Inglese", fr: "Francese", de: "Tedesco", es: "Spagnolo" };   // per il messaggio al locale
+  const LINGUA_KEY = "blend-lingua";
+  let LANG = "it", DICT = null;
+  // Icona o "+" davanti e asterisco in fondo restano come sono: si traduce solo il testo in mezzo
+  const TR_PARTS = /^(\s*(?:(?:\p{Extended_Pictographic}[\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]*)+\s+|\+\s+)?)([\s\S]*?)(\s*\*?\s*)$/u;
+  function tr(text, vars) {
+    let out = String(text);
+    if (DICT) {
+      if (hasOwn(DICT, out)) out = DICT[out];
+      else {
+        const m = TR_PARTS.exec(out);
+        if (m && m[2] && hasOwn(DICT, m[2])) out = m[1] + DICT[m[2]] + m[3];
+        else if (window.blendMancanti && /\p{L}{2}/u.test(out)) window.blendMancanti.add(out);   // solo per le prove
+      }
+    }
+    return vars ? out.replace(/\{(\w+)\}/g, (all, k) => hasOwn(vars, k) ? String(vars[k]) : all) : out;
+  }
+  // Etichetta di una scelta (es. "Ripieno"): può avere una traduzione diversa dalla voce con lo stesso nome
+  const trLabel = (label) => DICT && hasOwn(DICT, "#" + label) ? DICT["#" + label] : tr(label);
+  const low = (x) => LANG === "de" ? x : x.toLowerCase();      // in tedesco i nomi restano maiuscoli
+
+  // Testi scritti in index.html
+  function translatePage() {
+    if (!DICT) return;
+    document.title = tr(document.title);
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => n.data.trim() && !n.parentElement.closest("script, style, noscript, #splash") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+    });
+    const nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(n => {
+      const core = n.data.trim().replace(/\s+/g, " ");
+      const out = tr(core);
+      if (out !== core) n.data = n.data.match(/^\s*/)[0] + out + n.data.match(/\s*$/)[0];
+    });
+    document.querySelectorAll("[placeholder], [aria-label], [title], [alt]").forEach(el => {
+      ["placeholder", "aria-label", "title", "alt"].forEach(a => { if (el.getAttribute(a)) el.setAttribute(a, tr(el.getAttribute(a))); });
+    });
+  }
+
+  function setupLanguage() {
+    const sel = $("langSelect");
+    if (!sel) return;
+    sel.replaceChildren(...Object.entries(LINGUE).map(([code, name]) => h("option", { value: code, lang: code, selected: code === LANG, text: name })));
+    sel.value = LANG;
+    $("langCode").textContent = LANG.toUpperCase();
+    sel.addEventListener("change", () => {
+      if (!hasOwn(LINGUE, sel.value) || sel.value === LANG) return;
+      try { localStorage.setItem(LINGUA_KEY, sel.value); } catch (e) { /* senza memoria vale la lingua del telefono */ }
+      saveState();                         // il carrello resta
+      location.reload();
+    });
+  }
+
   // Crea elementi senza mai usare innerHTML: niente codice iniettabile.
+  const TR_ATTRS = new Set(["aria-label", "title", "alt", "placeholder"]);
   function h(tag, props, ...kids) {
     const el = document.createElement(tag);
     if (props) {
       for (const [k, v] of Object.entries(props)) {
         if (v == null || v === false) continue;
         if (k === "class") el.className = v;
-        else if (k === "text") el.textContent = v;
+        else if (k === "text") el.textContent = tr(v);
         else if (k === "dataset") Object.assign(el.dataset, v);
         else if (k.startsWith("on")) { if (typeof v === "function") el.addEventListener(k.slice(2), v); }  // mai testo come comando
         else if ((k === "href" || k === "src") && !safeUrl(v)) continue;                                // niente javascript: o data:
+        else if (TR_ATTRS.has(k)) el.setAttribute(k, tr(v));
         else el.setAttribute(k, v === true ? "" : String(v));
       }
     }
     for (const kid of kids.flat()) {
       if (kid == null || kid === false) continue;
-      el.append(kid instanceof Node ? kid : String(kid));
+      el.append(kid instanceof Node ? kid : tr(kid));
     }
     return el;
   }
@@ -376,7 +441,7 @@
       .replace(/[\u0000-\u001F\u007F-\u009F]/g, " ")
       .replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")   // invisibili e inversione del testo
       .replace(/[*_~`<>]/g, "")                                                       // formattazione WhatsApp e tag
-      .replace(/[✅💰🧾💳🛵🍽📦👤📍🕒📝⚠🔞🥗🔔🪑📅•\uFE0F]/gu, "")                      // icone delle righe ufficiali del messaggio
+      .replace(/[✅💰🧾💳🛵🍽📦👤📍🕒📝⚠🔞🥗🔔🪑📅🌍•\uFE0F]/gu, "")                      // icone delle righe ufficiali del messaggio
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, max);
@@ -394,7 +459,7 @@
   let toastTimer = null;
   function showToast(msg) {
     const t = $("toast");
-    t.textContent = msg;
+    t.textContent = tr(msg);
     t.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
@@ -562,7 +627,7 @@
   }
   function todayHoursText() {
     const slots = slotsFor(new Date());
-    return slots.length ? slots.map(([a, b]) => a + "–" + b).join(", ") : "chiuso";
+    return slots.length ? slots.map(([a, b]) => a + "–" + b).join(", ") : tr("chiuso");
   }
   function hasLaterSlotToday() {
     const now = new Date();
@@ -575,8 +640,8 @@
     const now = new Date();
     if (isOpenAt(minutesOf(now), now)) { banner.hidden = true; return; }
     banner.textContent = hasLaterSlotToday()
-      ? "Ora siamo chiusi. Puoi ordinare scegliendo un orario di oggi: " + todayHoursText() + "."
-      : "Per oggi siamo chiusi. Ti aspettiamo nei prossimi giorni!";
+      ? tr("Ora siamo chiusi. Puoi ordinare scegliendo un orario di oggi: {orari}.", { orari: todayHoursText() })
+      : tr("Per oggi siamo chiusi. Ti aspettiamo nei prossimi giorni!");
     banner.hidden = false;
   }
 
@@ -584,7 +649,7 @@
   //  MODALITÀ (unica per pagina e carrello)
   // ===================================================================
   function modeFeeText(key) {
-    if (key === "tavolo") return "+" + eur(CONFIG.eatInFeePerPoke).replace("€ ", "") + "€ a poké";
+    if (key === "tavolo") return tr("+{x}€ a poké", { x: eur(CONFIG.eatInFeePerPoke).replace("€ ", "") });
     if (key === "domicilio") return "+" + eur(CONFIG.deliveryFee).replace("€ ", "") + "€";
     return "";
   }
@@ -610,10 +675,10 @@
 
     const hint = $("builderModeHint");
     if (key === "tavolo") {
-      hint.textContent = "Consumo al tavolo: " + eur(CONFIG.eatInFeePerPoke) + " in più per ogni poké. Il numero del tavolo lo indichi nel carrello.";
+      hint.textContent = tr("Consumo al tavolo: {x} in più per ogni poké. Il numero del tavolo lo indichi nel carrello.", { x: eur(CONFIG.eatInFeePerPoke) });
       hint.hidden = false;
     } else if (key === "domicilio") {
-      hint.textContent = "Consegna a domicilio: " + eur(CONFIG.deliveryFee) + " sull'intero ordine. L'indirizzo lo indichi nel carrello.";
+      hint.textContent = tr("Consegna a domicilio: {x} sull'intero ordine. L'indirizzo lo indichi nel carrello.", { x: eur(CONFIG.deliveryFee) });
       hint.hidden = false;
     } else {
       hint.hidden = true;
@@ -967,7 +1032,7 @@
         h("ul", { class: "size-incl", "aria-label": "Incluso" },
           SIZE_ROWS.map(([key, one, many]) => h("li", null,
             h("b", { text: String(cfg[key]) }),
-            h("span", { text: cfg[key] === 1 ? one : many })
+            h("span", { text: cfg[key] === 1 ? tr(one) : trLabel(many) })
           )))
       )
     ));
@@ -989,8 +1054,8 @@
 
   function renderIngredients() {
     $("builderIntro").textContent =
-      `Ogni misura include un certo numero di ingredienti. Oltre il limite: +${eur(0.5).slice(2)}€ per aggiunta, ` +
-      `+${eur(1).slice(2)}€ per proteina. Avocado e mango +${eur(0.5).slice(2)}€.`;
+      tr("Ogni misura include un certo numero di ingredienti. Oltre il limite: +{a}€ per aggiunta, +{b}€ per proteina. Avocado e mango +{a}€.",
+        { a: eur(0.5).slice(2), b: eur(1).slice(2) });
 
     $("ingredientsContainer").replaceChildren(...POKE_DATA.map((g, idx) =>
       h("details", { class: "ing-group", open: idx < 2, dataset: { group: g.key } },
@@ -1019,13 +1084,13 @@
       const badge = document.querySelector(`[data-badge="${g.key}"]`);
       const info = groups[g.key];
       if (g.unlimited) {
-        badge.textContent = info.chosen + " selezionati";
+        badge.textContent = tr("{n} selezionati", { n: info.chosen });
         badge.classList.remove("extra");
       } else if (info.extra > 0) {
-        badge.textContent = `${info.counted}/${info.limit} incl. · +${eur(info.extra * g.extraCost).slice(2)}€`;
+        badge.textContent = `${info.counted}/${info.limit} ${tr("incl.")} · +${eur(info.extra * g.extraCost).slice(2)}€`;
         badge.classList.add("extra");
       } else {
-        badge.textContent = `${info.counted}/${info.limit} incl.`;
+        badge.textContent = `${info.counted}/${info.limit} ${tr("incl.")}`;
         badge.classList.remove("extra");
       }
       if (g.key === changedGroup) replayAnimation(badge, "bump");
@@ -1041,7 +1106,7 @@
   }
 
   function toggleIngredient(groupKey, item) {
-    if (ingSoldOut(groupKey, item)) { showToast(item + " oggi è finito"); return; }
+    if (ingSoldOut(groupKey, item)) { showToast(tr("{x} oggi è finito", { x: tr(item) })); return; }
     const arr = state.poke.selected[groupKey];
     const i = arr.indexOf(item);
     if (i > -1) arr.splice(i, 1); else arr.push(item);
@@ -1066,14 +1131,14 @@
     const sub = $("bowlLiveSub");
     if (sub) {
       const n = Object.values(state.poke.selected).reduce((a, l) => a + l.length, 0);
-      sub.textContent = state.poke.size ? `${state.poke.size}\u00a0· ${n}\u00a0${n === 1 ? "ingrediente" : "ingredienti"}` : "";   // va a capo solo dopo "·" sugli schermi stretti
+      sub.textContent = state.poke.size ? `${tr(state.poke.size)}\u00a0· ${n}\u00a0${tr(n === 1 ? "ingrediente" : "ingredienti")}` : "";   // va a capo solo dopo "·" sugli schermi stretti
     }
     const note = $("pokePriceNote");
     if (state.mode === "tavolo") {
-      note.textContent = "Include " + eur(eatIn) + " di consumo al tavolo";
+      note.textContent = tr("Include {x} di consumo al tavolo", { x: eur(eatIn) });
       note.hidden = false;
     } else if (state.mode === "domicilio") {
-      note.textContent = "+ " + eur(CONFIG.deliveryFee) + " di consegna sull'ordine";
+      note.textContent = "+ " + tr("{x} di consegna sull'ordine", { x: eur(CONFIG.deliveryFee) });
       note.hidden = false;
     } else {
       note.hidden = true;
@@ -1083,7 +1148,7 @@
   function addCustomPoke() {
     const err = $("pokeError");
     if (state.poke.selected.base.length === 0) {
-      err.textContent = "Scegli almeno una base per la tua poké.";
+      err.textContent = tr("Scegli almeno una base per la tua poké.");
       err.hidden = false;
       replayAnimation(err, "form-error");
       const baseGroup = document.querySelector('details[data-group="base"]');
@@ -1158,7 +1223,7 @@
         if (ok) shown++;
       });
       const sub = $("sub-" + sec.id);
-      if (sub) sub.textContent = activeFilters.size ? `${shown} di ${sec.items.length} proposte` : sec.items.length + " proposte";
+      if (sub) sub.textContent = activeFilters.size ? tr("{a} di {b} proposte", { a: shown, b: sec.items.length }) : tr("{n} proposte", { n: sec.items.length });
       const empty = $("empty-" + sec.id);
       if (empty) empty.hidden = shown > 0;
     });
@@ -1170,7 +1235,7 @@
       h("section", { id: "sec-" + sec.id, class: "menu-section", "aria-labelledby": "t-" + sec.id },
         h("div", { class: "sec-head reveal" },
           h("h2", { class: "sec-title", id: "t-" + sec.id }, ...splitIcon(sec.title)),
-          h("p", { class: "sec-sub", id: "sub-" + sec.id, text: sec.items.length + " proposte" })
+          h("p", { class: "sec-sub", id: "sub-" + sec.id, text: tr("{n} proposte", { n: sec.items.length }) })
         ),
         h("div", { class: "menu-grid" }, sec.items.map(item => dishCard(sec, item))),
         h("p", { class: "filter-empty", id: "empty-" + sec.id, hidden: true, text: "Nessun prodotto di questa sezione con i filtri scelti." })
@@ -1193,8 +1258,9 @@
   const extraValue = (spec, i, name) => spec[i].values.find(v => v.name === name);
   const extrasCost = (spec, arr) => spec ? round2(arr.reduce((s, n, i) => s + extraValue(spec, i, n).add, 0)) : 0;
   // Solo le scelte diverse da quella di base, per carrello e WhatsApp
-  const extrasRows = (spec, arr) => spec ? arr.map((n, i) => i < spec.length && n !== spec[i].values[0].name
-    ? { label: spec[i].label, value: n + (extraValue(spec, i, n).add ? ` (+${eur(extraValue(spec, i, n).add).slice(2)}€)` : "") } : null).filter(Boolean) : [];
+  // "shown": testi per lo schermo, nella lingua del cliente; altrimenti in italiano, per il locale
+  const extrasRows = (spec, arr, shown) => spec ? arr.map((n, i) => i < spec.length && n !== spec[i].values[0].name
+    ? { label: shown ? trLabel(spec[i].label) : spec[i].label, value: (shown ? tr(n) : n) + (extraValue(spec, i, n).add ? ` (+${eur(extraValue(spec, i, n).add).slice(2)}€)` : "") } : null).filter(Boolean) : [];
   function ingredientsOf(sec, item, opt) {
     if (!sec || !sec.removable) return null;
     if (opt) return dishIngredients(opt);
@@ -1207,7 +1273,7 @@
     if (!item.options) return eur(item.price);
     const prices = item.options.map(o => o.price);
     const min = Math.min(...prices), max = Math.max(...prices);
-    return min === max ? eur(min) : "da " + eur(min);
+    return min === max ? eur(min) : tr("da {x}", { x: eur(min) });
   }
 
   function dishCard(sec, item) {
@@ -1221,20 +1287,20 @@
     if (item.options) {
       const shown = item.options.slice(0, 4).map(o => h("span", { class: "mini-chip", dataset: { opt: o.name }, text: o.name }));
       const more = item.options.length - 4;
-      optionNames = h("div", { class: "mini-chips", "aria-label": "Varianti: " + item.options.map(o => o.name).join(", ") },
+      optionNames = h("div", { class: "mini-chips", "aria-label": tr("Varianti") + ": " + item.options.map(o => tr(o.name)).join(", ") },
         shown, more > 0 ? h("span", { class: "mini-chip more", text: "+" + more }) : null);
     }
 
     let actions;
     if (needsChooser(item)) {
-      actions = h("button", { type: "button", class: "add-btn", "aria-label": "Scegli " + item.name,
-        onclick: () => openProduct(sec, item) }, item.options ? "Scegli la variante ›" : "Scegli " + item.choose.label.toLowerCase() + " ›");
+      actions = h("button", { type: "button", class: "add-btn", "aria-label": tr("Scegli {x}", { x: tr(item.name) }),
+        onclick: () => openProduct(sec, item) }, (item.options ? tr("Scegli la variante") : tr("Scegli {x}", { x: low(trLabel(item.choose.label)) })) + " ›");
     } else {
-      const btn = h("button", { type: "button", class: "add-btn", "aria-label": "Aggiungi " + item.name + " al carrello" }, "+ Aggiungi");
+      const btn = h("button", { type: "button", class: "add-btn", "aria-label": tr("Aggiungi {x} al carrello", { x: tr(item.name) }) }, "+ Aggiungi");
       btn.addEventListener("click", () => { addMenuItem(sec.id, item, {}, 1); replayAnimation(btn, "added"); });
       actions = ingredientsOf(sec, item, null)
         ? h("div", { class: "dish-actions" },
-            h("button", { type: "button", class: "edit-btn", "aria-label": "Modifica " + item.name, onclick: () => openProduct(sec, item) }, "✏️ Modifica"),
+            h("button", { type: "button", class: "edit-btn", "aria-label": tr("Modifica {x}", { x: tr(item.name) }), onclick: () => openProduct(sec, item) }, "✏️ Modifica"),
             btn)
         : btn;
     }
@@ -1249,7 +1315,7 @@
         item.desc ? h("p", { class: "dish-desc", text: item.desc }) : null,
         optionNames,
         h("div", { class: "dish-meta" },
-          item.options ? h("span", { class: "tag", text: item.options.length + " varianti" }) : null,
+          item.options ? h("span", { class: "tag", text: tr("{n} varianti", { n: item.options.length }) }) : null,
           item.alcol ? h("span", { class: "tag tag-18", text: "18+ alcolico" }) : null,
           infoTags(sm)
         ),
@@ -1264,7 +1330,7 @@
 
   function roomFor(n) {
     if (getTotals().qty + n <= MAX_TOTAL_QTY) return true;
-    showToast(`Massimo ${MAX_TOTAL_QTY} pezzi per ordine: per ordini più grandi chiama il locale`);
+    showToast(tr("Massimo {n} pezzi per ordine: per ordini più grandi chiama il locale", { n: MAX_TOTAL_QTY }));
     return false;
   }
 
@@ -1289,13 +1355,14 @@
     const sec = findSection(secId);
     const icon = sec ? (sec.title.match(/^\p{Extended_Pictographic}\uFE0F?/u) || ["🛍️"])[0] : "🛍️";
     flyToCart(origin, icon);
-    const label = item.name + (option ? " " + option.toLowerCase() : "");
-    showToast((qty > 1 ? qty + "× " : "") + label + " nel carrello ✓");
+    const label = tr(item.name) + (option ? " " + low(tr(option)) : "");
+    showToast(tr("{x} nel carrello ✓", { x: (qty > 1 ? qty + "× " : "") + label }));
   }
 
 
   // ----- Allergeni e indicazioni di un prodotto -----
-  const alName = (a) => AL_SHORT[a] || a;
+  const alShort = (a) => AL_SHORT[a] || a;                     // nome breve in italiano
+  const alName = (a) => tr(alShort(a));
   // Latte di soia al posto del latte: cambia gli allergeni mostrati
   function withSwaps(info, spec, extras) {
     if (!spec || !info.allergens) return info;
@@ -1345,9 +1412,9 @@
   // Riga "Allergeni" con le icone, per schede e finestra prodotto
   function allergenLine(sm, cls) {
     if (!sm.known) return h("p", { class: cls, text: "Allergeni: chiedi al personale prima di ordinare" });
-    const label = sm.same || sm.known < 2 ? "Allergeni" : "Allergeni, secondo la scelta";
-    const tail = sm.known < sm.total ? h("span", { class: "al-note", text: " · per alcune varianti chiedi al personale" }) : null;
-    if (!sm.union.length) return h("p", { class: cls }, h("span", { class: "al-label", text: "Allergeni: " }), "nessuno dei 14 principali", tail);
+    const label = tr(sm.same || sm.known < 2 ? "Allergeni" : "Allergeni, secondo la scelta");
+    const tail = sm.known < sm.total ? h("span", { class: "al-note", text: " · " + tr("per alcune varianti chiedi al personale") }) : null;
+    if (!sm.union.length) return h("p", { class: cls }, h("span", { class: "al-label", text: tr("Allergeni") + ": " }), "nessuno dei 14 principali", tail);
     return h("p", { class: cls, "aria-label": label + ": " + sm.union.map(alName).join(", ") },
       h("span", { class: "al-label", text: label + ": " }),
       sm.union.map(a => h("span", { class: "al-chip" }, h("span", { "aria-hidden": "true", text: ALLERGEN_ICONS[a] || "•" }), alName(a))),
@@ -1378,7 +1445,7 @@
     prod.extras = extrasDefault(extrasSpec(item, prod.opt));
     prod.qty = 1;
     $("toast").classList.remove("show");
-    $("prodTitle").textContent = "Scegli e personalizza";
+    $("prodTitle").textContent = tr("Scegli e personalizza");
     renderProductBody();
     openDialog($("prodDialog"));
     $("prodDialog").querySelector(".sheet-inner").scrollTop = 0;
@@ -1406,10 +1473,10 @@
     // Varianti come aggiunte rispetto alla base
     if (item.options && item.options.length > 1) {
       const others = item.options.filter(o => o !== base);
-      const delta = (o) => o.price > base.price ? "+" + eur(o.price - base.price).slice(2) + "€" : "stesso prezzo";
+      const delta = (o) => o.price > base.price ? "+" + eur(o.price - base.price).slice(2) + "€" : tr("stesso prezzo");
       blocks.push(h("div", { class: "form-block" },
-        h("h4", { class: "block-title", text: "Varianti · base: " + base.name + " " + eur(base.price) }),
-        h("div", { class: "opt-list", role: "group", "aria-label": "Varianti di " + item.name }, others.map(o =>
+        h("h4", { class: "block-title", text: tr("Varianti · base: {x}", { x: tr(base.name) + " " + eur(base.price) }) }),
+        h("div", { class: "opt-list", role: "group", "aria-label": tr("Varianti di {x}", { x: tr(item.name) }) }, others.map(o =>
           h("button", { type: "button", class: "opt-row" + (optSoldOut(prod.sec.id, item, o) ? " is-soldout" : ""), "aria-pressed": String(o === prod.opt), dataset: { opt: o.name },
             disabled: optSoldOut(prod.sec.id, item, o),
             onclick: () => selectOption(prod.opt === o && !optSoldOut(prod.sec.id, item, base) ? base : o) },   // un secondo tocco torna alla base
@@ -1450,8 +1517,8 @@
     const spec = choiceSpec(item, opt);
     if (spec) {
       blocks.push(h("div", { class: "form-block" },
-        h("h4", { class: "block-title", text: spec.label + " *" }),
-        h("div", { class: "ing-grid flat", role: "group", "aria-label": spec.label }, spec.values.map(v =>
+        h("h4", { class: "block-title", text: trLabel(spec.label) + " *" }),
+        h("div", { class: "ing-grid flat", role: "group", "aria-label": trLabel(spec.label) }, spec.values.map(v =>
           h("button", { type: "button", class: "ing-chip choice", "aria-pressed": String(prod.choice === v), dataset: { choice: v },
             onclick: () => {
               prod.choice = v;
@@ -1465,8 +1532,8 @@
     const xs = extrasSpec(item, opt);
     if (xs) xs.forEach((g, gi) => {
       blocks.push(h("div", { class: "form-block" },
-        h("h4", { class: "block-title", text: g.label }),
-        h("div", { class: "ing-grid flat", role: "group", "aria-label": g.label }, g.values.map(v =>
+        h("h4", { class: "block-title", text: trLabel(g.label) }),
+        h("div", { class: "ing-grid flat", role: "group", "aria-label": trLabel(g.label) }, g.values.map(v =>
           h("button", { type: "button", class: "ing-chip choice" + (extraSoldOut(g, v.name) ? " is-soldout" : ""), "aria-pressed": String(prod.extras[gi] === v.name), dataset: { extra: gi + ":" + v.name },
             disabled: extraSoldOut(g, v.name), title: extraSoldOut(g, v.name) ? "Esaurito" : null,
             onclick: (e) => {
@@ -1484,12 +1551,12 @@
       blocks.push(h("div", { class: "form-block" },
         h("h4", { class: "block-title", text: "➖ Tocca per togliere (gratis)" }),
         h("div", { class: "ing-grid flat" }, ings.map(ing =>
-          h("button", { type: "button", class: "ing-chip keep", "aria-pressed": "true", "aria-label": "Togli " + ing,
+          h("button", { type: "button", class: "ing-chip keep", "aria-pressed": "true", "aria-label": tr("Togli {x}", { x: tr(ing) }),
             onclick: (e) => {
               const b = e.currentTarget;
               if (prod.removed.has(ing)) prod.removed.delete(ing); else prod.removed.add(ing);
               b.setAttribute("aria-pressed", String(!prod.removed.has(ing)));
-              b.setAttribute("aria-label", (prod.removed.has(ing) ? "Rimetti " : "Togli ") + ing);
+              b.setAttribute("aria-label", tr(prod.removed.has(ing) ? "Rimetti {x}" : "Togli {x}", { x: tr(ing) }));
               updateProductFooter();
             } }, ing)
         ))
@@ -1566,21 +1633,21 @@
       $("prodQty") && prod.qty !== Number($("prodQty").textContent) && replayAnimation($("prodQty"), "pop");
       heroPrice.textContent = txt;
       const sub = $("prodHeroSub");
-      if (prod.opt) sub.textContent = prod.opt.name;
+      if (prod.opt) sub.textContent = tr(prod.opt.name);
     }
     $("prodQty").textContent = prod.qty;
     $("prodMinus").disabled = prod.qty <= 1;
     $("prodPlus").disabled = prod.qty >= MAX_QTY;
-    $("prodConfirm").textContent = "Aggiungi · " + eur(productUnitPrice() * prod.qty);
+    $("prodConfirm").textContent = tr("Aggiungi") + " · " + eur(productUnitPrice() * prod.qty);
     const sum = $("prodSummary");
     sum.classList.toggle("is-error", !!errorMsg);
-    if (errorMsg) { sum.textContent = errorMsg; sum.hidden = false; return; }
+    if (errorMsg) { sum.textContent = tr(errorMsg); sum.hidden = false; return; }
     const parts = [];
-    if (prod.opt) parts.push(prod.opt.name);
-    if (prod.choice) parts.push(prod.choice);
-    extrasRows(extrasSpec(prod.item, prod.opt), prod.extras).forEach(r => parts.push(r.label.toLowerCase() + " " + r.value.replace(/ \(.*$/, "").replace(/^\p{Lu}(?=\p{Ll})/u, c => c.toLowerCase())));
-    if (prod.removed.size) parts.push("senza " + [...prod.removed].join(", ").toLowerCase());
-    if (prod.added.size) parts.push("con aggiunta di " + [...prod.added].join(", ").toLowerCase());
+    if (prod.opt) parts.push(tr(prod.opt.name));
+    if (prod.choice) parts.push(tr(prod.choice));
+    extrasRows(extrasSpec(prod.item, prod.opt), prod.extras, true).forEach(r => parts.push(low(r.label) + " " + r.value.replace(/ \(\+.*$/, "").replace(/^\p{Lu}(?=\p{Ll})/u, c => low(c))));
+    if (prod.removed.size) parts.push(tr("senza {x}", { x: low([...prod.removed].map(i => tr(i)).join(", ")) }));
+    if (prod.added.size) parts.push(tr("con aggiunta di {x}", { x: low([...prod.added].map(i => tr(i)).join(", ")) }));
     sum.textContent = parts.join(" · ");
     sum.hidden = parts.length === 0;
   }
@@ -1591,7 +1658,7 @@
     if (xsc && prod.extras.some((n, i) => extraSoldOut(xsc[i], n))) { updateProductFooter("Una delle scelte oggi è esaurita."); return; }
     const spec = choiceSpec(prod.item, prod.opt);
     if (spec && !prod.choice) {
-      updateProductFooter("Scegli: " + spec.label.toLowerCase() + ".");
+      updateProductFooter(tr("Scegli: {x}.", { x: low(trLabel(spec.label)) }));
       const first = $("prodBody").querySelector("[data-choice]");
       if (first) { first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); first.focus({ preventScroll: true }); }
       return;
@@ -1690,33 +1757,36 @@
   // ===================================================================
   //  CARRELLO
   // ===================================================================
-  function itemTitle(it) {
-    if (it.type === "poke") return `Poké personalizzata (${it.size})`;
-    return it.option ? `${it.name} · ${it.option}` : it.name;
+  // Titolo e dettagli in italiano (messaggio e scontrino); con "shown" nella lingua del cliente (schermo)
+  function itemTitle(it, shown) {
+    const x = shown ? tr : String;
+    if (it.type === "poke") return `${x("Poké personalizzata")} (${x(it.size)})`;
+    return it.option ? `${x(it.name)} · ${x(it.option)}` : x(it.name);
   }
 
-  function menuDetails(it) {
+  function menuDetails(it, shown) {
+    const x = shown ? (v) => tr(v) : String, xl = shown ? trLabel : String;
     const rows = [];
     if (it.choice) {
       const item = findMenuItem(it.sec, it.name);
       const spec = item ? choiceSpec(item, optionOf(item, it.option)) : null;
-      rows.push({ label: spec ? spec.label : "Scelta", value: it.choice });
+      rows.push({ label: xl(spec ? spec.label : "Scelta"), value: x(it.choice) });
     }
     {
       const item = findMenuItem(it.sec, it.name);
       const spec = item ? extrasSpec(item, optionOf(item, it.option)) : null;
-      if (spec && Array.isArray(it.extras)) rows.push(...extrasRows(spec, it.extras));
+      if (spec && Array.isArray(it.extras)) rows.push(...extrasRows(spec, it.extras, shown));
     }
-    if (it.removed && it.removed.length) rows.push({ label: "Senza", value: it.removed.join(", ") });
-    if (it.added && it.added.length) rows.push({ label: "Aggiunte", value: it.added.map(a => `${a} (+${eur(additionCost(a)).slice(2)}€)`).join(", ") });
+    if (it.removed && it.removed.length) rows.push({ label: x("Senza"), value: it.removed.map(x).join(", ") });
+    if (it.added && it.added.length) rows.push({ label: x("Aggiunte"), value: it.added.map(a => `${x(a)} (+${eur(additionCost(a)).slice(2)}€)`).join(", ") });
     return rows;
   }
 
   function pokeDetails(it) {
-    const rows = [{ label: "Posate", value: it.cutlery }];
+    const rows = [{ label: tr("Posate"), value: tr(it.cutlery === "Nessuna" ? "Niente, grazie" : it.cutlery) }];
     POKE_SUMMARY_ORDER.forEach(key => {
       const g = POKE_DATA.find(x => x.key === key);
-      if (it.selected[key] && it.selected[key].length) rows.push({ label: g.waLabel, value: it.selected[key].join(", ") });
+      if (it.selected[key] && it.selected[key].length) rows.push({ label: tr(g.waLabel), value: it.selected[key].map(i => tr(i)).join(", ") });
     });
     return rows;
   }
@@ -1739,7 +1809,7 @@
       replayAnimation(countEl, "pop");
     }
     $("cartBarTotal").textContent = eur(t.total);
-    bar.setAttribute("aria-label", `Apri il carrello: ${t.qty} prodotti, totale ${eur(t.total)}`);
+    bar.setAttribute("aria-label", tr("Apri il carrello: {n} prodotti, totale {x}", { n: t.qty, x: eur(t.total) }));
     clearTimeout(cartListTimer);
     if (opts && opts.later && !$("cartDialog").open) {
       cartListTimer = setTimeout(() => renderCart(), 850);
@@ -1755,9 +1825,9 @@
       renderedCartIds = new Set(state.cart.map(c => c.id));
       list.replaceChildren(...state.cart.map(it => {
         const unit = unitPrice(it);
-        const title = itemTitle(it);
+        const title = itemTitle(it, true);
         let details = null;
-        const rows = it.type === "poke" ? pokeDetails(it) : menuDetails(it);
+        const rows = it.type === "poke" ? pokeDetails(it) : menuDetails(it, true);
         if (rows.length) {
           details = h("ul", { class: "poke-cart-list" }, rows.map(d => h("li", null, h("b", { text: d.label + ": " }), d.value)));
         }
@@ -1769,9 +1839,9 @@
             details
           ),
           h("div", { class: "qty-ctrl" },
-            h("button", { type: "button", class: "qty-btn", "aria-label": "Togli uno: " + title, onclick: () => changeQty(it.id, -1) }, "−"),
+            h("button", { type: "button", class: "qty-btn", "aria-label": tr("Togli uno: {x}", { x: title }), onclick: () => changeQty(it.id, -1) }, "−"),
             h("output", { "aria-live": "polite", class: bumpQty === it.id ? "pop" : null, text: it.qty }),
-            h("button", { type: "button", class: "qty-btn", "aria-label": "Aggiungi uno: " + title, onclick: () => changeQty(it.id, 1), disabled: it.qty >= MAX_QTY }, "+")
+            h("button", { type: "button", class: "qty-btn", "aria-label": tr("Aggiungi uno: {x}", { x: title }), onclick: () => changeQty(it.id, 1), disabled: it.qty >= MAX_QTY }, "+")
           )
         );
       }));
@@ -1784,7 +1854,7 @@
     const totEl = $("modalTotal");
     if (totEl.textContent && totEl.textContent !== eur(t.total)) replayAnimation(totEl, "pulse");
     $("eatInRow").hidden = t.eatIn === 0;
-    $("eatInLabel").textContent = `Consumo al tavolo (${t.pokeQty} poké × ${eur(CONFIG.eatInFeePerPoke)})`;
+    $("eatInLabel").textContent = tr("Consumo al tavolo") + ` (${t.pokeQty} poké × ${eur(CONFIG.eatInFeePerPoke)})`;
     $("sumEatIn").textContent = eur(t.eatIn);
     $("deliveryFeeRow").hidden = t.delivery === 0;
     $("sumDelivery").textContent = eur(t.delivery);
@@ -1795,8 +1865,8 @@
     if (state.mode === "domicilio" && CONFIG.deliveryMinOrder > 0) {
       const missing = round2(CONFIG.deliveryMinOrder - t.subtotal);
       minHint.textContent = missing > 0
-        ? `Ordine minimo per la consegna: ${eur(CONFIG.deliveryMinOrder)}. Mancano ${eur(missing)}.`
-        : `Ordine minimo per la consegna raggiunto (${eur(CONFIG.deliveryMinOrder)}).`;
+        ? tr("Ordine minimo per la consegna: {x}. Mancano {y}.", { x: eur(CONFIG.deliveryMinOrder), y: eur(missing) })
+        : tr("Ordine minimo per la consegna raggiunto ({x}).", { x: eur(CONFIG.deliveryMinOrder) });
       minHint.hidden = false;
     } else {
       minHint.hidden = true;
@@ -1902,15 +1972,33 @@
     timeInput.hidden = !wantsTime;
     const hint = $("hoursHint");
     if (CONFIG.hours.enabled) {
-      hint.textContent = "Orari di oggi: " + todayHoursText() + ".";
+      hint.textContent = tr("Orari di oggi: {x}.", { x: todayHoursText() });
       hint.hidden = false;
     } else {
       hint.hidden = true;
     }
   }
 
+  // Chi usa il sito in un'altra lingua tocca gli allergeni nella sua lingua: al locale arrivano in italiano
+  const allergyPicks = new Set();
+  function setupAllergyPicks() {
+    const box = $("allergyPicks");
+    if (!box || LANG === "it") return;
+    box.replaceChildren(...EU_ALLERGENS.map(a => h("button", {
+      type: "button", class: "ing-chip", "aria-pressed": "false", dataset: { allergen: a },
+      onclick: (e) => {
+        if (allergyPicks.has(a)) allergyPicks.delete(a); else allergyPicks.add(a);
+        e.currentTarget.setAttribute("aria-pressed", String(allergyPicks.has(a)));
+        markInvalid($("custAllergies"), false);
+      } }, (ALLERGEN_ICONS[a] || "•") + " " + alName(a))));
+  }
+  function allergyText() {
+    return [EU_ALLERGENS.filter(a => allergyPicks.has(a)).map(alShort).join(", "), clean($("custAllergies").value, 200)].filter(Boolean).join(" · ");
+  }
+
   function updateAllergyUI() {
     const yes = radioValue("allergy") === "yes";
+    $("allergyPicks").hidden = !yes || LANG === "it";
     $("custAllergies").hidden = !yes;
     $("healthConsentRow").hidden = !yes;
   }
@@ -1939,7 +2027,7 @@
     const t = getTotals();
     if (!t.qty) errors.push({ el: null, msg: "Il carrello è vuoto." });
     if (state.cart.some(isSoldOut)) errors.push({ el: null, msg: "Nel carrello c'è un prodotto esaurito: toglilo per continuare." });
-    if (t.qty > MAX_TOTAL_QTY) errors.push({ el: null, msg: `Massimo ${MAX_TOTAL_QTY} pezzi per ordine: togli qualcosa o chiama il locale.` });
+    if (t.qty > MAX_TOTAL_QTY) errors.push({ el: null, msg: tr("Massimo {n} pezzi per ordine: togli qualcosa o chiama il locale.", { n: MAX_TOTAL_QTY }) });
 
     const name = $("custName");
     if (clean(name.value, 60).length < 2) fail(name, "Inserisci nome e cognome.");
@@ -1949,7 +2037,7 @@
       const addr = $("custAddress");
       if (clean(addr.value, 120).length < 5) fail(addr, "Inserisci l'indirizzo di consegna completo.");
       if (CONFIG.deliveryMinOrder > 0 && t.subtotal < CONFIG.deliveryMinOrder) {
-        errors.push({ el: null, msg: `Per la consegna serve un ordine minimo di ${eur(CONFIG.deliveryMinOrder)}.` });
+        errors.push({ el: null, msg: tr("Per la consegna serve un ordine minimo di {x}.", { x: eur(CONFIG.deliveryMinOrder) }) });
       }
     }
 
@@ -1960,10 +2048,10 @@
       const min = parseHM(ti.value);
       if (min == null) fail(ti, "Scegli l'orario che preferisci.");
       else if (min < nowMin + 10) fail(ti, "L'orario scelto è già passato o troppo vicino: scegline uno più avanti.");
-      else if (CONFIG.hours.enabled && !isOpenAt(min, now)) fail(ti, "A quell'orario siamo chiusi. Orari di oggi: " + todayHoursText() + ".");
+      else if (CONFIG.hours.enabled && !isOpenAt(min, now)) fail(ti, tr("A quell'orario siamo chiusi. Orari di oggi: {x}.", { x: todayHoursText() }));
     } else if (CONFIG.hours.enabled && !isOpenAt(nowMin, now)) {
       errors.push({ el: document.querySelector('input[name="when"][value="time"]'),
-        msg: hasLaterSlotToday() ? "Ora siamo chiusi: scegli un orario di apertura di oggi (" + todayHoursText() + ")." : "Per oggi siamo chiusi." });
+        msg: hasLaterSlotToday() ? tr("Ora siamo chiusi: scegli un orario di apertura di oggi ({x}).", { x: todayHoursText() }) : "Per oggi siamo chiusi." });
     }
 
     const allergy = radioValue("allergy");
@@ -1972,7 +2060,7 @@
       $("allergyBlock").querySelectorAll("input[type=radio]").forEach(r => r.setAttribute("aria-invalid", "true"));
     } else if (allergy === "yes") {
       const ta = $("custAllergies");
-      if (clean(ta.value, 200).length < 2) fail(ta, "Scrivi quali allergie o intolleranze hai.");
+      if (!allergyPicks.size && clean(ta.value, 200).length < 2) fail(ta, "Scrivi quali allergie o intolleranze hai.");
       if (!$("healthConsent").checked) fail($("healthConsent"), "Serve il consenso per usare le informazioni sulle allergie.");
     }
 
@@ -1987,7 +2075,7 @@
     } else if (pay === "contanti" && !$("cashField").hidden && $("custCash").value.trim()) {
       const cash = parseCash($("custCash").value);
       if (cash == null) fail($("custCash"), "Scrivi l'importo della banconota solo in numeri, es. 50.");
-      else if (cash < t.total) fail($("custCash"), `La cifra con cui paghi deve coprire il totale (${eur(t.total)}).`);
+      else if (cash < t.total) fail($("custCash"), tr("La cifra con cui paghi deve coprire il totale ({x}).", { x: eur(t.total) }));
     }
 
     if (cartHasAlcohol() && !$("ageConfirm").checked) fail($("ageConfirm"), "L'ordine contiene alcolici: conferma di essere maggiorenne.");
@@ -2030,7 +2118,7 @@
     $("paymentOptions").replaceChildren(...allPaymentMethods().map(p =>
       h("label", { class: "radio-row" },
         h("input", { type: "radio", name: "payment", value: p.id }),
-        " " + p.icon + " " + p.label)
+        " " + p.icon + " " + tr(p.label))
     ));
     document.querySelectorAll('input[name="payment"]').forEach(r => r.addEventListener("change", () => {
       document.querySelectorAll('input[name="payment"]').forEach(x => x.removeAttribute("aria-invalid"));
@@ -2045,8 +2133,8 @@
       domicilio: "Paghi al rider alla consegna."
     };
     $("paymentHint").textContent = isOnline()
-      ? "Paghi subito sulla pagina sicura di Banca Sella, poi invii l'ordine su WhatsApp. I dati della carta li vede solo la banca."
-      : hints[state.mode] + (CONFIG.onlinePayment.enabled ? "" : " Non ti chiederemo mai i dati della carta.");
+      ? tr("Paghi subito sulla pagina sicura di Banca Sella, poi invii l'ordine su WhatsApp. I dati della carta li vede solo la banca.")
+      : tr(hints[state.mode]) + (CONFIG.onlinePayment.enabled ? "" : " " + tr("Non ti chiederemo mai i dati della carta."));
     $("cashField").hidden = !(radioValue("payment") === "contanti" && state.mode === "domicilio");
     $("emailField").hidden = !isOnline();
     updateSubmitLabel();
@@ -2056,8 +2144,8 @@
     const btn = $("submitBtn");
     if (!btn || btn.disabled) return;
     btn.textContent = isOnline()
-      ? `Paga ${eur(getTotals().total)} e invia l'ordine`
-      : "Invia l'ordine su WhatsApp";
+      ? tr("Paga {x} e invia l'ordine", { x: eur(getTotals().total) })
+      : tr("Invia l'ordine su WhatsApp");
   }
 
   function orderCode() {
@@ -2085,6 +2173,7 @@
     lines.push(`📅 ${now.toLocaleDateString("it-IT")} ${now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`);
     lines.push("");
     lines.push(`👤 *Cliente:* ${name}`);
+    if (LINGUE_IT[LANG]) lines.push(`🌍 *Lingua del cliente:* ${LINGUE_IT[LANG]}`);
     lines.push(`📦 *Modalità:* ${MODES[state.mode].label}`);
     if (state.mode === "tavolo") {
       const table = clean($("custTable").value, 10);
@@ -2100,7 +2189,7 @@
     lines.push(`🕒 *Orario:* ${radioValue("when") === "time" ? $("custTime").value : "Prima possibile"}`);
     lines.push(`💳 *Pagamento:* ${payLine || paymentText(t.total)}`);
     lines.push(radioValue("allergy") === "yes"
-      ? `⚠️ *ALLERGIE/INTOLLERANZE:* ${clean($("custAllergies").value, 200)}`
+      ? `⚠️ *ALLERGIE/INTOLLERANZE:* ${allergyText()}`
       : "✅ *Allergie:* nessuna dichiarata");
     const notes = clean($("custNotes").value, 300);
     if (notes) lines.push(`📝 *Note:* ${notes}`);
@@ -2164,7 +2253,7 @@
       bell: dom ? clean($("custBell").value, 60) : "",
       when: radioValue("when") === "time" ? $("custTime").value : "asap",
       payment: { method: radioValue("payment") || "", text: paymentText(t.total) },
-      allergies: radioValue("allergy") === "yes" ? clean($("custAllergies").value, 200) : "",
+      allergies: radioValue("allergy") === "yes" ? allergyText() : "",
       notes: clean($("custNotes").value, 300),
       alcohol: cartHasAlcohol(),
       clientTotal: t.total,
@@ -2195,7 +2284,7 @@
     const box = $("checkoutError");
     const errors = validateCheckout();
     if (errors.length) {
-      box.textContent = errors.length === 1 ? errors[0].msg : "Controlla questi punti: " + errors.map(x => x.msg).join(" ");
+      box.textContent = errors.length === 1 ? tr(errors[0].msg) : tr("Controlla questi punti:") + " " + errors.map(x => tr(x.msg)).join(" ");
       box.hidden = false;
       replayAnimation(box, "form-error");
       const first = errors.find(x => x.el);
@@ -2249,7 +2338,7 @@
     const btn = $("submitBtn");
     btn.disabled = busy;
     btn.classList.toggle("is-busy", busy);
-    if (busy) btn.textContent = text; else updateSubmitLabel();
+    if (busy) btn.textContent = tr(text); else updateSubmitLabel();
   }
 
   async function startOnlinePayment() {
@@ -2276,7 +2365,7 @@
         throw new Error("Risposta del pagamento non valida: riprova o scegli un altro metodo.");
       }
       if (Math.abs(data.total - expected) > 0.005) {
-        throw new Error(`I prezzi sono stati aggiornati (totale corretto ${eur(data.total)}): ricarica la pagina e rifai l'ordine.`);
+        throw new Error(tr("I prezzi sono stati aggiornati (totale corretto {x}): ricarica la pagina e rifai l'ordine.", { x: eur(data.total) }));
       }
       state.lastOrderCode = data.orderCode;
       savePending({
@@ -2287,7 +2376,7 @@
       location.href = data.url;          // pagina di pagamento di Banca Sella
     } catch (err) {
       setPayBusy(false);
-      box.textContent = err.message || "Il pagamento online non è riuscito. Riprova o scegli un altro metodo.";
+      box.textContent = tr(err.message || "Il pagamento online non è riuscito. Riprova o scegli un altro metodo.");
       box.hidden = false;
       replayAnimation(box, "form-error");
     }
@@ -2356,6 +2445,8 @@
 
   function resetCheckoutForm() {
     $("checkoutForm").reset();
+    allergyPicks.clear();
+    document.querySelectorAll("#allergyPicks [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", "false"));
     updateTimeUI();
     updateAllergyUI();
     updatePaymentUI();
@@ -2496,14 +2587,14 @@
     const sig = (list) => list.map(it => (it.type === "poke"
       ? "p|" + it.size + "|" + it.cutlery + "|" + JSON.stringify(it.selected) : it.id) + "×" + it.qty).sort().join("§");
     if (!items || (state.cart.length && sig(state.cart) === sig(items))) { box.replaceChildren(); box.hidden = true; return; }
-    const names = items.map(it => (it.qty > 1 ? it.qty + "× " : "") + itemTitle(it));
+    const names = items.map(it => (it.qty > 1 ? it.qty + "× " : "") + itemTitle(it, true));
     const total = round2(items.reduce((s, it) => s + unitPrice(it) * it.qty, 0));
     box.hidden = false;
     box.replaceChildren(h("div", { class: "reorder-card" },
       h("div", { class: "reorder-text" },
         h("p", { class: "reorder-title", text: "🔁 Il tuo ultimo ordine" }),
-        h("p", { class: "reorder-list", text: names.slice(0, 3).join(" · ") + (names.length > 3 ? ` e altri ${names.length - 3}` : "") }),
-        h("p", { class: "reorder-total", text: "Oggi " + eur(total) })),
+        h("p", { class: "reorder-list", text: names.slice(0, 3).join(" · ") + (names.length > 3 ? " " + tr("e altri {n}", { n: names.length - 3 }) : "") }),
+        h("p", { class: "reorder-total", text: tr("Oggi {x}", { x: eur(total) }) })),
       h("div", { class: "reorder-actions" },
         h("button", { type: "button", class: "btn-primary reorder-btn", onclick: (e) => reorder(e.currentTarget) }, "Riordina"),
         h("button", { type: "button", class: "reorder-forget", "aria-label": "Dimentica l'ultimo ordine",
@@ -2528,7 +2619,7 @@
     saveState();
     replayAnimation(btn, "added");
     flyToCart(btn, "🔁");
-    showToast(skipped ? `Aggiunti ${added} prodotti (${skipped} non disponibili oggi)` : "Il tuo ultimo ordine è nel carrello ✓");
+    showToast(skipped ? tr("Aggiunti {n} prodotti ({m} non disponibili oggi)", { n: added, m: skipped }) : "Il tuo ultimo ordine è nel carrello ✓");
   }
 
   // ===================================================================
@@ -2539,7 +2630,7 @@
     const fill = (v) => v ? document.createTextNode(v) : h("span", { class: "todo", text: "[da completare]" });
     $("privacyText").replaceChildren(
       h("h4", { text: "Chi tratta i dati" }),
-      h("p", null, "Titolare del trattamento: ", fill(b.company || ""), ", ", fill(b.address), ". Contatti: ", fill(b.email), "."),
+      h("p", null, tr("Titolare del trattamento:") + " ", fill(b.company || ""), ", ", fill(b.address), ". " + tr("Contatti:") + " ", fill(b.email), "."),
       h("h4", { text: "Quali dati e perché" }),
       h("ul", null,
         h("li", null, "Nome, modalità di ritiro, indirizzo e orario: servono per preparare e consegnare l'ordine (esecuzione del contratto)."),
@@ -2548,12 +2639,15 @@
         CONFIG.onlinePayment.enabled ? h("li", null, "Pagamento online: nome ed email vengono inviati a Banca Sella (Axerve) per gestire il pagamento e la ricevuta. I dati della carta li tratta solo la banca: noi non li vediamo e non li conserviamo.") : null
       ),
       h("h4", { text: "Come avviene l'invio" }),
-      h("p", null, "Il sito compone un messaggio che invii tu su WhatsApp (servizio di Meta). Per la stampa in cucina, una copia dell'ordine (lo scontrino, con nome, modalità, indirizzo, allergie e note) resta sul server del sito (Cloudflare) per al massimo 48 ore: si apre solo con il link segreto in fondo al messaggio e poi si cancella da sola. Il carrello resta solo sul tuo telefono per al massimo " + CONFIG.cartMaxAgeHours + " ore; con il pagamento online, i dati dell'ordine in attesa al massimo 3 ore. Dopo l'invio, per il tasto \"Riordina\" il telefono ricorda solo i prodotti dell'ultimo ordine (mai nome, indirizzo o allergie) per al massimo " + LAST_MAX_DAYS + " giorni: puoi cancellarli con la ✕."),
+      h("p", null, "Il sito compone un messaggio che invii tu su WhatsApp (servizio di Meta). Per la stampa in cucina, una copia dell'ordine (lo scontrino, con nome, modalità, indirizzo, allergie e note) resta sul server del sito (Cloudflare) per al massimo 48 ore: si apre solo con il link segreto in fondo al messaggio e poi si cancella da sola."),
+      h("p", null, tr("Il carrello resta solo sul tuo telefono per al massimo {h} ore; con il pagamento online, i dati dell'ordine in attesa al massimo 3 ore. Dopo l'invio, per il tasto \"Riordina\" il telefono ricorda solo i prodotti dell'ultimo ordine (mai nome, indirizzo o allergie) per al massimo {g} giorni: puoi cancellarli con la ✕. Se cambi lingua, il telefono ricorda anche quella scelta.",
+        { h: CONFIG.cartMaxAgeHours, g: LAST_MAX_DAYS })),
       h("h4", { text: "Per quanto tempo" }),
       h("p", null, "Sul server del sito lo scontrino resta al massimo 48 ore e i registri tecnici (pagina richiesta, orario, errori) al massimo 3 giorni. Le chat WhatsApp degli ordini si cancellano automaticamente dopo 90 giorni, grazie ai messaggi temporanei attivi sul nostro numero."),
       h("p", null, "Per statistiche interne contiamo, in forma anonima, i prodotti ordinati, le scelte (es. ingredienti), il giorno e la fascia oraria: senza nome, telefono, indirizzo, note o allergie. Da questi numeri non si può risalire a nessuno, quindi non sono dati personali e restano senza scadenza."),
       h("h4", { text: "I tuoi diritti" }),
-      h("p", null, "Puoi chiedere accesso, rettifica o cancellazione dei dati e revocare il consenso scrivendo a ", fill(b.email), ". Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).")
+      h("p", null, tr("Puoi chiedere accesso, rettifica o cancellazione dei dati e revocare il consenso scrivendo a") + " ", fill(b.email), ". " + tr("Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).")),
+      LANG === "it" ? "" : h("p", null, tr("Traduzione di cortesia: in caso di dubbio vale il testo italiano."))
     );
   }
 
@@ -2588,8 +2682,8 @@
       h("p", { class: "footer-thanks", text: "Grazie per averci scelto 💚" })));
     lines.push(h("p", null, h("strong", { text: b.company || b.name })));
     if (b.address) lines.push(h("p", { text: b.address }));
-    if (b.vat) lines.push(h("p", { text: "P.IVA " + b.vat }));
-    if (b.phone) lines.push(h("p", null, "Tel. ", h("a", { href: "tel:" + b.phone.replace(/[^\d+]/g, ""), text: b.phone })));
+    if (b.vat) lines.push(h("p", { text: tr("P.IVA") + " " + b.vat }));
+    if (b.phone) lines.push(h("p", null, tr("Tel.") + " ", h("a", { href: "tel:" + b.phone.replace(/[^\d+]/g, ""), text: b.phone })));
     if (CONFIG.hours.enabled) {
       const days = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
       const order = [1, 2, 3, 4, 5, 6, 0];
@@ -2597,7 +2691,7 @@
         h("p", null, h("strong", { text: "Orari" })),
         order.map(d => {
           const s = CONFIG.hours.week[d] || [];
-          return h("p", { text: days[d] + ": " + (s.length ? s.map(([a, c]) => a + "–" + c).join(", ") : "chiuso") });
+          return h("p", { text: tr(days[d]) + ": " + (s.length ? s.map(([a, c]) => a + "–" + c).join(", ") : tr("chiuso")) });
         })
       ));
     }
@@ -2605,7 +2699,7 @@
       h("button", { type: "button", "data-open-privacy": true, text: "Informativa privacy" }),
       h("a", { href: "#sec-allergeni", text: "Allergeni" })
     ));
-    lines.push(h("p", { class: "footer-version", text: "Versione " + APP_VERSION }));
+    lines.push(h("p", { class: "footer-version", text: tr("Versione {v}", { v: APP_VERSION }) }));
     $("siteFooter").replaceChildren(...lines);
 
     const missing = ["company", "address", "vat"].filter(k => !b[k]);
@@ -2624,13 +2718,13 @@
   // ===================================================================
   //  INSTALLAZIONE APP
   // ===================================================================
+  let deferredPrompt = null;      // l'invito del browser può arrivare prima che la lingua sia pronta: si ascolta da subito
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
   function setupInstall() {
     const btn = $("installAppBtn");
-    let deferredPrompt = null;
     const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (standalone) btn.hidden = true;
 
-    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
     window.addEventListener("appinstalled", () => { btn.hidden = true; showToast("App installata 🎉"); });
 
     btn.addEventListener("click", () => {
@@ -2643,7 +2737,7 @@
     });
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
+      const register = () => {
         // Con Trusted Types attivi il browser accetta solo indirizzi approvati da questa regola
         let swUrl = "sw.js";
         try {
@@ -2655,7 +2749,8 @@
           }
         } catch (e) { /* regola già creata o non disponibile */ }
         navigator.serviceWorker.register(swUrl).catch(err => console.warn("Service worker non registrato:", err));
-      });
+      };
+      if (document.readyState === "complete") register(); else window.addEventListener("load", register, { once: true });
     }
   }
 
@@ -2670,8 +2765,11 @@
   //  AVVIO
   // ===================================================================
   function init() {
+    translatePage();
     setupSplash();
     loadState();
+    setupLanguage();
+    setupAllergyPicks();
     setupLogo();
     setupInstall();
     setupDialogs();
@@ -2730,5 +2828,16 @@
     requestAnimationFrame(() => { if (typeof window.blendSplashReady === "function") window.blendSplashReady(); });
   }
 
-  init();
+  // In italiano si parte subito. In un'altra lingua si aspettano i suoi testi (già in arrivo da index.html, il più
+  // delle volte dalla copia salvata) per al massimo 5 secondi: se non arrivano, il sito si apre in italiano.
+  const lingua = window.blendLingua;
+  if (!lingua || lingua.code === "it" || !hasOwn(LINGUE, lingua.code) || !lingua.testi) init();
+  else Promise.race([lingua.testi, new Promise(done => setTimeout(done, 5000, null))]).catch(() => null).then(d => {
+    if (d && typeof d === "object" && !Array.isArray(d)) {
+      DICT = Object.fromEntries(Object.entries(d).filter(([, v]) => typeof v === "string"));
+      LANG = lingua.code;
+    }
+    document.documentElement.lang = LANG;
+    init();
+  });
 })();

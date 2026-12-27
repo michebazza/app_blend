@@ -73,7 +73,27 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash-ring,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}
   </style>
-  <script>try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
+  <script>
+try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}
+// Lingua: quella scelta a mano, altrimenti la prima del telefono tra quelle disponibili, altrimenti inglese.
+// I testi della lingua si chiedono subito, insieme al resto, così il menu non aspetta.
+(function () {
+  var L = {
+    it: null,
+    en: ["Thank you for choosing us", "We promise the fastest service we can."],
+    fr: ["Merci de nous avoir choisis", "Nous promettons le service le plus efficace possible."],
+    de: ["Danke, dass du uns gewählt hast", "Wir versprechen dir den bestmöglichen Service."],
+    es: ["Gracias por elegirnos", "Prometemos el servicio más eficiente posible."]
+  }, code = "", i, c, list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "it"];
+  try { c = localStorage.getItem("blend-lingua"); if (c && L.hasOwnProperty(c)) code = c; } catch (e) { /* niente */ }
+  for (i = 0; !code && i < list.length; i++) { c = String(list[i]).slice(0, 2).toLowerCase(); if (L.hasOwnProperty(c)) code = c; }
+  code = code || "en";
+  window.blendLingua = { code: code, splash: L[code] };
+  if (code === "it" || !window.fetch) return;
+  document.documentElement.lang = code;
+  window.blendLingua.testi = fetch("lingue/" + code + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+})();
+  </script>
   <link rel="preload" href="styles.css" as="style">
   <script src="app.js" defer></script>
 </head>
@@ -102,7 +122,11 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
   <script>
 (function () {
   // Anello di caricamento VERO: avanza quando arrivano davvero pagina, stile, codice, logo e avvio del menu.
-  var d = document, s = d.getElementById("splash");
+  var d = document, s = d.getElementById("splash"), lingua = window.blendLingua;
+  if (s && lingua && lingua.splash) {
+    s.querySelector(".splash-title").textContent = lingua.splash[0];
+    s.querySelector(".splash-text").textContent = lingua.splash[1];
+  }
   if (!s || d.documentElement.classList.contains("no-splash")) return;
   s.style.animation = "none";
   var fill = s.querySelector(".ring-fill"), pct = d.getElementById("splashPct"), logo = s.querySelector(".splash-logo");
@@ -160,7 +184,11 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
         <img id="logoImg" class="logo-img" src="logo-tile.png" alt="BLEND Marina di Pisa" width="160" height="62">
         <div class="logo-strip" id="logoStrip" aria-hidden="true"></div>
         <div id="logoFallback" class="logo-fallback" hidden>BLEND</div>
-        <p class="logo-sub">Ordina online · invio su WhatsApp</p>
+        <div class="logo-line">
+          <p class="logo-sub">Ordina online · invio su WhatsApp</p>
+          <!-- Lingua: automatica in base al telefono, qui si può cambiare a mano -->
+          <label class="lang-pick"><span aria-hidden="true">🌐 <b id="langCode">IT</b></span><select id="langSelect" aria-label="Lingua del sito"></select></label>
+        </div>
       </div>
       <button type="button" class="install-btn" id="installAppBtn">📲 Installa l'app</button>
     </header>
@@ -191,9 +219,10 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
         <div class="step reveal" data-step="2">
           <div class="step-head"><span class="step-num">2</span><h3 class="step-title" id="lbl-size">Misura e posate</h3></div>
           <div class="size-grid" id="sizeGrid" role="group" aria-labelledby="lbl-size"></div>
-          <div class="pill-row" role="group" aria-label="Posate">
-            <button type="button" class="opt-pill" data-cutlery="Posate" aria-pressed="true">🍴 Posate</button>
-            <button type="button" class="opt-pill" data-cutlery="Bacchette" aria-pressed="false">🥢 Bacchette</button>
+          <div class="pill-row cutlery-row" role="group" aria-label="Posate">
+            <button type="button" class="opt-pill" data-cutlery="Posate" aria-pressed="true"><span class="mode-icon" aria-hidden="true">🍴</span>Posate</button>
+            <button type="button" class="opt-pill" data-cutlery="Bacchette" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🥢</span>Bacchette</button>
+            <button type="button" class="opt-pill" data-cutlery="Nessuna" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🚫</span>Niente, grazie</button>
           </div>
         </div>
 
@@ -345,6 +374,7 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
           <legend class="block-title">⚠️ Allergie o intolleranze *</legend>
           <label class="radio-row"><input type="radio" name="allergy" value="no"> Nessuna</label>
           <label class="radio-row"><input type="radio" name="allergy" value="yes"> Sì, le indico qui sotto</label>
+          <div class="ing-grid flat allergy-picks" id="allergyPicks" role="group" aria-label="Allergie o intolleranze" hidden></div>
           <textarea id="custAllergies" rows="2" maxlength="200" aria-label="Allergie o intolleranze" placeholder="Es. frutta a guscio, glutine" hidden></textarea>
           <label class="check-row" id="healthConsentRow" hidden>
             <input type="checkbox" id="healthConsent">

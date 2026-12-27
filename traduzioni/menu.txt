@@ -1,0 +1,345 @@
+# Traduzioni del menu.  italiano | inglese | francese | tedesco | spagnolo      ("=" vuol dire: uguale all'italiano)
+# Una voce che inizia con # e una parola attaccata (es. #Ripieno) è l'etichetta di una scelta, non un prodotto.
+Piccolo | Small | Petit | Klein | Pequeño
+Medio | Medium | Moyen | Mittel | Mediano
+Grande | Large | Grand | Groß | =
+Le basi | Bases | Les bases | Basis | Las bases
+Basi | Bases | Bases | Basis | Bases
+Riso sushi | Sushi rice | Riz à sushi | Sushireis | Arroz de sushi
+Riso venere | Black Venere rice | Riz noir Venere | Schwarzer Venere-Reis | Arroz negro venere
+Riso Venere | Black Venere rice | Riz noir Venere | Schwarzer Venere-Reis | Arroz negro venere
+Cous cous | Couscous | Couscous | Couscous | Cuscús
+Insalata | Lettuce | Salade verte | Blattsalat | Lechuga
+Le proteine | Proteins | Les protéines | Proteine | Las proteínas
+Proteine | Proteins | Protéines | Proteine | Proteínas
+Proteina del giorno | Protein of the day | Protéine du jour | Protein des Tages | Proteína del día
+Salmone crudo | Raw salmon | Saumon cru | Roher Lachs | Salmón crudo
+Tonno crudo | Raw tuna | Thon cru | Roher Thunfisch | Atún crudo
+Mozzarelline | Mini mozzarella balls | Billes de mozzarella | Mini-Mozzarella | Perlas de mozzarella
+Feta | = | = | = | Queso feta
+Philadelphia | Philadelphia cream cheese | Philadelphia (fromage frais) | Philadelphia (Frischkäse) | Philadelphia (queso crema)
+Filetto di tonno sott'olio | Tuna fillet in oil | Filet de thon à l'huile | Thunfischfilet in Öl | Filete de atún en aceite
+Pollo | Chicken | Poulet | Hähnchen | =
+Uovo | Egg | Œuf | Ei | Huevo
+Hummus di ceci | Chickpea hummus | Houmous de pois chiches | Kichererbsen-Hummus | Hummus de garbanzos
+I veggy | Veggies | Les légumes | Gemüse | Las verduras
+Veggy | Veggies | Légumes | Gemüse | Verduras
+Pomodorini | Cherry tomatoes | Tomates cerises | Kirschtomaten | Tomates cherry
+Ceci | Chickpeas | Pois chiches | Kichererbsen | Garbanzos
+Edamame | = | = | = | =
+Mais | Sweetcorn | Maïs | = | Maíz
+Germogli di soia | Bean sprouts | Pousses de soja | Sojasprossen | Brotes de soja
+Carote | Carrots | Carottes | Karotten | Zanahorias
+Zucchine marinate | Marinated courgettes | Courgettes marinées | Marinierte Zucchini | Calabacines marinados
+Cetrioli | Cucumbers | Concombres | Gurken | Pepinos
+Melanzane | Aubergines | Aubergines | Auberginen | Berenjenas
+Olive nere | Black olives | Olives noires | Schwarze Oliven | Aceitunas negras
+Olive verdi | Green olives | Olives vertes | Grüne Oliven | Aceitunas verdes
+Olive taggiasche | Taggiasca olives | Olives taggiasca | Taggiasca-Oliven | Aceitunas taggiasca
+Cipolla | Onion | Oignon | Zwiebel | Cebolla
+Cipolla caramellata | Caramelised onion | Oignon caramélisé | Karamellisierte Zwiebel | Cebolla caramelizada
+Cipolle caramellate | Caramelised onions | Oignons caramélisés | Karamellisierte Zwiebeln | Cebollas caramelizadas
+Alghe | Seaweed | Algues | Algen | Algas
+Patate lesse | Boiled potatoes | Pommes de terre à l'eau | Gekochte Kartoffeln | Patatas cocidas
+Avocado | = | Avocat | = | Aguacate
+Mango | = | Mangue | = | =
+I topping | Toppings | Les toppings | Toppings | Los toppings
+Topping | Toppings | Toppings | Topping | Toppings
+Cipolla croccante | Crispy onion | Oignons frits | Röstzwiebeln | Cebolla crujiente
+Noci | Walnuts | Noix | Walnüsse | Nueces
+Granella di mandorle | Chopped almonds | Éclats d'amandes | Gehackte Mandeln | Almendra picada
+Granella di pistacchio | Chopped pistachios | Éclats de pistaches | Gehackte Pistazien | Pistacho picado
+Nocciole | Hazelnuts | Noisettes | Haselnüsse | Avellanas
+Semi di sesamo | Sesame seeds | Graines de sésame | Sesamsamen | Semillas de sésamo
+Semi di girasole | Sunflower seeds | Graines de tournesol | Sonnenblumenkerne | Semillas de girasol
+Semi di zucca | Pumpkin seeds | Graines de courge | Kürbiskerne | Semillas de calabaza
+Le salse | Sauces | Les sauces | Soßen | Las salsas
+Salse | Sauces | Sauces | Soßen | Salsas
+Agrodolce piccante | Spicy sweet and sour | Aigre-douce piquante | Süß-sauer scharf | Agridulce picante
+Maio - citronette | Mayo with lemon dressing | Mayo - citronnette | Mayo mit Zitronendressing | Mayonesa con aliño de limón
+Maio-citronette | Mayo with lemon dressing | Mayo-citronnette | Mayo mit Zitronendressing | Mayonesa con aliño de limón
+Maio - vinaigrette | Mayo with vinaigrette | Mayo - vinaigrette | Mayo mit Vinaigrette | Mayonesa con vinagreta
+Maio-vinaigrette | Mayo with vinaigrette | Mayo-vinaigrette | Mayo mit Vinaigrette | Mayonesa con vinagreta
+Maionese | Mayonnaise | Mayonnaise | Mayonnaise | Mayonesa
+Maionese piccante | Spicy mayonnaise | Mayonnaise piquante | Scharfe Mayonnaise | Mayonesa picante
+Maionese vegana | Vegan mayonnaise | Mayonnaise végane | Vegane Mayonnaise | Mayonesa vegana
+Yogurt greco | Greek yoghurt | Yaourt grec | Griechischer Joghurt | Yogur griego
+Teriyaki | = | = | = | =
+Salsa di soia | Soy sauce | Sauce soja | Sojasoße | Salsa de soja
+Soia senza glutine | Gluten-free soy sauce | Sauce soja sans gluten | Glutenfreie Sojasoße | Salsa de soja sin gluten
+I condimenti (gratuiti) | Seasonings (free) | Assaisonnements (gratuits) | Gewürze (gratis) | Condimentos (gratis)
+Condimenti | Seasonings | Assaisonnements | Gewürze | Condimentos
+Olio | Oil | Huile | Öl | Aceite
+Sale | Salt | Sel | Salz | Sal
+Pepe | Pepper | Poivre | Pfeffer | Pimienta
+Peperoncino | Chilli | Piment | Chili | Guindilla
+Paprika | = | = | = | Pimentón
+Curcuma | Turmeric | = | Kurkuma | Cúrcuma
+Poké & Proposte | Poké & Specials | Poké & Suggestions | Poké & Empfehlungen | Poké y propuestas
+Riso sushi, pomodorini, zucchine marinate, avocado, mango, Philadelphia, salmone crudo, salsa teriyaki, salsa di soia, granella di pistacchio, granella di mandorle. | Sushi rice, cherry tomatoes, marinated courgettes, avocado, mango, Philadelphia cream cheese, raw salmon, teriyaki sauce, soy sauce, chopped pistachios, chopped almonds. | Riz à sushi, tomates cerises, courgettes marinées, avocat, mangue, Philadelphia, saumon cru, sauce teriyaki, sauce soja, éclats de pistaches, éclats d'amandes. | Sushireis, Kirschtomaten, marinierte Zucchini, Avocado, Mango, Philadelphia, roher Lachs, Teriyakisoße, Sojasoße, gehackte Pistazien, gehackte Mandeln. | Arroz de sushi, tomates cherry, calabacines marinados, aguacate, mango, Philadelphia, salmón crudo, salsa teriyaki, salsa de soja, pistacho picado, almendra picada.
+Salsa teriyaki | Teriyaki sauce | Sauce teriyaki | Teriyakisoße | =
+Riso Venere, alghe, olive taggiasche, edamame, cipolla caramellata, tonno crudo, feta, proteina del giorno, salsa yogurt, maio-citronette, semi di sesamo, semi di zucca. | Black Venere rice, seaweed, Taggiasca olives, edamame, caramelised onion, raw tuna, feta, protein of the day, yoghurt sauce, mayo with lemon dressing, sesame seeds, pumpkin seeds. | Riz noir Venere, algues, olives taggiasca, edamame, oignon caramélisé, thon cru, feta, protéine du jour, sauce au yaourt, mayo-citronnette, graines de sésame, graines de courge. | Schwarzer Venere-Reis, Algen, Taggiasca-Oliven, Edamame, karamellisierte Zwiebel, roher Thunfisch, Feta, Protein des Tages, Joghurtsoße, Mayo mit Zitronendressing, Sesamsamen, Kürbiskerne. | Arroz negro venere, algas, aceitunas taggiasca, edamame, cebolla caramelizada, atún crudo, queso feta, proteína del día, salsa de yogur, mayonesa con aliño de limón, semillas de sésamo, semillas de calabaza.
+Salsa yogurt | Yoghurt sauce | Sauce au yaourt | Joghurtsoße | Salsa de yogur
+Cous cous, pomodorini, ceci, melanzane, carote, pollo, uovo, salsa agrodolce piccante, maio-vinaigrette, semi di girasole. | Couscous, cherry tomatoes, chickpeas, aubergines, carrots, chicken, egg, spicy sweet and sour sauce, mayo with vinaigrette, sunflower seeds. | Couscous, tomates cerises, pois chiches, aubergines, carottes, poulet, œuf, sauce aigre-douce piquante, mayo-vinaigrette, graines de tournesol. | Couscous, Kirschtomaten, Kichererbsen, Auberginen, Karotten, Hähnchen, Ei, scharfe süß-saure Soße, Mayo mit Vinaigrette, Sonnenblumenkerne. | Cuscús, tomates cherry, garbanzos, berenjenas, zanahorias, pollo, huevo, salsa agridulce picante, mayonesa con vinagreta, semillas de girasol.
+Salsa agrodolce piccante | Spicy sweet and sour sauce | Sauce aigre-douce piquante | Scharfe süß-saure Soße | Salsa agridulce picante
+Insalata, pomodorini, mais, carote, cipolla, uovo, filetto di tonno sott'olio, maio-vegana, salsa yogurt, cipolla croccante, semi di sesamo. | Lettuce, cherry tomatoes, sweetcorn, carrots, onion, egg, tuna fillet in oil, vegan mayo, yoghurt sauce, crispy onion, sesame seeds. | Salade verte, tomates cerises, maïs, carottes, oignon, œuf, filet de thon à l'huile, mayo végane, sauce au yaourt, oignons frits, graines de sésame. | Blattsalat, Kirschtomaten, Mais, Karotten, Zwiebel, Ei, Thunfischfilet in Öl, vegane Mayo, Joghurtsoße, Röstzwiebeln, Sesamsamen. | Lechuga, tomates cherry, maíz, zanahorias, cebolla, huevo, filete de atún en aceite, mayonesa vegana, salsa de yogur, cebolla crujiente, semillas de sésamo.
+Maio-vegana | Vegan mayo | Mayo végane | Vegane Mayo | Mayonesa vegana
+Maio vegana | Vegan mayo | Mayo végane | Vegane Mayo | Mayonesa vegana
+Vellutata di patate e porri | Potato and leek soup | Velouté de pommes de terre et poireaux | Kartoffel-Lauch-Cremesuppe | Crema de patatas y puerros
+Vellutata di patate e porri con Philadelphia e bacon. | Creamy potato and leek soup with Philadelphia cream cheese and bacon. | Velouté de pommes de terre et poireaux avec Philadelphia et bacon. | Kartoffel-Lauch-Cremesuppe mit Philadelphia und Bacon. | Crema de patatas y puerros con Philadelphia y beicon.
+Bacon | = | = | = | Beicon
+Burgers & Toast | Burgers & Toasties | Burgers & Toasts | Burger & Toasts | Hamburguesas y tostadas
+Pomodorini, zucchine marinate, avocado, salmone crudo, maio-piccante, teriyaki, semi di sesamo. | Cherry tomatoes, marinated courgettes, avocado, raw salmon, spicy mayo, teriyaki, sesame seeds. | Tomates cerises, courgettes marinées, avocat, saumon cru, mayo piquante, teriyaki, graines de sésame. | Kirschtomaten, marinierte Zucchini, Avocado, roher Lachs, scharfe Mayo, Teriyaki, Sesamsamen. | Tomates cherry, calabacines marinados, aguacate, salmón crudo, mayonesa picante, teriyaki, semillas de sésamo.
+Maio-piccante | Spicy mayo | Mayo piquante | Scharfe Mayo | Mayonesa picante
+Pomodorini, cipolle caramellate, avocado, tonno crudo, maio-citronette, salsa yogurt, semi di zucca. | Cherry tomatoes, caramelised onions, avocado, raw tuna, mayo with lemon dressing, yoghurt sauce, pumpkin seeds. | Tomates cerises, oignons caramélisés, avocat, thon cru, mayo-citronnette, sauce au yaourt, graines de courge. | Kirschtomaten, karamellisierte Zwiebeln, Avocado, roher Thunfisch, Mayo mit Zitronendressing, Joghurtsoße, Kürbiskerne. | Tomates cherry, cebollas caramelizadas, aguacate, atún crudo, mayonesa con aliño de limón, salsa de yogur, semillas de calabaza.
+Burrata, pomodori secchi, insalatina, uova sode, maio vegana, pistacchio. | Burrata, sun-dried tomatoes, baby salad leaves, hard-boiled eggs, vegan mayo, pistachio. | Burrata, tomates séchées, jeunes pousses, œufs durs, mayo végane, pistache. | Burrata, getrocknete Tomaten, junger Blattsalat, hart gekochte Eier, vegane Mayo, Pistazie. | Burrata, tomates secos, brotes de lechuga, huevos duros, mayonesa vegana, pistacho.
+Burrata | = | = | = | =
+Pomodori secchi | Sun-dried tomatoes | Tomates séchées | Getrocknete Tomaten | Tomates secos
+Insalatina | Baby salad leaves | Jeunes pousses | Junger Blattsalat | Brotes de lechuga
+Uova sode | Hard-boiled eggs | Œufs durs | Hart gekochte Eier | Huevos duros
+Pistacchio | Pistachio | Pistache | Pistazie | Pistacho
+Insalata, pollo c.b.t., bacon croccante, maionese al pepe, mandorle tostate. | Lettuce, slow-cooked chicken, crispy bacon, pepper mayonnaise, toasted almonds. | Salade verte, poulet cuit à basse température, bacon croustillant, mayonnaise au poivre, amandes grillées. | Blattsalat, niedriggegartes Hähnchen, knuspriger Bacon, Pfeffermayonnaise, geröstete Mandeln. | Lechuga, pollo a baja temperatura, beicon crujiente, mayonesa a la pimienta, almendras tostadas.
+Pollo c.b.t. | Slow-cooked chicken | Poulet cuit à basse température | Niedriggegartes Hähnchen | Pollo a baja temperatura
+Bacon croccante | Crispy bacon | Bacon croustillant | Knuspriger Bacon | Beicon crujiente
+Maionese al pepe | Pepper mayonnaise | Mayonnaise au poivre | Pfeffermayonnaise | Mayonesa a la pimienta
+Mandorle tostate | Toasted almonds | Amandes grillées | Geröstete Mandeln | Almendras tostadas
+Tostone del Re Leone | Lion King Toastie | Grand toast du Roi Lion | König-der-Löwen-Toast | Tostada del Rey León
+Toast con prosciutto cotto, fontina, uovo, patate lesse, maionese. | Toastie with cooked ham, fontina cheese, egg, boiled potatoes, mayonnaise. | Toast au jambon cuit, fontina, œuf, pommes de terre à l'eau, mayonnaise. | Toast mit Kochschinken, Fontina-Käse, Ei, gekochten Kartoffeln, Mayonnaise. | Sándwich tostado con jamón cocido, queso fontina, huevo, patatas cocidas y mayonesa.
+Prosciutto cotto | Cooked ham | Jambon cuit | Kochschinken | Jamón cocido
+Fontina | Fontina cheese | Fontina (fromage) | Fontina-Käse | Queso fontina
+Brunch | = | = | = | =
+Club Sandwich | = | = | = | Sándwich club
+Pollo c.b.t. con maio-citronette, pomodoro a fette, insalata iceberg, bacon croccante. | Slow-cooked chicken with mayo and lemon dressing, sliced tomato, iceberg lettuce, crispy bacon. | Poulet cuit à basse température avec mayo-citronnette, tomate en tranches, salade iceberg, bacon croustillant. | Niedriggegartes Hähnchen mit Mayo und Zitronendressing, Tomatenscheiben, Eisbergsalat, knuspriger Bacon. | Pollo a baja temperatura con mayonesa y aliño de limón, tomate en rodajas, lechuga iceberg, beicon crujiente.
+Pomodoro a fette | Sliced tomato | Tomate en tranches | Tomatenscheiben | Tomate en rodajas
+Insalata iceberg | Iceberg lettuce | Salade iceberg | Eisbergsalat | Lechuga iceberg
+Avocado Toast | = | Toast à l'avocat | = | Tostada de aguacate
+Salmone affumicato, Philadelphia, pomodorini, crema di avocado, maio-citronette. | Smoked salmon, Philadelphia cream cheese, cherry tomatoes, avocado cream, mayo with lemon dressing. | Saumon fumé, Philadelphia, tomates cerises, crème d'avocat, mayo-citronnette. | Räucherlachs, Philadelphia, Kirschtomaten, Avocadocreme, Mayo mit Zitronendressing. | Salmón ahumado, Philadelphia, tomates cherry, crema de aguacate, mayonesa con aliño de limón.
+Salmone affumicato | Smoked salmon | Saumon fumé | Räucherlachs | Salmón ahumado
+Crema di avocado | Avocado cream | Crème d'avocat | Avocadocreme | Crema de aguacate
+Crostone | Open toasted sandwich | Grande tartine | Geröstete Brotscheibe | Tostada grande
+Su pane multicereali, in cinque versioni. | On multigrain bread, in five versions. | Sur pain multicéréales, en cinq versions. | Auf Mehrkornbrot, in fünf Varianten. | En pan multicereal, en cinco versiones.
+Vegano | Vegan | Végane | Vegan | =
+Maio-vegana, hummus di ceci, germogli di soia, avocado. | Vegan mayo, chickpea hummus, bean sprouts, avocado. | Mayo végane, houmous de pois chiches, pousses de soja, avocat. | Vegane Mayo, Kichererbsen-Hummus, Sojasprossen, Avocado. | Mayonesa vegana, hummus de garbanzos, brotes de soja, aguacate.
+Vegetariano | Vegetarian | Végétarien | Vegetarisch | =
+Crema di pomodori secchi, crema di avocado, uovo fritto. | Sun-dried tomato cream, avocado cream, fried egg. | Crème de tomates séchées, crème d'avocat, œuf au plat. | Creme aus getrockneten Tomaten, Avocadocreme, Spiegelei. | Crema de tomates secos, crema de aguacate, huevo frito.
+Crema di pomodori secchi | Sun-dried tomato cream | Crème de tomates séchées | Creme aus getrockneten Tomaten | Crema de tomates secos
+Uovo fritto | Fried egg | Œuf au plat | Spiegelei | Huevo frito
+Francese | French | Français | Französisch | Francés
+Maionese francese, radicchio, bacon, brie. | French mayonnaise, radicchio, bacon, brie. | Mayonnaise française, radicchio, bacon, brie. | Französische Mayonnaise, Radicchio, Bacon, Brie. | Mayonesa francesa, achicoria roja, beicon, brie.
+Maionese francese | French mayonnaise | Mayonnaise française | Französische Mayonnaise | Mayonesa francesa
+Radicchio | = | = | = | Achicoria roja
+Brie | = | = | = | =
+Alici | Anchovies | Anchois | Sardellen | Anchoas
+Burrata, pomodorini, alici. | Burrata, cherry tomatoes, anchovies. | Burrata, tomates cerises, anchois. | Burrata, Kirschtomaten, Sardellen. | Burrata, tomates cherry, anchoas.
+Salmone | Salmon | Saumon | Lachs | Salmón
+Philadelphia, pomodorini, salmone fresco, avocado. | Philadelphia cream cheese, cherry tomatoes, fresh salmon, avocado. | Philadelphia, tomates cerises, saumon frais, avocat. | Philadelphia, Kirschtomaten, frischer Lachs, Avocado. | Philadelphia, tomates cherry, salmón fresco, aguacate.
+Salmone fresco | Fresh salmon | Saumon frais | Frischer Lachs | Salmón fresco
+Uova e bacon | Eggs and bacon | Œufs et bacon | Eier mit Bacon | Huevos con beicon
+Due uova con bacon croccante e pane. | Two eggs with crispy bacon and bread. | Deux œufs avec bacon croustillant et pain. | Zwei Eier mit knusprigem Bacon und Brot. | Dos huevos con beicon crujiente y pan.
+Strapazzate (scrambled) | Scrambled | Brouillés | Rührei | Revueltos
+Due uova strapazzate con bacon croccante e due fette di pane. | Two scrambled eggs with crispy bacon and two slices of bread. | Deux œufs brouillés avec bacon croustillant et deux tranches de pain. | Rührei aus zwei Eiern mit knusprigem Bacon und zwei Scheiben Brot. | Dos huevos revueltos con beicon crujiente y dos rebanadas de pan.
+Fritte | Fried | Au plat | Spiegeleier | Fritos
+Due uova fritte con bacon croccante e pane. | Two fried eggs with crispy bacon and bread. | Deux œufs au plat avec bacon croustillant et pain. | Zwei Spiegeleier mit knusprigem Bacon und Brot. | Dos huevos fritos con beicon crujiente y pan.
+Colazione & Dolci | Breakfast & Sweets | Petit-déjeuner & Douceurs | Frühstück & Süßes | Desayuno y dulces
+Focaccine mignon | Mini focaccias | Mini focaccias | Mini-Focaccias | Mini focaccias
+Focaccine mignon, per una colazione o una pausa salata. | Mini focaccias, for a savoury breakfast or snack. | Mini focaccias, pour un petit-déjeuner ou une pause salée. | Mini-Focaccias, für ein herzhaftes Frühstück oder zwischendurch. | Mini focaccias, para un desayuno o un tentempié salado.
+Mini panini colorati | Colourful mini rolls | Mini pains colorés garnis | Bunte Mini-Brötchen | Mini bocadillos de colores
+Panini colorati farciti. | Filled colourful rolls. | Petits pains colorés garnis. | Belegte bunte Brötchen. | Panecillos de colores rellenos.
+Toast classico | Classic toastie | Toast classique | Klassischer Toast | Sándwich tostado clásico
+Toast classico caldo. | Classic hot toastie. | Toast classique chaud. | Klassischer warmer Toast. | Sándwich tostado clásico caliente.
+Croissant salato | Savoury croissant | Croissant salé | Herzhaftes Croissant | Cruasán salado
+Cornetto salato farcito. | Filled savoury croissant. | Croissant salé garni. | Gefülltes herzhaftes Croissant. | Cruasán salado relleno.
+Cornetti e pezzi dolci | Croissants and pastries | Croissants et viennoiseries | Croissants und süßes Gebäck | Cruasanes y bollería
+Pasticceria da colazione, formato grande. | Breakfast pastries, large size. | Viennoiseries du petit-déjeuner, grand format. | Frühstücksgebäck, große Größe. | Bollería de desayuno, tamaño grande.
+Vuoto | Plain | Nature | Ohne Füllung | Sin relleno
+Ripieno | Filled | Fourré | Gefüllt | Relleno
+#Ripieno | Filling | Garniture | Füllung | Relleno
+Pain au chocolat | = | = | = | Napolitana de chocolate
+Treccia | Plait | Tresse | Zopf | Trenza
+Budino | Budino (pudding) | Budino (flan italien) | Budino (Pudding) | Budino (pudin)
+Budino da pasticceria. | Pastry-shop pudding. | Budino de pâtisserie. | Pudding aus der Konditorei. | Pudin de pastelería.
+Muffin | = | = | = | =
+Classico o mini, scegli il gusto. | Classic or mini, choose your flavour. | Classique ou mini, choisis le goût. | Klassisch oder mini, wähle deinen Geschmack. | Clásico o mini, elige el sabor.
+Mini muffin | Mini muffin | Mini muffin | Mini-Muffin | Mini muffin
+Gusto | Flavour | Goût | Geschmack | Sabor
+Red Velvet | = | = | = | =
+Cioccolato | Chocolate | Chocolat | Schokolade | Chocolate
+Mirtilli | Blueberry | Myrtille | Heidelbeere | Arándanos
+Albicocca | Apricot | Abricot | Aprikose | Albaricoque
+Cioccolato cuore bianco | Chocolate with white centre | Chocolat cœur blanc | Schokolade mit weißem Kern | Chocolate con corazón blanco
+3 Cioccolati | Triple chocolate | 3 chocolats | Dreierlei Schokolade | 3 chocolates
+Pasticciotto pugliese | Pasticciotto (Apulian filled pastry) | Pasticciotto des Pouilles | Pasticciotto aus Apulien | Pasticciotto de Apulia
+Scegli il ripieno. | Choose the filling. | Choisis la garniture. | Wähle die Füllung. | Elige el relleno.
+Crema | Custard | Crème pâtissière | Vanillecreme | Crema pastelera
+Ricotta e cioccolato | Ricotta and chocolate | Ricotta et chocolat | Ricotta und Schokolade | Ricotta y chocolate
+Pancake (1 pz) | Pancake (1 pc) | Pancake (1 pièce) | Pancake (1 Stück) | Tortita (1 ud.)
+Classico o con frutta, scegli la farcitura. | Classic or with fruit, choose the topping. | Classique ou aux fruits, choisis la garniture. | Klassisch oder mit Obst, wähle den Belag. | Clásica o con fruta, elige el acompañamiento.
+Classico | Classic | Classique | Klassisch | Clásico
+Farcitura | Pancake topping | Garniture | Belag | Acompañamiento
+Nutella | = | = | = | =
+Sciroppo d'acero | Maple syrup | Sirop d'érable | Ahornsirup | Sirope de arce
+Miele | Honey | Miel | Honig | Miel
+Marmellata frutti di bosco | Mixed berry jam | Confiture de fruits rouges | Waldbeerenmarmelade | Mermelada de frutos del bosque
+Marmellata albicocche | Apricot jam | Confiture d'abricots | Aprikosenmarmelade | Mermelada de albaricoque
+Con frutta | With fruit | Aux fruits | Mit Obst | Con fruta
+Con frutta fresca (+1,50 €). | With fresh fruit (+1,50 €). | Avec fruits frais (+1,50 €). | Mit frischem Obst (+1,50 €). | Con fruta fresca (+1,50 €).
+Fetta di torta del giorno | Slice of cake of the day | Part de gâteau du jour | Stück Kuchen des Tages | Porción de tarta del día
+Torta artigianale del giorno. | Homemade cake of the day. | Gâteau artisanal du jour. | Hausgemachter Kuchen des Tages. | Tarta artesanal del día.
+Caffetteria & Specialty | Coffee & Specialty | Café & Specialty | Kaffee & Specialty | Cafetería y specialty
+Caffè | Coffee | Café | Kaffee | Café
+Espresso Pasticceri e le sue varianti. | Pasticceri espresso and its variations. | L'espresso Pasticceri et ses variantes. | Espresso Pasticceri und seine Varianten. | Espresso Pasticceri y sus variantes.
+Espresso Pasticceri | = | = | = | =
+Note di nocciola, lime e cioccolato al latte. | Notes of hazelnut, lime and milk chocolate. | Notes de noisette, citron vert et chocolat au lait. | Noten von Haselnuss, Limette und Milchschokolade. | Notas de avellana, lima y chocolate con leche.
+Decaffeinato | Decaf | Décaféiné | Entkoffeiniert | Descafeinado
+Decaffeinato ad acqua, gusto dolce e delicato. | Water-process decaf, sweet and delicate. | Décaféiné à l'eau, goût doux et délicat. | Mit Wasser entkoffeiniert, süß und mild. | Descafeinado al agua, sabor dulce y delicado.
+Macchiato | = | = | = | Cortado (macchiato)
+Espresso con crema di latte Bio. | Espresso with organic frothed milk. | Espresso avec mousse de lait bio. | Espresso mit Bio-Milchschaum. | Espresso con crema de leche ecológica.
+Latte | Milk | Lait | Milch | Leche
+Normale | Regular | Normal | Normal | Normal
+Senza lattosio | Lactose-free | Sans lactose | Laktosefrei | Sin lactosa
+Di soia | Soy | Soja | Soja | De soja
+Macchiatone | = | = | = | =
+Espresso e latte montato in tazza da cappuccino. | Espresso and frothed milk in a cappuccino cup. | Espresso et lait mousseux dans une tasse à cappuccino. | Espresso und Milchschaum in der Cappuccinotasse. | Espresso y leche espumada en taza de capuchino.
+Corretto | Corretto (with a shot of liqueur) | Corretto (avec liqueur) | Corretto (mit Schuss) | Corretto (con licor)
+Specifica il liquore nelle note. | Tell us which liqueur in the notes. | Précise la liqueur dans les notes. | Gib den Likör in den Anmerkungen an. | Indica el licor en las notas.
+Americano | = | = | = | =
+Double shot espresso allungato con acqua calda. | Double shot of espresso topped up with hot water. | Double espresso allongé à l'eau chaude. | Doppelter Espresso, mit heißem Wasser verlängert. | Doble espresso alargado con agua caliente.
+Cappuccino | = | = | = | Capuchino
+Espresso 100% arabica e latte biologico Maremma. Scegli latte, formato e sciroppo: si possono combinare. | 100% arabica espresso and organic Maremma milk. Choose milk, size and syrup: you can combine them. | Espresso 100 % arabica et lait bio de Maremme. Choisis le lait, le format et le sirop : ils se combinent. | Espresso aus 100 % Arabica und Bio-Milch aus der Maremma. Wähle Milch, Größe und Sirup: alles kombinierbar. | Espresso 100 % arábica y leche ecológica de Maremma. Elige leche, tamaño y sirope: se pueden combinar.
+Formato | Size | Format | Größe | Tamaño
+XL | = | = | = | =
+Sciroppo | Syrup | Sirop | Sirup | Sirope
+Nessuno | None | Aucun | Ohne | Ninguno
+Panettone | = | = | = | =
+Cioccolato bianco | White chocolate | Chocolat blanc | Weiße Schokolade | Chocolate blanco
+Burro di arachidi | Peanut butter | Beurre de cacahuète | Erdnussbutter | Mantequilla de cacahuete
+Vaniglia | Vanilla | Vanille | Vanille | Vainilla
+Cookie al cioccolato | Chocolate cookie | Cookie au chocolat | Schoko-Cookie | Galleta de chocolate
+Pumpkin spice | = | = | = | =
+Acero | Maple | Érable | Ahorn | Arce
+Cannella | Cinnamon | Cannelle | Zimt | Canela
+Caramello | Caramel | Caramel | Karamell | Caramelo
+Caramello salato | Salted caramel | Caramel salé | Salzkaramell | Caramelo salado
+Macaron | = | = | = | =
+Nocciola | Hazelnut | Noisette | Haselnuss | Avellana
+D'orzo | Barley | À l'orge | Gerste | De cebada
+Al ginseng | Ginseng | Au ginseng | Ginseng | De ginseng
+Freddo | Iced | Froid | Kalt | Frío
+Caffè freddo con crema di latte montato a freddo. | Iced coffee with cold-frothed milk. | Café froid avec mousse de lait froide. | Kalter Kaffee mit kaltem Milchschaum. | Café frío con espuma de leche fría.
+Latte e caffè | Milk and coffee | Lait et café | Milch und Kaffee | Leche y café
+Per chi lo vuole più lungo. | For those who like it longer. | Pour ceux qui le préfèrent plus long. | Für alle, die es länger mögen. | Para quien lo prefiere más largo.
+Latte macchiato | = | = | = | =
+250ml di latte montato ed espresso. | 250 ml of frothed milk and espresso. | 250 ml de lait mousseux et espresso. | 250 ml aufgeschäumte Milch und Espresso. | 250 ml de leche espumada y espresso.
+Caffè e latte | Coffee with milk | Café au lait | Milchkaffee | Café con leche
+Espresso con latte fresco intero Bio. | Espresso with fresh organic whole milk. | Espresso avec lait frais entier bio. | Espresso mit frischer Bio-Vollmilch. | Espresso con leche fresca entera ecológica.
+Marocchino | = | = | = | =
+Cioccolata calda, espresso, latte e cacao. | Hot chocolate, espresso, milk and cocoa. | Chocolat chaud, espresso, lait et cacao. | Heiße Schokolade, Espresso, Milch und Kakao. | Chocolate caliente, espresso, leche y cacao.
+Specialty | = | = | = | =
+Caffè speciali e caffè freddi. | Specialty and iced coffees. | Cafés de spécialité et cafés froids. | Kaffeespezialitäten und kalte Kaffees. | Cafés especiales y cafés fríos.
+Specialty Coffee | = | = | = | =
+Il nostro specialty della settimana, 100% arabica. | Our specialty coffee of the week, 100% arabica. | Notre café de spécialité de la semaine, 100 % arabica. | Unser Specialty Coffee der Woche, 100 % Arabica. | Nuestro café de especialidad de la semana, 100 % arábica.
+Cold Brew | = | = | = | =
+Caffè estratto a freddo, lento e delicato. | Slow, delicate cold-brewed coffee. | Café infusé à froid, lent et délicat. | Langsam kalt gebrühter, milder Kaffee. | Café infusionado en frío, lento y delicado.
+Caffè shakerato | Shaken iced coffee | Café shakerato | Caffè shakerato | Café shakerato
+Espresso freddo shakerato con ghiaccio. | Cold espresso shaken with ice. | Espresso froid passé au shaker avec des glaçons. | Kalter Espresso, mit Eis geschüttelt. | Espresso frío batido con hielo.
+Flat White | = | = | = | =
+Doppio espresso con microschiuma fine. | Double espresso with fine microfoam. | Double espresso avec une fine micromousse. | Doppelter Espresso mit feinem Mikroschaum. | Doble espresso con microespuma fina.
+Caffè Filtro | Filter coffee | Café filtre | Filterkaffee | Café de filtro
+Ottenuto per percolazione. | Made by percolation. | Obtenu par percolation. | Durch Perkolation zubereitet. | Obtenido por percolación.
+White Kiss | = | = | = | =
+Doppio espresso, latte di mandorla alla nocciola, panna e cacao. | Double espresso, hazelnut almond milk, cream and cocoa. | Double espresso, lait d'amande à la noisette, crème et cacao. | Doppelter Espresso, Mandelmilch mit Haselnuss, Sahne und Kakao. | Doble espresso, leche de almendras con avellana, nata y cacao.
+Latte colorati | Colourful lattes | Lattes colorés | Bunte Lattes | Lattes de colores
+Bevande calde senza caffè, molte vegane. | Hot coffee-free drinks, many of them vegan. | Boissons chaudes sans café, souvent véganes. | Heiße Getränke ohne Kaffee, viele davon vegan. | Bebidas calientes sin café, muchas veganas.
+Green Matcha Latte | = | = | = | =
+Tè verde giapponese matcha e latte (Vegan). | Japanese matcha green tea and milk (vegan). | Thé vert japonais matcha et lait (végane). | Japanischer Matcha-Grüntee und Milch (vegan). | Té verde japonés matcha y leche (vegano).
+Beetroot Cacao Latte | = | = | = | =
+Barbabietola rossa e cacao (Vegan). | Beetroot and cocoa (vegan). | Betterave rouge et cacao (végane). | Rote Bete und Kakao (vegan). | Remolacha y cacao (vegano).
+Golden Turmeric Latte | = | = | = | =
+Curcuma e spezie (Vegan). | Turmeric and spices (vegan). | Curcuma et épices (végane). | Kurkuma und Gewürze (vegan). | Cúrcuma y especias (vegano).
+Ube Latte | = | = | = | =
+Latte viola cremoso con patata dolce ube. | Creamy purple latte with ube sweet potato. | Latte violet crémeux à la patate douce ube. | Cremiger lila Latte mit Ube-Süßkartoffel. | Latte morado cremoso con batata ube.
+Acai Latte | = | = | = | =
+Latte viola fruttato all'açai. | Fruity purple açai latte. | Latte violet fruité à l'açaï. | Fruchtiger lila Latte mit Açaí. | Latte morado afrutado de açaí.
+Ciocco-Matcha 75 | = | = | = | =
+Cioccolata calda con panna vegetale al matcha. | Hot chocolate with plant-based matcha cream. | Chocolat chaud avec crème végétale au matcha. | Heiße Schokolade mit pflanzlicher Matcha-Sahne. | Chocolate caliente con nata vegetal de matcha.
+Cioccolata | Hot chocolate | Chocolat chaud | Heiße Schokolade | Chocolate a la taza
+Calda, densa, anche bianca. | Hot, thick, also white. | Chaud, épais, aussi en version blanche. | Heiß, dickflüssig, auch weiß. | Caliente, espeso, también blanco.
+Calda | Hot | Chaud | Heiß | Caliente
+Classica cioccolata calda. | Classic hot chocolate. | Chocolat chaud classique. | Klassische heiße Schokolade. | Chocolate caliente clásico.
+Calda con panna | Hot with whipped cream | Chaud avec chantilly | Heiß mit Sahne | Caliente con nata
+Cioccolata calda con aggiunta di panna. | Hot chocolate topped with whipped cream. | Chocolat chaud avec chantilly. | Heiße Schokolade mit Sahne. | Chocolate caliente con nata.
+Bianca | White | Blanc | Weiß | Blanco
+Cioccolata calda bianca. | Hot white chocolate. | Chocolat blanc chaud. | Heiße weiße Schokolade. | Chocolate blanco caliente.
+Orzo e ginseng | Barley and ginseng coffee | Orge et ginseng | Gerstenkaffee und Ginseng | Cebada y ginseng
+In tazzina. | In an espresso cup. | En petite tasse. | In der Espressotasse. | En taza pequeña.
+Orzo | Barley | Orge | Gerste | Cebada
+Infusione di orzo tostato. | Roasted barley infusion. | Infusion d'orge torréfiée. | Aufguss aus gerösteter Gerste. | Infusión de cebada tostada.
+Ginseng | = | = | = | =
+Gusto dolce e vellutato. | Sweet, velvety taste. | Goût doux et velouté. | Süßer, samtiger Geschmack. | Sabor dulce y aterciopelado.
+Tè caldo o tisana | Hot tea or herbal tea | Thé chaud ou infusion | Heißer Tee oder Kräutertee | Té caliente o infusión
+Selezione di tè e tisane. | Selection of teas and herbal teas. | Sélection de thés et infusions. | Auswahl an Tees und Kräutertees. | Selección de tés e infusiones.
+Ponce | Ponce (coffee punch) | Ponce (punch au café) | Ponce (Kaffeepunsch) | Ponce (ponche de café)
+Preparato artigianale pisano. | Traditional alcoholic punch from Pisa. | Punch alcoolisé artisanal de Pise. | Hausgemachter alkoholischer Punsch aus Pisa. | Ponche alcohólico artesanal de Pisa.
+Chiaro | Light | Clair | Hell | Claro
+Scuro | Dark | Foncé | Dunkel | Oscuro
+Bibite & Birre | Soft drinks & Beers | Boissons & Bières | Getränke & Biere | Refrescos y cervezas
+Acqua | Water | Eau | Wasser | Agua
+Bottiglietta da 50 cl. | 50 cl bottle. | Petite bouteille de 50 cl. | 0,5-l-Flasche. | Botella de 50 cl.
+Tipo | Type | Type | Sorte | Tipo
+Naturale | Still | Plate | Still | Sin gas
+Frizzante | Sparkling | Gazeuse | Sprudel | Con gas
+Fuze Tea | = | = | = | =
+Tè freddo. | Iced tea. | Thé glacé. | Eistee. | Té frío.
+Limone e Lemongrass | Lemon and lemongrass | Citron et citronnelle | Zitrone und Zitronengras | Limón y hierba limón
+Pesca e Rosa | Peach and rose | Pêche et rose | Pfirsich und Rose | Melocotón y rosa
+Succhi | Fruit juices | Jus de fruits | Fruchtsäfte | Zumos
+Classici o biologici. | Classic or organic. | Classiques ou bio. | Klassisch oder Bio. | Clásicos o ecológicos.
+Classici | Classic | Classiques | Klassisch | Clásicos
+ACE | ACE (orange, carrot, lemon) | ACE (orange, carotte, citron) | ACE (Orange, Karotte, Zitrone) | ACE (naranja, zanahoria, limón)
+Arancia | Orange | Orange | Orange | Naranja
+Pesca | Peach | Pêche | Pfirsich | Melocotón
+Ananas | Pineapple | Ananas | Ananas | Piña
+Bio Abetone | Organic Abetone | Abetone bio | Abetone Bio | Abetone ecológico
+Nettare biologico. | Organic nectar. | Nectar bio. | Bio-Nektar. | Néctar ecológico.
+Mela | Apple | Pomme | Apfel | Manzana
+Mirtilli Neri Selvatici | Wild blueberries | Myrtilles sauvages | Wilde Heidelbeeren | Arándanos silvestres
+Frutti di Bosco | Mixed berries | Fruits rouges | Waldbeeren | Frutos del bosque
+Bibite Acheo | Acheo sodas | Sodas Acheo | Acheo-Limonaden | Refrescos Acheo
+Bibite artigianali. | Craft sodas. | Sodas artisanaux. | Handgemachte Limonaden. | Refrescos artesanales.
+Mandarino verde | Green mandarin | Mandarine verte | Grüne Mandarine | Mandarina verde
+Aranciata rossa | Blood orange | Orange sanguine | Blutorange | Naranja sanguina
+Limonata | Lemonade | Limonade au citron | Zitronenlimonade | Limonada
+Melograno | Pomegranate | Grenade | Granatapfel | Granada
+Bergamotto | Bergamot | Bergamote | Bergamotte | Bergamota
+Gazzosa | Clear lemon soda | Limonade | Klare Limonade | Gaseosa
+Cedrata | Citron soda | Soda au cédrat | Zedratzitronen-Limonade | Refresco de cidra
+Chinotto | Chinotto (bitter orange) | Chinotto (orange amère) | Chinotto (Bitterorange) | Chinotto (naranja amarga)
+Birre | Beers | Bières | Biere | Cervezas
+In bottiglia. | Bottled. | En bouteille. | In der Flasche. | En botella.
+Con cristalli di sale di Sicilia. | With Sicilian salt crystals. | Aux cristaux de sel de Sicile. | Mit sizilianischen Salzkristallen. | Con cristales de sal de Sicilia.
+Blanche fresca e leggermente speziata. | Fresh, lightly spiced wheat beer. | Blanche fraîche et légèrement épicée. | Frisches, leicht würziges Witbier. | Cerveza blanca fresca y ligeramente especiada.
+Birra chiara bavarese, bassa fermentazione. | Bavarian pale lager, bottom-fermented. | Bière blonde bavaroise, basse fermentation. | Helles bayerisches Bier, untergärig. | Cerveza rubia bávara, de baja fermentación.
+Birra rossa doppelbock. | Red doppelbock beer. | Bière rousse doppelbock. | Rotes Doppelbock. | Cerveza roja doppelbock.
+Weizen speziata e fruttata. | Spicy, fruity wheat beer. | Weizen épicée et fruitée. | Würziges, fruchtiges Weizen. | Weizen especiada y afrutada.
+Birre artigianali | Craft beers | Bières artisanales | Craft-Biere | Cervezas artesanales
+Del territorio. | Local. | Du terroir. | Aus der Region. | De la zona.
+India Pale Ale (5,5% vol), note di pompelmo rosa. | India Pale Ale (5.5% vol), pink grapefruit notes. | India Pale Ale (5,5 % vol), notes de pamplemousse rose. | India Pale Ale (5,5 % vol), Noten von rosa Grapefruit. | India Pale Ale (5,5 % vol), notas de pomelo rosa.
+Session Pale Ale (4,0% vol), agrumi e frutti tropicali. | Session Pale Ale (4.0% vol), citrus and tropical fruit. | Session Pale Ale (4,0 % vol), agrumes et fruits tropicaux. | Session Pale Ale (4,0 % vol), Zitrus- und Tropenfrüchte. | Session Pale Ale (4,0 % vol), cítricos y frutas tropicales.
+Chiara Strong Ale (7,0% vol), fruttata e fine erbaceo. | Blonde Strong Ale (7.0% vol), fruity with a fine herbal note. | Strong Ale blonde (7,0 % vol), fruitée et finement herbacée. | Helles Strong Ale (7,0 % vol), fruchtig mit feiner Kräuternote. | Strong Ale rubia (7,0 % vol), afrutada y finamente herbácea.
+# Nomi propri: restano come sono
+Manushi | = | = | = | =
+Venerade | = | = | = | =
+Elicous | = | = | = | =
+Insaladario | = | = | = | =
+Salmon Lebon | = | = | = | =
+Ton Cruise | = | = | = | =
+Veg Pitt | = | = | = | =
+Chick Norris | = | = | = | =
+Messina Cristalli di Sale 33cl | = | = | = | =
+Blanc 33cl | = | = | = | =
+Hell 33cl | = | = | = | =
+Kübacher Red 33cl | = | = | = | =
+Kübacher Weizen Hell 50cl | = | = | = | =
+Wombat | = | = | = | =
+Sunnytrail | = | = | = | =
+Gorgona | = | = | = | =

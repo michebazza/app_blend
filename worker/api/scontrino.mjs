@@ -120,7 +120,7 @@ export async function salvaScontrino(req) {
     payment: pay.method === "online"
       ? "Online con Banca Sella: verificare nel pannello della banca col codice ordine"
       : plain(pay.text, 140) || "-",
-    allergies: plain(body.allergies, 200),
+    allergies: plain(body.allergies, 400),     // allergeni toccati + testo del cliente
     notes: plain(body.notes, 300),
     alcohol: body.alcohol === true,
     items, fees, subtotal, total, warn, verified

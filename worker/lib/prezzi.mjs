@@ -9,7 +9,7 @@ const MAX_ITEMS = 60;
 const MAX_TOTAL_QTY = 100;     // pezzi in tutto per ordine
 const MAX_TOTAL_EUR = 1500;    // oltre questa cifra l'ordine va fatto per telefono
 const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio" };
-const CUTLERY = ["Posate", "Bacchette"];
+const CUTLERY = ["Posate", "Bacchette", "Nessuna"];
 const POKE_PRINT_ORDER = ["base", "veggy", "protein", "condimento", "salsa", "topping"];   // come nel messaggio WhatsApp
 
 const MENU_INDEX = new Map();

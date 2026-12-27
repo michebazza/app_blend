@@ -152,6 +152,7 @@ export const MENU_SECTIONS = [
       ]}
     ]},
     { id: "bibite-birre", title: "🍺 Bibite & Birre", items: [
+      { name: "Acqua", price: 1.00, desc: "Bottiglietta da 50 cl.", choose: { label: "Tipo", values: ["Naturale", "Frizzante"] } },
       { name: "Fuze Tea", price: 3.00, desc: "Tè freddo.", choose: { label: "Gusto", values: ["Limone e Lemongrass", "Pesca e Rosa"] } },
       { name: "Succhi", desc: "Classici o biologici.", options: [
         { name: "Classici", price: 3.00, choose: { label: "Gusto", values: ["Albicocca", "ACE", "Arancia", "Pesca", "Ananas"] } },

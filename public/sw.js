@@ -1,6 +1,6 @@
 // Service worker di BLEND: apre subito dalla copia salvata e aggiorna in sottofondo (rete se manca la copia).
 // Quando si cambiano i file del sito, aumentare il numero di versione.
-const CACHE = "blend-pwa-v40";
+const CACHE = "blend-pwa-v41";
 const MAX_ENTRIES = 80;
 const PRECACHE = [
   "./", "index.html", "404.html", "styles.css", "app.js",
