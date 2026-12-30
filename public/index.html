@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-v="1.16.2">
+<html lang="it" data-v="1.17">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -113,8 +113,8 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
   window.blendLingua.testi = fetch("lingue/" + code + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 })();
   </script>
-  <link rel="preload" href="styles-1.16.2.css" as="style">
-  <script src="app-1.16.2.js" defer></script>
+  <link rel="preload" href="styles-1.17.css" as="style">
+  <script src="app-1.17.js" defer></script>
 </head>
 <body>
 
@@ -193,7 +193,7 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
 })();
   </script>
   <!-- Il resto della grafica arriva dopo: intanto la schermata di benvenuto è già visibile -->
-  <link rel="stylesheet" href="styles-1.16.2.css">
+  <link rel="stylesheet" href="styles-1.17.css">
 
   <a class="skip-link" href="#main">Vai al menu</a>
 
@@ -384,8 +384,14 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
             <input type="email" id="custEmail" autocomplete="email" inputmode="email" maxlength="50" placeholder="nome@esempio.it">
           </div>
           <div class="field" id="cashField" hidden>
-            <label for="custCash">Paghi con una banconota? (facoltativo)</label>
-            <input type="text" id="custCash" inputmode="decimal" maxlength="8" placeholder="Es. 50, così il rider porta il resto">
+            <span class="cash-title" id="cashTitle">Con quale banconota paghi? *</span>
+            <p class="field-hint cash-why">È necessario al rider per portarti il resto corretto.</p>
+            <div class="ing-grid flat cash-picks" id="cashPicks" role="group" aria-labelledby="cashTitle" tabindex="-1"></div>
+            <div id="cashOther" hidden>
+              <label for="custCash">Con quanto paghi in tutto? *</label>
+              <input type="text" id="custCash" inputmode="decimal" maxlength="8" placeholder="Es. 40, se hai due banconote da 20">
+            </div>
+            <p class="field-hint" id="cashChange" aria-live="polite" hidden></p>
           </div>
         </fieldset>
 

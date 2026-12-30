@@ -1363,3 +1363,11 @@ dialog.sheet[open]:not(.closing) .sheet-inner { animation: sheet-up 0.55s var(--
   background: #fff; color: #1f2421; border-radius: 18px; padding: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.28); display: grid; gap: 10px; text-align: center; font-size: 0.95rem; }
 .guasto[hidden] { display: none; }
 .guasto a { display: block; padding: 12px; border-radius: 12px; text-decoration: none; }
+
+/* Contanti alla consegna: scelta della banconota */
+.cash-title { display: block; font-weight: 600; font-size: 0.9rem; }
+.cash-why { margin: 2px 0 8px; }
+.cash-picks { border: 1.5px solid transparent; border-radius: 14px; outline: none; }
+.cash-picks[aria-invalid="true"] { padding: 8px; }
+#cashOther { margin-top: 10px; }
+#cashOther[hidden] { display: none; }

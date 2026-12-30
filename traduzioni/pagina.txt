@@ -166,8 +166,15 @@ Paghi al rider alla consegna. | You pay the rider on delivery. | Tu paies le liv
 Non ti chiederemo mai i dati della carta. | We will never ask for your card details. | Nous ne te demanderons jamais les données de ta carte. | Wir fragen dich nie nach deinen Kartendaten. | Nunca te pediremos los datos de la tarjeta.
 Email per la ricevuta del pagamento | Email for the payment receipt | E-mail pour le reçu du paiement | E-Mail für die Zahlungsbestätigung | Email para el recibo del pago
 nome@esempio.it | name@example.com | nom@exemple.fr | name@beispiel.de | nombre@ejemplo.es
-Paghi con una banconota? (facoltativo) | Paying with a banknote? (optional) | Tu paies avec un billet ? (facultatif) | Zahlst du mit einem Schein? (optional) | ¿Pagas con un billete? (opcional)
-Es. 50, così il rider porta il resto | e.g. 50, so the rider brings change | Ex. 50, pour que le livreur ait la monnaie | z. B. 50, damit der Fahrer Wechselgeld hat | Ej. 50, así el repartidor lleva cambio
+Con quale banconota paghi? | Which banknote will you pay with? | Avec quel billet paies-tu ? | Mit welchem Schein zahlst du? | ¿Con qué billete pagas?
+È necessario al rider per portarti il resto corretto. | The rider needs to know so they can bring you the right change. | Le livreur en a besoin pour t'apporter la monnaie exacte. | Der Fahrer muss das wissen, um dir das richtige Wechselgeld mitzubringen. | El repartidor lo necesita para llevarte el cambio correcto.
+Cifra esatta | Exact amount | Montant exact | Passend | Importe exacto
+Altra cifra | Other amount | Autre montant | Anderer Betrag | Otro importe
+Con quanto paghi in tutto? | How much will you pay with in total? | Combien donnes-tu en tout ? | Mit wie viel zahlst du insgesamt? | ¿Con cuánto pagas en total?
+Il rider ti porta {x} di resto. | The rider will bring you {x} change. | Le livreur t'apportera {x} de monnaie. | Der Fahrer bringt dir {x} Wechselgeld mit. | El repartidor te llevará {x} de cambio.
+Nessun resto da portare. | No change needed. | Pas de monnaie à rendre. | Kein Wechselgeld nötig. | No hace falta cambio.
+Scegli con quale banconota paghi: serve al rider per portare il resto giusto. | Choose which banknote you will pay with: the rider needs it to bring the right change. | Choisis avec quel billet tu paies : le livreur en a besoin pour apporter la bonne monnaie. | Wähle, mit welchem Schein du zahlst: Der Fahrer braucht das für das richtige Wechselgeld. | Elige con qué billete pagas: el repartidor lo necesita para llevar el cambio correcto.
+Es. 40, se hai due banconote da 20 | e.g. 40, if you have two 20 notes | Ex. 40, si tu as deux billets de 20 | z. B. 40, wenn du zwei 20er hast | Ej. 40, si tienes dos billetes de 20
 Allergie o intolleranze | Allergies or intolerances | Allergies ou intolérances | Allergien oder Unverträglichkeiten | Alergias o intolerancias
 Nessuna | None | Aucune | Keine | Ninguna
 Sì, le indico qui sotto | Yes, listed below | Oui, indiquées ci-dessous | Ja, siehe unten | Sí, las indico abajo
@@ -202,7 +209,7 @@ Scrivi quali allergie o intolleranze hai. | Tell us which allergies or intoleran
 Serve il consenso per usare le informazioni sulle allergie. | We need your consent to use the allergy information. | Il faut ton accord pour utiliser les informations sur les allergies. | Wir brauchen deine Einwilligung, um die Allergieangaben zu verwenden. | Necesitamos tu consentimiento para usar la información sobre alergias.
 Per il pagamento online serve un'email valida (per la ricevuta della banca). | Online payment needs a valid email (for the bank receipt). | Le paiement en ligne nécessite un e-mail valide (pour le reçu de la banque). | Für die Online-Zahlung ist eine gültige E-Mail nötig (für den Bankbeleg). | Para el pago online hace falta un email válido (para el recibo del banco).
 Scegli come vuoi pagare. | Choose how you want to pay. | Choisis comment tu veux payer. | Wähle, wie du bezahlen möchtest. | Elige cómo quieres pagar.
-Scrivi l'importo della banconota solo in numeri, es. 50. | Enter the banknote amount in numbers only, e.g. 50. | Écris le montant du billet en chiffres uniquement, ex. 50. | Gib den Betrag des Scheins nur in Zahlen an, z. B. 50. | Escribe el importe del billete solo en números, ej. 50.
+Scrivi con quanto paghi solo in numeri, es. 40. | Enter the amount in numbers only, e.g. 40. | Écris le montant en chiffres uniquement, ex. 40. | Gib den Betrag nur in Zahlen an, z. B. 40. | Escribe la cantidad solo en números, ej. 40.
 La cifra con cui paghi deve coprire il totale ({x}). | The amount you pay with must cover the total ({x}). | Le montant doit couvrir le total ({x}). | Der Betrag muss die Gesamtsumme decken ({x}). | La cantidad con la que pagas debe cubrir el total ({x}).
 L'ordine contiene alcolici: conferma di essere maggiorenne. | The order contains alcohol: confirm you are over 18. | La commande contient de l'alcool : confirme que tu es majeur. | Die Bestellung enthält Alkohol: Bestätige, dass du volljährig bist. | El pedido contiene alcohol: confirma que eres mayor de edad.
 Conferma di aver letto l'informativa privacy. | Confirm you have read the privacy notice. | Confirme avoir lu la politique de confidentialité. | Bestätige, dass du die Datenschutzhinweise gelesen hast. | Confirma que has leído la política de privacidad.

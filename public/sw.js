@@ -1,7 +1,7 @@
 // Service worker di BLEND: apre subito dalla copia salvata sul telefono.
 // Pagina, codice e stile di una versione si salvano TUTTI INSIEME o per niente: la copia è sempre di una sola versione.
 // Una versione nuova si scarica in sottofondo e si vede alla riapertura. Il numero lo scrive strumenti/pubblica.mjs.
-const VERSION = "1.16.2";
+const VERSION = "1.17";
 const CACHE = "blend-" + VERSION;
 const MAX_ENTRIES = 80;
 const PAGE = "./";

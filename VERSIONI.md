@@ -3,6 +3,11 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.17 – 30 dicembre 2026
+- Consegna a domicilio con pagamento in contanti: è obbligatorio scegliere con quale banconota si paga ("È necessario al
+  rider per portarti il resto corretto"). Si propongono solo i tagli che coprono il totale, più "Cifra esatta" e
+  "Altra cifra". Il resto si vede subito e arriva già calcolato nel messaggio e sullo scontrino.
+
 ## 1.16.2 – 27 dicembre 2026
 - Correzione definitiva del blocco: codice e stile hanno il numero di versione nel nome (es. app-1.16.2.js) e la copia
   sul telefono si salva tutta insieme o per niente. Una pagina usa sempre il codice della sua versione.

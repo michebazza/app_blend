@@ -10,7 +10,7 @@
     if (!paying) { location.replace("https://blend.nologohub.com" + location.pathname + location.search + location.hash); return; }
   }
 
-  const APP_VERSION = "1.16.2";
+  const APP_VERSION = "1.17";
 
   // Ogni pagina usa il codice della sua versione (app-<versione>.js, vedi strumenti/pubblica.mjs). Questo stesso file si
   // chiama anche app.js per le pagine salvate sui telefoni prima della 1.16.2: se la pagina è di un'altra versione si butta
@@ -1919,6 +1919,7 @@
 
     $("ageRow").hidden = !cartHasAlcohol();
     updateSubmitLabel();
+    renderCash();                          // il totale è cambiato: cambiano i tagli possibili
   }
 
   let bumpQty = null;
@@ -2121,9 +2122,11 @@
     else if (!pay) {
       errors.push({ el: document.querySelector('input[name="payment"]'), msg: "Scegli come vuoi pagare." });
       document.querySelectorAll('input[name="payment"]').forEach(r => r.setAttribute("aria-invalid", "true"));
-    } else if (pay === "contanti" && !$("cashField").hidden && $("custCash").value.trim()) {
+    } else if (cashNeeded() && cashPick === null) {
+      fail($("cashPicks"), "Scegli con quale banconota paghi: serve al rider per portare il resto giusto.");
+    } else if (cashNeeded() && cashPick === "altro") {
       const cash = parseCash($("custCash").value);
-      if (cash == null) fail($("custCash"), "Scrivi l'importo della banconota solo in numeri, es. 50.");
+      if (cash == null) fail($("custCash"), "Scrivi con quanto paghi solo in numeri, es. 40.");
       else if (cash < t.total) fail($("custCash"), tr("La cifra con cui paghi deve coprire il totale ({x}).", { x: eur(t.total) }));
     }
 
@@ -2137,6 +2140,39 @@
   function parseCash(v) {
     const n = Number(String(v).replace(/[€\s]/g, "").replace(",", "."));
     return Number.isFinite(n) && n > 0 && n < 10000 ? round2(n) : null;
+  }
+
+  // Contanti alla consegna: si sceglie per forza con quale banconota si paga, così il rider parte con il resto giusto.
+  // Si propongono solo i tagli che coprono il totale. cashPick: null, "esatta", "altro" oppure il taglio (es. 50).
+  const BANKNOTES = [5, 10, 20, 50, 100];
+  let cashPick = null;
+  const cashNeeded = () => state.mode === "domicilio" && radioValue("payment") === "contanti";
+  const cashAmount = () => cashPick === "altro" ? parseCash($("custCash").value) : typeof cashPick === "number" ? cashPick : null;
+  function renderCash() {
+    if (!$("cashPicks")) return;
+    const need = cashNeeded(), total = getTotals().total;
+    $("cashField").hidden = !need;
+    if (!need) return;
+    const notes = BANKNOTES.filter(n => n >= total);
+    if (typeof cashPick === "number" && !notes.includes(cashPick)) cashPick = null;      // il totale è salito: si risceglie
+    const choices = [["esatta", "Cifra esatta"], ...notes.map(n => [n, "€ " + n]), ["altro", "Altra cifra"]];
+    const key = choices.map(c => c[0]).join();
+    if ($("cashPicks").dataset.key !== key) {
+      $("cashPicks").dataset.key = key;
+      $("cashPicks").replaceChildren(...choices.map(([id, label]) => h("button", {
+        type: "button", class: "ing-chip", dataset: { cash: String(id) },
+        onclick: () => {
+          cashPick = id;
+          markInvalid($("cashPicks"), false);
+          renderCash();
+          if (id === "altro") $("custCash").focus();
+        } }, label)));
+    }
+    $("cashPicks").querySelectorAll("[data-cash]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cash === String(cashPick))));
+    $("cashOther").hidden = cashPick !== "altro";
+    const cash = cashAmount(), ok = cash != null && cash >= total;
+    $("cashChange").hidden = !ok;
+    $("cashChange").textContent = ok ? (cash > total ? tr("Il rider ti porta {x} di resto.", { x: eur(cash - total) }) : tr("Nessun resto da portare.")) : "";
   }
 
   const ONLINE = "online";
@@ -2157,9 +2193,10 @@
     if (!m) return "-";
     if (m.id === ONLINE) return "online (Banca Sella)";
     let txt = m.label + (state.mode === "domicilio" ? " alla consegna" : state.mode === "tavolo" ? " al tavolo o in cassa" : " al ritiro");
-    if (m.id === "contanti" && !$("cashField").hidden) {
-      const cash = parseCash($("custCash").value);
-      if (cash != null && cash >= total) txt += ` (paga con ${eur(cash)}, resto ${eur(cash - total)})`;
+    if (cashNeeded()) {
+      const cash = cashAmount();
+      if (cashPick === "esatta") txt += " (cifra esatta, nessun resto)";
+      else if (cash != null && cash >= total) txt += ` (paga con ${eur(cash)}, resto ${eur(cash - total)})`;
     }
     return txt;
   }
@@ -2187,7 +2224,7 @@
     $("paymentHint").textContent = isOnline()
       ? tr("Paghi subito sulla pagina sicura di Banca Sella, poi invii l'ordine su WhatsApp. I dati della carta li vede solo la banca.")
       : tr(hints[state.mode]) + (CONFIG.onlinePayment.enabled ? "" : " " + tr("Non ti chiederemo mai i dati della carta."));
-    $("cashField").hidden = !(radioValue("payment") === "contanti" && state.mode === "domicilio");
+    renderCash();
     $("emailField").hidden = !isOnline();
     updateSubmitLabel();
   }
@@ -2551,6 +2588,7 @@
 
   function resetCheckoutForm() {
     $("checkoutForm").reset();
+    cashPick = null;
     allergyPicks.clear();
     document.querySelectorAll("#allergyPicks [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", "false"));
     updateTimeUI();
@@ -2563,6 +2601,7 @@
 
   function setupCheckout() {
     $("checkoutForm").addEventListener("submit", submitOrder);
+    $("custCash").addEventListener("input", renderCash);
     document.querySelectorAll('input[name="when"]').forEach(r => r.addEventListener("change", () => {
       updateTimeUI();
       if (r.value === "time" && r.checked) $("custTime").focus();
