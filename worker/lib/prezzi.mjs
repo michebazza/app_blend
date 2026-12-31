@@ -3,12 +3,11 @@
 import { FEES, POKE_SIZES, POKE_DATA, MENU_SECTIONS } from "./listino.mjs";
 import { has } from "./sicurezza.mjs";
 
-const round2 = (n) => Math.round(n * 100) / 100;
+export const round2 = (n) => Math.round(n * 100) / 100;
 const MAX_QTY = 50;
-const MAX_ITEMS = 60;
-const MAX_TOTAL_QTY = 100;     // pezzi in tutto per ordine
+export const MAX_TOTAL_QTY = 100;     // pezzi in tutto per ordine (lo stesso limite della pagina), quindi anche righe
 const MAX_TOTAL_EUR = 1500;    // oltre questa cifra l'ordine va fatto per telefono
-const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio", piccinino: "Al Piccinino" };
+export const MODES = { asporto: "Lo porto via", tavolo: "Lo mangio qui", domicilio: "A domicilio", piccinino: "Al Piccinino" };
 const CUTLERY = ["Posate", "Bacchette", "Nessuna"];
 const POKE_PRINT_ORDER = ["base", "veggy", "protein", "condimento", "salsa", "topping"];   // come nel messaggio WhatsApp
 
@@ -60,7 +59,7 @@ export function priceOrder(body) {
   if (!has(MODES, mode)) throw bad("Modalità d'ordine non valida.");
   const cart = body.cart;
   if (!Array.isArray(cart) || cart.length === 0) throw bad("Il carrello è vuoto.");
-  if (cart.length > MAX_ITEMS) throw bad("Troppi prodotti in un solo ordine.");
+  if (cart.length > MAX_TOTAL_QTY) throw bad("Troppi prodotti in un solo ordine.");
 
   const lines = [];
   let subtotal = 0;

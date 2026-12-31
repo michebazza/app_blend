@@ -5,7 +5,6 @@
 import { axerveConfig, paymentDetail } from "../lib/axerve.mjs";
 import { json, fromOwnSite, ORDER_CODE, checkReceipt } from "../lib/sicurezza.mjs";
 
-
 export default async function verificaPagamento(req) {
   if (req.method !== "GET") return json({ error: "Metodo non consentito." }, 405);
   if (!fromOwnSite(req)) return json({ error: "Richiesta non consentita." }, 403);

@@ -1,6 +1,6 @@
 # Intestazioni di sicurezza delle pagine del sito (Cloudflare le applica a tutti i file di public/)
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ByQA6X5C3olYtJZelSx2qov24NFURVU9PhdqGiI9HGc=' 'sha256-ZzVBqDxDyogda+Irfqv1pBfFvTkHAnRJYrseonG2Pa0='; style-src 'self' 'sha256-14gt4o9DC3MXTMk8fWwv4z+N1bLtxUq+nvTh+NhmgoQ='; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types blend
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ebxR72w2akfGhrbuLt0XZ8itDnK1kBnVmiJ6Pasw+nA=' 'sha256-WnhM+Sl16YSq7M5j7E0hTsW8Uyvgk+Roqf2ohomnexI='; style-src 'self' 'sha256-ec2ddsi9UdYoQgnaays/nWW9OyIqsAMe+hQW7USuTYs='; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types blend
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
@@ -26,6 +26,14 @@
   Cache-Control: public, max-age=31536000, immutable
 /gestione-*
   Cache-Control: public, max-age=31536000, immutable
+/lingue/en-*
+  Cache-Control: public, max-age=31536000, immutable
+/lingue/fr-*
+  Cache-Control: public, max-age=31536000, immutable
+/lingue/de-*
+  Cache-Control: public, max-age=31536000, immutable
+/lingue/es-*
+  Cache-Control: public, max-age=31536000, immutable
 
 # Pagina: il telefono usa subito la copia che ha già e intanto scarica quella nuova (serve all'iPhone, che all'avvio a
 # freddo spesso non passa dal service worker). Ogni pagina chiama il codice della sua versione, quindi non si mescolano.
@@ -33,5 +41,13 @@
   Cache-Control: max-age=0, stale-while-revalidate=2592000
 /index.html
   Cache-Control: max-age=0, stale-while-revalidate=2592000
-/lingue/*
-  Cache-Control: max-age=0, stale-while-revalidate=2592000
+
+# Logo e icone: per un giorno non si richiedono nemmeno, poi copia subito e aggiornamento in sottofondo
+/logo-tile.webp
+  Cache-Control: max-age=86400, stale-while-revalidate=2592000
+/icon-192.png
+  Cache-Control: max-age=86400, stale-while-revalidate=2592000
+/icon-512.png
+  Cache-Control: max-age=86400, stale-while-revalidate=2592000
+/apple-touch-icon.png
+  Cache-Control: max-age=86400, stale-while-revalidate=2592000

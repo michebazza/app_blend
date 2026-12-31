@@ -6,11 +6,12 @@ export const ENV = {};
 const ENV_KEYS = ["AXERVE_SHOP_LOGIN", "AXERVE_API_KEY", "AXERVE_ENV", "BLEND_SIGNING_KEY", "BLEND_GESTIONE_PIN", "SITE_URL"];
 export function useEnv(env) {
   for (const k of ENV_KEYS) ENV[k] = typeof env[k] === "string" ? env[k] : "";
-  ENV.KV = env.BLEND_KV || null;
-  ENV.DB = env.BLEND_DB || null;           // statistiche anonime (facoltativo)
+  ENV.KV = env.BLEND_KV && typeof env.BLEND_KV.get === "function" ? env.BLEND_KV : null;     // scontrini, copia degli esauriti
+  ENV.DB = env.BLEND_DB && typeof env.BLEND_DB.prepare === "function" ? env.BLEND_DB : null;  // esauriti e statistiche anonime
+  ENV.LIMITS = env;                                                                           // limitatori di richieste (RL_…)
 }
 
-// Intestazioni su ogni risposta del server
+// ---------- Risposte ----------
 const HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -21,9 +22,45 @@ const HEADERS = {
 };
 export const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: HEADERS });
 
+// Pagine piccole fatte dal server (scontrino e suoi avvisi): le legge il personale del locale
+export const PAGE_HEADERS = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+  "Referrer-Policy": "no-referrer",
+  "X-Robots-Tag": "noindex, nofollow"
+};
+export const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const notice = (title, lines, status) => new Response(
+  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>` +
+  `<body style="font-family:system-ui,sans-serif;max-width:30rem;margin:3rem auto;padding:0 1.2rem;line-height:1.5;color:#1f2421">` +
+  `<h1 style="font-size:1.3rem">${esc(title)}</h1>${lines.map(t => `<p>${esc(t)}</p>`).join("")}</body></html>`,
+  { status, headers: PAGE_HEADERS });
+
 // Proprietà "vera" di un oggetto: esclude i nomi nascosti come constructor, toString, __proto__
 export const has = (obj, key) => typeof key === "string" && Object.prototype.hasOwnProperty.call(obj, key);
 
+// ---------- Limiti di richieste ----------
+// Chi chiama: l'indirizzo IP. Con IPv6 un solo collegamento ha miliardi di indirizzi e potrebbe cambiarlo a ogni
+// tentativo: si conta la rete (le prime 4 parti), che è una per collegamento.
+export function clientKey(req) {
+  const ip = req.headers.get("cf-connecting-ip") || "sconosciuto";
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [head, tail] = ip.toLowerCase().split("::");
+  const a = head ? head.split(":") : [];
+  if (tail !== undefined) { const b = tail ? tail.split(":") : []; while (a.length + b.length < 8) a.push("0"); a.push(...b); }
+  return a.slice(0, 4).map(x => x.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+// true se la richiesta rientra nel limite (i numeri sono in wrangler.jsonc)
+export async function underLimit(name, key) {
+  const l = ENV.LIMITS && ENV.LIMITS[name];
+  if (!l || typeof l.limit !== "function") { console.warn("Limitatore " + name + " non collegato: controllare wrangler.jsonc"); return true; }
+  return (await l.limit({ key })).success;
+}
+export const TOO_MANY = "Troppe richieste in poco tempo: aspetta un minuto e riprova.";
+
+// ---------- Richieste ----------
 // Indirizzo del sito per il ritorno dalla banca. Su Cloudflare l'indirizzo della richiesta è sempre
 // uno di quelli assegnati al sito (Cloudflare non instrada altri nomi), quindi è affidabile.
 // SITE_URL, se impostata, ha la precedenza (es. dominio proprio).
@@ -52,6 +89,24 @@ export function fromOwnSite(req) {
   return origin === own || (fixed && origin === fixed);
 }
 
+// Controlli uguali per tutte le richieste POST: metodo, provenienza, formato, dimensione.
+// Restituisce { body } oppure { fail: risposta già pronta }.
+export async function readBody(req, max) {
+  const fail = (error, status) => ({ fail: json({ error }, status) });
+  if (req.method !== "POST") return fail("Metodo non consentito.", 405);
+  if (!fromOwnSite(req)) return fail("Richiesta non consentita.", 403);
+  if (!(req.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) return fail("Formato non valido.", 415);
+  if (Number(req.headers.get("content-length") || 0) > max) return fail("Richiesta troppo grande.", 413);
+  try {
+    const text = await req.text();
+    if (text.length > max) return fail("Richiesta troppo grande.", 413);
+    const body = JSON.parse(text);
+    if (body && typeof body === "object" && !Array.isArray(body)) return { body };
+  } catch { /* non è JSON */ }
+  return fail("Richiesta non valida.", 400);
+}
+
+// ---------- Codici e firme ----------
 // Numero casuale sicuro da 0 a n-1 (senza sbilanciamenti)
 function randomIndex(n) {
   const limit = Math.floor(256 / n) * n;
@@ -102,16 +157,20 @@ export async function checkReceipt(code, cents, token) {
   return sameBytes(expected, given);
 }
 
-// Testo del cliente: niente caratteri di controllo, invisibili o che invertono la lettura
-export function cleanText(s, max) {
-  return String(s || "")
+// ---------- Testo del cliente ----------
+// Niente caratteri di controllo, invisibili o che invertono la lettura; spazi compattati; lunghezza massima
+export function plainText(s, max) {
+  return String(typeof s === "string" ? s : "")
     .normalize("NFC")
-    .replace(/[\u0000-\u001F\u007F-\u009F­​-‏‪-‮⁠-⁩﻿]/g, "")
-    .replace(/[<>"'`&\\]/g, "")   // il nome arriva anche nel pannello della banca: niente caratteri da codice
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, " ")
+    .replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, max);
+    .slice(0, max)
+    .replace(/\p{Cs}/gu, "");      // mezza emoji rimasta dal taglio
 }
+// Per la banca: il nome arriva anche nel suo pannello, quindi niente caratteri da codice
+export const bankText = (s, max) => plainText(String(s ?? "").replace(/[<>"'`&\\]/g, ""), max);
 
 // Controllata solo dopo aver verificato che sia lunga al massimo 50 caratteri
 export const EMAIL = /^[a-z0-9._%+-]{1,40}@[a-z0-9-]{1,40}(\.[a-z0-9-]{1,40}){0,3}\.[a-z]{2,10}$/i;

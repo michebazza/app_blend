@@ -5,18 +5,11 @@ import { priceOrder } from "../lib/prezzi.mjs";
 import { cartIds, CATALOG_IDS } from "../lib/catalogo.mjs";
 import { readSoldOut } from "../lib/esauriti.mjs";
 import { axerveConfig, createPayment } from "../lib/axerve.mjs";
-import { json, siteUrl, fromOwnSite, newOrderCode, signReceipt, cleanText, EMAIL } from "../lib/sicurezza.mjs";
-
-
-const MAX_BODY = 20000;
+import { json, readBody, siteUrl, newOrderCode, signReceipt, bankText, EMAIL } from "../lib/sicurezza.mjs";
 
 export default async function creaPagamento(req) {
-  if (req.method !== "POST") return json({ error: "Metodo non consentito." }, 405);
-  if (!fromOwnSite(req)) return json({ error: "Richiesta non consentita." }, 403);
-  if (!(req.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
-    return json({ error: "Formato non valido." }, 415);
-  }
-  if (Number(req.headers.get("content-length") || 0) > MAX_BODY) return json({ error: "Richiesta troppo grande." }, 413);
+  const { body, fail } = await readBody(req, 48000);
+  if (fail) return fail;
 
   const cfg = axerveConfig();
   const baseUrl = siteUrl(req);
@@ -25,17 +18,7 @@ export default async function creaPagamento(req) {
     return json({ error: "Il pagamento online non è ancora attivo: scegli un altro metodo." }, 503);
   }
 
-  let body;
-  try {
-    const text = await req.text();
-    if (text.length > MAX_BODY) throw new Error("troppo grande");
-    body = JSON.parse(text);
-    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("forma");
-  } catch {
-    return json({ error: "Richiesta non valida." }, 400);
-  }
-
-  const buyerName = cleanText(body.name, 50);
+  const buyerName = bankText(body.name, 50);
   const buyerEmail = String(body.email || "").trim();
   if (buyerName.length < 2) return json({ error: "Manca il nome." }, 400);
   if (buyerEmail.length > 50 || !EMAIL.test(buyerEmail)) return json({ error: "Email non valida (massimo 50 caratteri)." }, 400);

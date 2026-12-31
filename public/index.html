@@ -1,539 +1,353 @@
 <!DOCTYPE html>
-<html lang="it" data-v="1.17">
+<html lang="it" data-v="1.18">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>BLEND Marina di Pisa – Ordina Online</title>
-  <meta name="description" content="Ordina online da BLEND Marina di Pisa: poké, burger, brunch e caffetteria. L'ordine si invia su WhatsApp.">
-  <!-- Anteprima quando il link si condivide (WhatsApp, Instagram, Facebook…).
-       Se il sito cambia indirizzo, aggiornare i due indirizzi qui sotto. -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="BLEND Marina di Pisa">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="BLEND Marina di Pisa – Ordina online">
-  <meta property="og:description" content="Poké, brunch e caffetteria: crea il tuo Blend e ordina in un minuto. Ritiro, tavolo o consegna.">
-  <meta property="og:url" content="https://blend.nologohub.com/">
-  <link rel="canonical" href="https://blend.nologohub.com/">
-  <meta property="og:image" content="https://blend.nologohub.com/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BLEND Marina di Pisa, ordina online">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#255946">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="BLEND">
-  <!-- iPhone: immagine mostrata subito al tocco dell'icona, uguale all'inizio della pagina di caricamento -->
-  <link rel="apple-touch-startup-image" href="avvio/avvio-320x568@2.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-375x667@2.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-414x736@3.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-375x812@3.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-414x896@2.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-414x896@3.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-390x844@3.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-428x926@3.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-393x852@3.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-430x932@3.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-402x874@3.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-440x956@3.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="avvio/avvio-420x912@3.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <!-- Schermata di benvenuto: il suo stile sta qui, così appare subito, prima di tutto il resto -->
-  <style>
-html{background:#faf8f5;color-scheme:light;-webkit-text-size-adjust:100%}
-body{margin:0}
-.splash,.splash *{box-sizing:border-box;margin:0;padding:0}
-.splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
-background:radial-gradient(120% 80% at 50% 0%,#f3f8f5 0%,#faf8f5 60%),#faf8f5;
-font-family:ui-rounded,"SF Pro Rounded","Nunito","Quicksand","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antialiased;animation:sp-out .5s ease 12s forwards}
-.splash{padding:24px}
-.no-splash .splash{display:none}
-.splash.is-leaving{animation:sp-leave .45s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
-.splash-inner{position:relative;max-width:320px}
-.splash-ring-wrap{position:relative;width:172px;height:172px;margin:0 auto!important}
-.splash-below{position:absolute;left:50%;top:100%;width:min(320px,calc(100vw - 48px));transform:translateX(-50%);padding-top:26px!important}
-.splash-ring{position:absolute;inset:0;transform:rotate(-90deg);animation:sp-fade .5s ease both}
-.ring-track{fill:none;stroke:#cfe0d8;stroke-width:4;opacity:.7}
-.ring-fill{fill:none;stroke:#255946;stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:97}
-.splash-disc{position:absolute;inset:14px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(37,89,70,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.splash-logo{max-width:116px;max-height:84px;width:auto;height:auto;object-fit:contain}
-.splash-logo-fallback{display:none;font-size:1.6rem;font-weight:700;letter-spacing:.08em;color:#255946}
-.splash.logo-missing .splash-logo{display:none}
-.splash.logo-missing .splash-logo-fallback{display:block}
-.splash-title{font-size:1.45rem;font-weight:600;color:#1a4032;letter-spacing:.01em;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .15s both}
-.splash-text{margin-top:6px;font-size:1rem;color:#646b66;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .3s both}
-.splash-loading{margin-top:18px;font-size:.82rem;color:#646b66;letter-spacing:.08em;font-variant-numeric:tabular-nums;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .4s both}
-@keyframes sp-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@keyframes sp-fade{from{opacity:0}to{opacity:1}}
-@keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes sp-leave{from{opacity:1}to{opacity:0;visibility:hidden;transform:scale(1.02)}}
-@keyframes sp-out{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.splash-ring,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}
-  </style>
-  <script>
-try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}
-// Rete di sicurezza: se il codice del sito non parte, prima si ripara la copia salvata sul telefono (una volta),
-// poi si mostra un avviso con il pulsante per riprovare e quello per ordinare su WhatsApp.
-(function () {
-  var KEY = "blend-riparazione";
-  function avviso() { var b = document.getElementById("guasto"); if (b && !window.blendPronto) b.hidden = false; }
-  window.blendGuasto = function () {
-    if (window.blendPronto) return;
-    try {
-      if (Date.now() - (Number(sessionStorage.getItem(KEY)) || 0) < 60000) return avviso();
-      sessionStorage.setItem(KEY, String(Date.now()));
-    } catch (e) { return avviso(); }
-    var via = window.caches ? caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n); })); }) : Promise.resolve();
-    via.catch(function () {}).then(function () { return fetch("./", { cache: "reload" }); }).then(function (r) { if (r.ok) location.reload(); else avviso(); }).catch(avviso);
-  };
-  addEventListener("error", function (e) {                  // il file del codice non si è scaricato
-    var t = e.target; if (t && t.tagName === "SCRIPT" && /\/app[-.\d]*\.js/.test(t.src || "")) window.blendGuasto();
-  }, true);
-  setTimeout(avviso, 20000);                                // rete lentissima: intanto si può ordinare su WhatsApp
-})();
-// Lingua: quella scelta a mano, altrimenti la prima del telefono tra quelle disponibili, altrimenti inglese.
-// I testi della lingua si chiedono subito, insieme al resto, così il menu non aspetta.
-(function () {
-  var L = {
-    it: null,
-    en: ["Thank you for choosing us", "We promise the fastest service we can."],
-    fr: ["Merci de nous avoir choisis", "Nous promettons le service le plus efficace possible."],
-    de: ["Danke, dass du uns gewählt hast", "Wir versprechen dir den bestmöglichen Service."],
-    es: ["Gracias por elegirnos", "Prometemos el servicio más eficiente posible."]
-  }, code = "", i, c, list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "it"];
-  try { c = localStorage.getItem("blend-lingua"); if (c && L.hasOwnProperty(c)) code = c; } catch (e) { /* niente */ }
-  for (i = 0; !code && i < list.length; i++) { c = String(list[i]).slice(0, 2).toLowerCase(); if (L.hasOwnProperty(c)) code = c; }
-  code = code || "en";
-  window.blendLingua = { code: code, splash: L[code] };
-  if (code === "it" || !window.fetch) return;
-  document.documentElement.lang = code;
-  window.blendLingua.testi = fetch("lingue/" + code + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-})();
-  </script>
-  <link rel="preload" href="styles-1.17.css" as="style">
-  <script src="app-1.17.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BLEND Marina di Pisa – Ordina Online</title>
+<meta name="description" content="Ordina online da BLEND Marina di Pisa: poké, burger, brunch e caffetteria. L'ordine si invia su WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLEND Marina di Pisa">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="BLEND Marina di Pisa – Ordina online">
+<meta property="og:description" content="Poké, brunch e caffetteria: crea il tuo Blend e ordina in un minuto. Ritiro, tavolo o consegna.">
+<meta property="og:url" content="https://blend.nologohub.com/">
+<link rel="canonical" href="https://blend.nologohub.com/">
+<meta property="og:image" content="https://blend.nologohub.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BLEND Marina di Pisa, ordina online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#255946">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BLEND">
+<link rel="apple-touch-startup-image" href="avvio/avvio-320x568@2.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-375x667@2.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-414x736@3.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-375x812@3.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-414x896@2.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-414x896@3.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-390x844@3.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-428x926@3.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-393x852@3.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-430x932@3.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-402x874@3.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-440x956@3.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="avvio/avvio-420x912@3.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<style>html{background:#faf8f5;color-scheme:light;-webkit-text-size-adjust:100%}body{margin:0}.splash,.splash *{box-sizing:border-box;margin:0;padding:0}.splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#f3f8f5,#faf8f5 60%),#faf8f5;font-family:ui-rounded,SF Pro Rounded,Nunito,Quicksand,Varela Round,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antialiased;animation:sp-out .5s ease 12s forwards}.splash{padding:24px}.no-splash .splash{display:none}.splash.is-leaving{animation:sp-leave .45s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}.splash-inner{position:relative;max-width:320px}.splash-ring-wrap{position:relative;width:172px;height:172px;margin:0 auto!important}.splash-below{position:absolute;left:50%;top:100%;width:min(320px,calc(100vw - 48px));transform:translate(-50%);padding-top:26px!important}.splash-ring{position:absolute;top:0;right:0;bottom:0;left:0;transform:rotate(-90deg);animation:sp-fade .5s ease both}.ring-track{fill:none;stroke:#cfe0d8;stroke-width:4;opacity:.7}.ring-fill{fill:none;stroke:#255946;stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:97}.splash-disc{position:absolute;top:14px;right:14px;bottom:14px;left:14px;border-radius:50%;background:#fff;box-shadow:0 8px 30px #2559461f;display:flex;align-items:center;justify-content:center;overflow:hidden}.splash-logo{max-width:116px;max-height:84px;width:auto;height:auto;object-fit:contain}.splash-logo-fallback{display:none;font-size:1.6rem;font-weight:700;letter-spacing:.08em;color:#255946}.splash.logo-missing .splash-logo{display:none}.splash.logo-missing .splash-logo-fallback{display:block}.splash-title{font-size:1.45rem;font-weight:600;color:#1a4032;letter-spacing:.01em;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .15s both}.splash-text{margin-top:6px;font-size:1rem;color:#646b66;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .3s both}.splash-loading{margin-top:18px;font-size:.82rem;color:#646b66;letter-spacing:.08em;font-variant-numeric:tabular-nums;animation:sp-up .5s cubic-bezier(.22,1,.36,1) .4s both}@keyframes sp-pop{0%{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@keyframes sp-fade{0%{opacity:0}to{opacity:1}}@keyframes sp-up{0%{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-leave{0%{opacity:1}to{opacity:0;visibility:hidden;transform:scale(1.02)}}@keyframes sp-out{to{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){.splash-ring,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}</style>
+<script>try{sessionStorage.getItem("blend-splash-visto")&&document.documentElement.classList.add("no-splash")}catch(o){}(function(){var o="blend-riparazione";function e(){var t=document.getElementById("guasto");t&&!window.blendPronto&&(t.hidden=!1)}window.blendGuasto=function(){if(!window.blendPronto){try{if(Date.now()-(Number(sessionStorage.getItem(o))||0)<6e4)return e();sessionStorage.setItem(o,String(Date.now()))}catch(n){return e()}var t=window.caches?caches.keys().then(function(n){return Promise.all(n.map(function(i){return caches.delete(i)}))}):Promise.resolve();t.catch(function(){}).then(function(){return fetch("./",{cache:"reload"})}).then(function(n){n.ok?location.reload():e()}).catch(e)}},addEventListener("error",function(t){var n=t.target;/\/app[-.\d]*\.js/.test(n&&n.src||t.filename||"")&&window.blendGuasto()},!0),setTimeout(e,2e4)})(),(function(){var o={it:null,en:["Thank you for choosing us","We promise the fastest service we can."],fr:["Merci de nous avoir choisis","Nous promettons le service le plus efficace possible."],de:["Danke, dass du uns gewählt hast","Wir versprechen dir den bestmöglichen Service."],es:["Gracias por elegirnos","Prometemos el servicio más eficiente posible."]},e="",t,n,i=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"it"];try{n=localStorage.getItem("blend-lingua"),n&&o.hasOwnProperty(n)&&(e=n)}catch(a){}for(t=0;!e&&t<i.length;t++)n=String(i[t]).slice(0,2).toLowerCase(),o.hasOwnProperty(n)&&(e=n);e=e||"en",window.blendLingua={code:e,splash:o[e]},!(e==="it"||!window.fetch)&&(document.documentElement.lang=e,window.blendLingua.testi=fetch("lingue/"+e+"-1.18.json").then(function(a){return a.ok?a.json():null}).catch(function(){return null}))})();</script>
+<link rel="preload" href="styles-1.18.css" as="style">
+<script src="app-1.18.js" defer></script>
 </head>
 <body>
-
-  <!-- SCHERMATA DI BENVENUTO: il logo è dentro la pagina, così si vede subito senza scaricare altro -->
-  <div class="splash" id="splash" aria-hidden="true">
-    <div class="splash-inner">
-      <div class="splash-ring-wrap">
-        <svg class="splash-ring" viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="ring-track" cx="60" cy="60" r="54"></circle>
-          <circle class="ring-fill" cx="60" cy="60" r="54" pathLength="100"></circle>
-        </svg>
-        <div class="splash-disc">
-          <img class="splash-logo" src="data:image/webp;base64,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" alt="" width="63" height="84" fetchpriority="high">
-          <span class="splash-logo-fallback">BLEND</span>
-        </div>
-      </div>
-      <div class="splash-below">
-        <p class="splash-title">Grazie per averci scelto</p>
-        <p class="splash-text">Promettiamo il servizio più efficiente possibile.</p>
-        <p class="splash-loading"><span class="splash-pct" id="splashPct">2</span>%</p>
-      </div>
-    </div>
-  </div>
-  <script>
-(function () {
-  // Anello di caricamento VERO: avanza quando arrivano davvero pagina, stile, codice, logo e avvio del menu.
-  var d = document, s = d.getElementById("splash"), lingua = window.blendLingua;
-  if (s && lingua && lingua.splash) {
-    s.querySelector(".splash-title").textContent = lingua.splash[0];
-    s.querySelector(".splash-text").textContent = lingua.splash[1];
-  }
-  if (!s || d.documentElement.classList.contains("no-splash")) return;
-  s.style.animation = "none";
-  var fill = s.querySelector(".ring-fill"), pct = d.getElementById("splashPct"), logo = s.querySelector(".splash-logo");
-  var W = { pagina: 10, stile: 20, codice: 45, logo: 10, avvio: 15 }, ok = {}, target = 0, shown = 2;
-  var t0 = performance.now(), last = t0, ended = false, MIN = 1000, MAX = 12000;
-  function mark(k) { if (ok[k]) return; ok[k] = 1; target = 0; for (var x in W) if (ok[x]) target += W[x]; }
-  mark("pagina");
-  try {
-    new PerformanceObserver(function (list) {
-      list.getEntries().forEach(function (e) {
-        var n = e.name.split("?")[0];
-        if (/\/styles[-.\d]*\.css$/.test(n)) mark("stile");
-        else if (/\/app[-.\d]*\.js$/.test(n)) mark("codice");
-      });
-    }).observe({ type: "resource", buffered: true });
-  } catch (e) { /* browser senza questa funzione: bastano gli eventi qui sotto */ }
-  function logoDone() { if (logo && logo.naturalWidth === 0) s.classList.add("logo-missing"); mark("logo"); }
-  if (!logo || logo.complete) logoDone(); else { logo.addEventListener("load", logoDone); logo.addEventListener("error", logoDone); }
-  d.addEventListener("DOMContentLoaded", function () { mark("stile"); mark("codice"); });
-  addEventListener("load", function () { mark("stile"); mark("codice"); mark("logo"); });
-  window.blendSplashReady = function () { mark("avvio"); };
-  function leave(complete) {
-    if (ended) return;
-    ended = true;
-    if (complete) { fill.style.strokeDashoffset = "0"; pct.textContent = "100"; }
-    try { sessionStorage.setItem("blend-splash-visto", "1"); } catch (e) { /* niente */ }
-    s.classList.add("is-leaving");
-    setTimeout(function () { s.remove(); d.dispatchEvent(new Event("blend:splash-finita")); }, 460);
-  }
-  function frame(now) {
-    if (ended) return;
-    var dt = Math.min(64, now - last); last = now;
-    // Sale svelto fino al valore vero; tra un traguardo e l'altro avanza piano, senza superare il prossimo
-    var behind = shown < target, goal = behind ? target : Math.min(target >= 100 ? 100 : 99, target + 7);
-    shown += (goal - shown) * (1 - Math.exp(-dt / (behind ? 140 : 1600)));
-    if (target >= 100 && shown > 99.3) shown = 100;
-    fill.style.strokeDashoffset = String(100 - shown);
-    pct.textContent = Math.floor(shown);
-    if (shown >= 100 && now - t0 >= MIN) return leave(true);
-    if (now - t0 > MAX) return leave(false);
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  s.addEventListener("click", function () { leave(false); }); // un tocco la salta
-})();
-  </script>
-  <!-- Il resto della grafica arriva dopo: intanto la schermata di benvenuto è già visibile -->
-  <link rel="stylesheet" href="styles-1.17.css">
-
-  <a class="skip-link" href="#main">Vai al menu</a>
-
-  <div class="sticky-top" id="stickyTop">
-    <header class="site-header">
-      <div class="logo-wrap">
-        <img id="logoImg" class="logo-img" src="logo-tile.png" alt="BLEND Marina di Pisa" width="160" height="62">
-        <div class="logo-strip" id="logoStrip" aria-hidden="true"></div>
-        <div id="logoFallback" class="logo-fallback" hidden>BLEND</div>
-        <div class="logo-line">
-          <p class="logo-sub">Ordina online · invio su WhatsApp</p>
-          <!-- Lingua: automatica in base al telefono, qui si può cambiare a mano -->
-          <label class="lang-pick"><span aria-hidden="true">🌐 <b id="langCode">IT</b></span><select id="langSelect" aria-label="Lingua del sito"></select></label>
-        </div>
-      </div>
-      <button type="button" class="install-btn" id="installAppBtn">📲 Installa l'app</button>
-    </header>
-    <nav class="cat-nav" id="catNav" aria-label="Sezioni del menu"></nav>
-  </div>
-
-  <div class="closed-banner" id="closedBanner" role="status" hidden></div>
-
-  <main id="main">
-
-    <!-- RIORDINA L'ULTIMO ORDINE (compare solo se c'è) -->
-    <div id="reorderBox" hidden></div>
-
-    <!-- CREA IL TUO BLEND -->
-    <section id="sec-crea-blend" class="menu-section" aria-labelledby="t-crea">
-      <div class="sec-head reveal">
-        <h2 class="sec-title" id="t-crea"><span class="sec-icon" aria-hidden="true">🥗</span>Crea il tuo Blend</h2>
-        <p class="sec-sub">Componi la tua poké in tre passaggi</p>
-      </div>
-
-      <div class="builder-card">
-        <div class="step reveal" data-step="1">
-          <div class="step-head"><span class="step-num">1</span><h3 class="step-title" id="lbl-mode">Come la vuoi?</h3></div>
-          <div class="pill-row" role="group" aria-labelledby="lbl-mode" id="builderModes"></div>
-          <p class="mode-hint" id="builderModeHint" hidden></p>
-        </div>
-
-        <div class="step reveal" data-step="2">
-          <div class="step-head"><span class="step-num">2</span><h3 class="step-title" id="lbl-size">Misura e posate</h3></div>
-          <div class="size-grid" id="sizeGrid" role="group" aria-labelledby="lbl-size"></div>
-          <div class="pill-row cutlery-row" role="group" aria-label="Posate">
-            <button type="button" class="opt-pill" data-cutlery="Posate" aria-pressed="true"><span class="mode-icon" aria-hidden="true">🍴</span>Posate</button>
-            <button type="button" class="opt-pill" data-cutlery="Bacchette" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🥢</span>Bacchette</button>
-            <button type="button" class="opt-pill" data-cutlery="Nessuna" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🚫</span>Niente, grazie</button>
-          </div>
-        </div>
-
-        <div class="step reveal" data-step="3">
-          <div class="step-head"><span class="step-num" id="step3Num">3</span><h3 class="step-title">Scegli gli ingredienti</h3></div>
-          <p class="step-intro" id="builderIntro"></p>
-          <div class="bowl-sentinel" id="bowlSentinel" aria-hidden="true"></div>
-          <div class="bowl-row" id="bowlRow">
-            <!-- La ciotola si riempie con gli ingredienti scelti (solo decorativa) -->
-            <svg class="poke-bowl" id="pokeBowl" viewBox="0 0 120 92" aria-hidden="true" focusable="false">
-              <defs><clipPath id="bowlBaseClip"><path d="M11 45 C17 28 40 19 60 19 C80 19 103 28 109 45 A49 11.5 0 0 1 11 45 Z"></path></clipPath></defs>
-              <!-- La ciotola cambia grandezza con la misura scelta (Piccolo, Medio, Grande) -->
-              <g class="bowl-scale">
-              <ellipse class="bowl-shadow" cx="60" cy="87" rx="40" ry="3.5"></ellipse>
-              <ellipse class="bowl-inner" cx="60" cy="44" rx="50" ry="12"></ellipse>
-              <!-- Ogni base è una "collinetta" a sé che sale dal basso; con più basi ognuna occupa la sua parte -->
-              <g class="bowl-base" id="bowlBase"></g>
-              <!-- Ombra sul davanti e riflesso in cima: danno volume al riso -->
-              <g class="bowl-gloss" id="bowlGloss">
-                <path class="bowl-base-shade" d="M14 47 C26 53 44 56.5 60 56.5 C76 56.5 94 53 106 47 L104 43 C93 48.5 76 51 60 51 C44 51 27 48.5 16 43 Z"></path>
-                <path class="bowl-base-shine" d="M34 25.5 C44 21 52 20.5 58 20.5"></path>
-              </g>
-              <g id="bowlPieces"><g id="bowlVeg"></g><g id="bowlProt"></g></g>
-              <g id="bowlSauce"></g>
-              <g id="bowlTopping"></g>
-              <path class="bowl-body" d="M10 44 A50 12 0 0 0 110 44 C108 68 88 84 60 84 C32 84 12 68 10 44 Z"></path>
-              <path class="bowl-shine" d="M22 56 C27 67 36 74 46 78"></path>
-              </g>
-            </svg>
-            <div class="bowl-live" aria-hidden="true"><span>La tua poké</span><strong id="bowlLivePrice">€ 12,00</strong><span class="bowl-live-sub" id="bowlLiveSub"></span></div>
-          </div>
-          <p class="builder-allergens">⚠️ Gli ingredienti della poké comprendono tutti i 14 allergeni principali: se hai allergie indicale nel carrello.</p>
-          <div id="ingredientsContainer"></div>
-        </div>
-
-        <p class="form-error" id="pokeError" role="alert" hidden></p>
-
-        <div class="builder-footer">
-          <div class="poke-total-box">
-            <span>Prezzo della tua poké</span>
-            <strong id="pokeLivePrice" aria-live="polite">€ 12,00</strong>
-            <span class="price-note" id="pokePriceNote" hidden></span>
-          </div>
-          <button type="button" class="btn-primary" id="addPokeBtn">+ Aggiungi al carrello</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENU (generato da app.js) -->
-    <div id="menuContainer"></div>
-
-    <!-- ALLERGENI -->
-    <section id="sec-allergeni" class="menu-section" aria-labelledby="t-allergeni">
-      <div class="sec-head reveal">
-        <h2 class="sec-title" id="t-allergeni"><span class="sec-icon" aria-hidden="true">⚠️</span>Allergeni</h2>
-      </div>
-      <div class="info-card reveal" id="allergenInfo"></div>
-    </section>
-
-    <!-- DOVE SIAMO -->
-    <section id="sec-contatti" class="menu-section" aria-labelledby="t-contatti">
-      <div class="sec-head reveal">
-        <h2 class="sec-title" id="t-contatti"><span class="sec-icon" aria-hidden="true">📍</span>Dove siamo</h2>
-      </div>
-      <div class="info-card reveal" id="contactInfo"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer reveal" id="siteFooter"></footer>
-
-  <!-- BARRA CARRELLO -->
-  <button type="button" class="cart-bar" id="cartBar" hidden>
-    <span class="cart-bar-left">
-      <span class="cart-bag" aria-hidden="true">🛍️<span class="cart-count" id="cartCount">0</span></span>
-      <span>Vedi carrello e ordina</span>
-    </span>
-    <span class="cart-bar-total"><span id="cartBarTotal">€ 0,00</span><span class="cart-chev" aria-hidden="true">›</span></span>
-  </button>
-
-  <!-- FINESTRA: CARRELLO E CHECKOUT -->
-  <dialog class="sheet" id="cartDialog" aria-labelledby="cartTitle">
-    <div class="sheet-inner">
-      <div class="modal-head">
-        <h3 id="cartTitle">Il tuo ordine</h3>
-        <button type="button" class="close-btn" data-close aria-label="Chiudi il carrello">×</button>
-      </div>
-
-      <div class="form-block">
-        <h4 class="block-title">🛒 Prodotti</h4>
-        <div id="cartItemsList"></div>
-      </div>
-
-      <form id="checkoutForm" class="checkout-form" novalidate>
-        <div class="form-block">
-          <h4 class="block-title" id="lbl-cart-mode">📦 Modalità</h4>
-          <div class="mode-switch" role="group" aria-labelledby="lbl-cart-mode" id="cartModes"></div>
-        </div>
-
-        <div class="form-block">
-          <h4 class="block-title">👤 I tuoi dati</h4>
-          <div class="field">
-            <label for="custName">Nome e cognome *</label>
-            <input type="text" id="custName" autocomplete="name" maxlength="60" placeholder="Es. Marco Rossi">
-          </div>
-          <div class="field" id="tableField" hidden>
-            <label for="custTable" id="custTableLabel">N° tavolo (facoltativo)</label>
-            <input type="text" id="custTable" inputmode="numeric" maxlength="10" placeholder="Es. 4">
-          </div>
-          <div id="deliveryFields" hidden>
-            <div class="field" id="zoneField" hidden>
-              <label for="custZone">Zona di consegna *</label>
-              <select id="custZone"></select>
-            </div>
-            <div class="field">
-              <label for="custAddress">Indirizzo di consegna *</label>
-              <input type="text" id="custAddress" autocomplete="street-address" maxlength="120" placeholder="Via e numero civico">
-            </div>
-            <div class="field">
-              <label for="custBell">Citofono, scala, piano (facoltativo)</label>
-              <input type="text" id="custBell" maxlength="60">
-            </div>
-            <p class="field-hint" id="minOrderHint" hidden></p>
-          </div>
-        </div>
-
-        <fieldset class="form-block">
-          <legend class="block-title">🕒 Orario</legend>
-          <label class="radio-row"><input type="radio" name="when" value="asap" checked> Prima possibile</label>
-          <label class="radio-row"><input type="radio" name="when" value="time"> Scelgo un orario</label>
-          <input type="time" id="custTime" step="900" aria-label="Orario richiesto" hidden>
-          <p class="field-hint" id="hoursHint" hidden></p>
-        </fieldset>
-
-        <fieldset class="form-block" id="paymentBlock">
-          <legend class="block-title">💳 Pagamento *</legend>
-          <p class="field-hint pay-hint" id="paymentHint"></p>
-          <div id="paymentOptions"></div>
-          <div class="field" id="emailField" hidden>
-            <label for="custEmail">Email per la ricevuta del pagamento *</label>
-            <input type="email" id="custEmail" autocomplete="email" inputmode="email" maxlength="50" placeholder="nome@esempio.it">
-          </div>
-          <div class="field" id="cashField" hidden>
-            <span class="cash-title" id="cashTitle">Con quale banconota paghi? *</span>
-            <p class="field-hint cash-why">È necessario al rider per portarti il resto corretto.</p>
-            <div class="ing-grid flat cash-picks" id="cashPicks" role="group" aria-labelledby="cashTitle" tabindex="-1"></div>
-            <div id="cashOther" hidden>
-              <label for="custCash">Con quanto paghi in tutto? *</label>
-              <input type="text" id="custCash" inputmode="decimal" maxlength="8" placeholder="Es. 40, se hai due banconote da 20">
-            </div>
-            <p class="field-hint" id="cashChange" aria-live="polite" hidden></p>
-          </div>
-        </fieldset>
-
-        <fieldset class="form-block" id="allergyBlock">
-          <legend class="block-title">⚠️ Allergie o intolleranze *</legend>
-          <label class="radio-row"><input type="radio" name="allergy" value="no"> Nessuna</label>
-          <label class="radio-row"><input type="radio" name="allergy" value="yes"> Sì, le indico qui sotto</label>
-          <div class="ing-grid flat allergy-picks" id="allergyPicks" role="group" aria-label="Allergie o intolleranze" hidden></div>
-          <textarea id="custAllergies" rows="2" maxlength="200" aria-label="Allergie o intolleranze" placeholder="Es. frutta a guscio, glutine" hidden></textarea>
-          <label class="check-row" id="healthConsentRow" hidden>
-            <input type="checkbox" id="healthConsent">
-            <span>Acconsento all'uso di queste informazioni sulla salute solo per preparare il mio ordine in sicurezza.</span>
-          </label>
-        </fieldset>
-
-        <div class="form-block">
-          <h4 class="block-title">📝 Note</h4>
-          <div class="field">
-            <label for="custNotes" class="visually-hidden">Note per il locale (facoltative)</label>
-            <textarea id="custNotes" rows="2" maxlength="300" placeholder="Es. senza cipolla, liquore per il caffè corretto"></textarea>
-          </div>
-        </div>
-
-        <div class="form-block">
-          <label class="check-row" id="ageRow" hidden>
-            <input type="checkbox" id="ageConfirm">
-            <span>Confermo di essere maggiorenne. L'ordine contiene alcolici: al ritiro o alla consegna può essere chiesto un documento.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="privacyConfirm">
-            <span>Ho letto l'<button type="button" class="link-btn" data-open-privacy>informativa privacy</button> *</span>
-          </label>
-        </div>
-
-        <div class="summary">
-          <div class="summary-row"><span>Subtotale</span><span id="sumSubtotal">€ 0,00</span></div>
-          <div class="summary-row" id="eatInRow" hidden><span id="eatInLabel">Consumo al tavolo</span><span id="sumEatIn">€ 0,00</span></div>
-          <div class="summary-row" id="deliveryFeeRow" hidden><span>Consegna a domicilio</span><span id="sumDelivery">€ 0,00</span></div>
-          <div class="summary-row" id="piccininoFeeRow" hidden><span>Servizio al Piccinino</span><span id="sumPiccinino">€ 0,00</span></div>
-          <div class="summary-total"><span>Totale</span><span id="modalTotal">€ 0,00</span></div>
-          <p class="summary-note">Il locale conferma importo e orario rispondendo al tuo messaggio su WhatsApp.</p>
-        </div>
-
-        <p class="form-error" id="checkoutError" role="alert" hidden></p>
-
-        <button type="submit" class="wa-btn" id="submitBtn">Invia l'ordine su WhatsApp</button>
-      </form>
-    </div>
-  </dialog>
-
-  <!-- FINESTRA: PRODOTTO (varianti, scelta, togli e aggiungi) -->
-  <dialog class="sheet" id="prodDialog" aria-labelledby="prodTitle">
-    <div class="sheet-inner">
-      <div class="modal-head">
-        <h3 id="prodTitle"></h3>
-        <button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
-      </div>
-      <div id="prodBody"></div>
-      <div class="sheet-footer">
-        <p class="custom-summary" id="prodSummary" aria-live="polite" hidden></p>
-        <div class="prod-actions">
-          <div class="qty-ctrl">
-            <button type="button" class="qty-btn" id="prodMinus" aria-label="Uno in meno">−</button>
-            <output id="prodQty" aria-live="polite">1</output>
-            <button type="button" class="qty-btn" id="prodPlus" aria-label="Uno in più">+</button>
-          </div>
-          <button type="button" class="btn-primary" id="prodConfirm">Aggiungi</button>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- FINESTRA: PAGAMENTO RIUSCITO -->
-  <dialog class="sheet" id="paidDialog" aria-labelledby="paidTitle">
-    <div class="sheet-inner sent-inner">
-      <div class="sent-icon" aria-hidden="true">✓</div>
-      <h3 id="paidTitle">Pagamento riuscito!</h3>
-      <p>Hai pagato <strong id="paidAmount"></strong> per l'ordine <strong id="paidCode"></strong>.</p>
-      <p><strong>Ultimo passo:</strong> invia l'ordine al locale su WhatsApp, così iniziamo a prepararlo.</p>
-      <button type="button" class="wa-btn" id="paidSend">Invia l'ordine su WhatsApp</button>
-    </div>
-  </dialog>
-
-  <!-- AVVISO: il sito non è partito (si vede solo in caso di guasto) -->
-  <div class="guasto" id="guasto" role="alert" hidden>
-    <p><strong>Il sito non si è aperto bene.</strong> Riprova, oppure scrivici l'ordine su WhatsApp.</p>
-    <p lang="en">The site did not open properly. Try again, or send us your order on WhatsApp.</p>
-    <a class="btn-primary" href="/?riprova=1">Riprova · Try again</a>
-    <a class="btn-secondary" href="https://wa.me/393289429747">Ordina su WhatsApp</a>
-  </div>
-
-  <!-- FINESTRA: SECONDO MESSAGGIO, PER IL PICCININO -->
-  <dialog class="sheet" id="picDialog" aria-labelledby="picTitle">
-    <div class="sheet-inner sent-inner">
-      <div class="sent-icon" aria-hidden="true">📍</div>
-      <h3 id="picTitle">Ultimo passo: avvisa il Piccinino</h3>
-      <p>Hai inviato al Blend l'ordine <strong id="picCode"></strong>? Ora manda il secondo messaggio al Piccinino, così sanno a che tavolo sei.</p>
-      <button type="button" class="wa-btn" id="picSend">Avvisa il Piccinino su WhatsApp</button>
-      <button type="button" class="btn-secondary btn-block" id="picBack">No, torna al carrello</button>
-    </div>
-  </dialog>
-
-  <!-- FINESTRA: ORDINE APERTO SU WHATSAPP -->
-  <dialog class="sheet" id="sentDialog" aria-labelledby="sentTitle">
-    <div class="sheet-inner sent-inner">
-      <div class="sent-icon" aria-hidden="true">✓</div>
-      <h3 id="sentTitle">Hai inviato il messaggio?</h3>
-      <p>Abbiamo aperto WhatsApp con l'ordine <strong id="sentCode"></strong>. L'ordine è valido solo dopo che premi <strong>Invia</strong> su WhatsApp e il locale ti risponde.</p>
-      <button type="button" class="btn-primary btn-block" id="sentYes">Sì, l'ho inviato: svuota il carrello</button>
-      <button type="button" class="btn-secondary btn-block" id="sentNo">No, torna al carrello</button>
-    </div>
-  </dialog>
-
-  <!-- FINESTRA: INSTALLA L'APP -->
-  <dialog class="sheet" id="installDialog" aria-labelledby="installTitle">
-    <div class="sheet-inner">
-      <div class="modal-head">
-        <h3 id="installTitle">📲 Installa l'app BLEND</h3>
-        <button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
-      </div>
-      <p class="muted">Aggiungi BLEND Marina di Pisa alla schermata Home per ordinare con un tocco.</p>
-      <div class="install-step"><strong>iPhone, con Safari:</strong> tocca <strong>Condividi</strong> (il quadrato con la freccia), poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
-      <div class="install-step"><strong>iPhone, con Chrome o Firefox:</strong> apri il menu del browser, tocca <strong>Condividi</strong>, poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
-      <div class="install-step"><strong>Android, con Chrome:</strong> tocca i <strong>3 puntini ⋮</strong> in alto a destra, poi <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</div>
-      <button type="button" class="btn-primary btn-block" data-close>Ho capito</button>
-    </div>
-  </dialog>
-
-  <!-- FINESTRA: INFORMATIVA PRIVACY -->
-  <dialog class="sheet" id="privacyDialog" aria-labelledby="privacyTitle">
-    <div class="sheet-inner">
-      <div class="modal-head">
-        <h3 id="privacyTitle">Informativa privacy</h3>
-        <button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
-      </div>
-      <div id="privacyText" class="privacy-text"></div>
-      <button type="button" class="btn-primary btn-block" data-close>Chiudi</button>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <noscript><p class="noscript">Per ordinare online attiva JavaScript nel browser.</p></noscript>
+<div class="splash" id="splash" aria-hidden="true">
+<div class="splash-inner">
+<div class="splash-ring-wrap">
+<svg class="splash-ring" viewBox="0 0 120 120" aria-hidden="true">
+<circle class="ring-track" cx="60" cy="60" r="54"></circle>
+<circle class="ring-fill" cx="60" cy="60" r="54" pathLength="100"></circle>
+</svg>
+<div class="splash-disc">
+<img class="splash-logo" src="data:image/webp;base64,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" alt="" width="63" height="84" fetchpriority="high">
+<span class="splash-logo-fallback">BLEND</span>
+</div>
+</div>
+<div class="splash-below">
+<p class="splash-title">Grazie per averci scelto</p>
+<p class="splash-text">Promettiamo il servizio più efficiente possibile.</p>
+<p class="splash-loading"><span class="splash-pct" id="splashPct">2</span>%</p>
+</div>
+</div>
+</div>
+<script>(function(){var r=document,t=r.getElementById("splash"),c=window.blendLingua;if(t&&c&&c.splash&&(t.querySelector(".splash-title").textContent=c.splash[0],t.querySelector(".splash-text").textContent=c.splash[1]),!t||r.documentElement.classList.contains("no-splash"))return;t.style.animation="none";var p=t.querySelector(".ring-fill"),m=r.getElementById("splashPct"),o=t.querySelector(".splash-logo"),g={pagina:10,stile:20,codice:45,logo:10,avvio:15},f={},s=0,i=2,d=performance.now(),y=d,u=!1,L=1e3,b=12e3;function n(e){if(!f[e]){f[e]=1,s=0;for(var a in g)f[a]&&(s+=g[a])}}n("pagina");try{new PerformanceObserver(function(e){e.getEntries().forEach(function(a){var l=a.name.split("?")[0];/\/styles[-.\d]*\.css$/.test(l)?n("stile"):/\/app[-.\d]*\.js$/.test(l)&&n("codice")})}).observe({type:"resource",buffered:!0})}catch(e){}function h(){o&&o.naturalWidth===0&&t.classList.add("logo-missing"),n("logo")}!o||o.complete?h():(o.addEventListener("load",h),o.addEventListener("error",h)),r.addEventListener("DOMContentLoaded",function(){n("stile"),n("codice")}),addEventListener("load",function(){n("stile"),n("codice"),n("logo")}),window.blendSplashReady=function(){n("avvio")};function v(e){if(!u){u=!0,e&&(p.style.strokeDashoffset="0",m.textContent="100");try{sessionStorage.setItem("blend-splash-visto","1")}catch(a){}t.classList.add("is-leaving"),setTimeout(function(){t.remove(),r.dispatchEvent(new Event("blend:splash-finita"))},460)}}function E(e){if(!u){var a=Math.min(64,e-y);y=e;var l=i<s,M=l?s:Math.min(s>=100?100:99,s+7);if(i+=(M-i)*(1-Math.exp(-a/(s>=100?90:l?140:1600))),s>=100&&i>99.3&&(i=100),p.style.strokeDashoffset=String(100-i),m.textContent=Math.floor(i),i>=100&&e-d>=L)return v(!0);if(e-d>b)return v(!1);requestAnimationFrame(E)}}requestAnimationFrame(E),t.addEventListener("click",function(){v(!1)})})();</script>
+<link rel="stylesheet" href="styles-1.18.css">
+<a class="skip-link" href="#main">Vai al menu</a>
+<div class="sticky-top" id="stickyTop">
+<header class="site-header">
+<div class="logo-wrap">
+<img id="logoImg" class="logo-img" src="logo-tile.webp" alt="BLEND Marina di Pisa" width="160" height="62">
+<div class="logo-strip" id="logoStrip" aria-hidden="true"></div>
+<div id="logoFallback" class="logo-fallback" hidden>BLEND</div>
+<div class="logo-line">
+<p class="logo-sub">Ordina online · invio su WhatsApp</p>
+<label class="lang-pick"><span aria-hidden="true">🌐 <b id="langCode">IT</b></span><select id="langSelect" aria-label="Lingua del sito"></select></label>
+</div>
+</div>
+<button type="button" class="install-btn" id="installAppBtn">📲 Installa l'app</button>
+</header>
+<nav class="cat-nav" id="catNav" aria-label="Sezioni del menu"></nav>
+</div>
+<div class="closed-banner" id="closedBanner" role="status" hidden></div>
+<main id="main">
+<div id="reorderBox" hidden></div>
+<section id="sec-crea-blend" class="menu-section" aria-labelledby="t-crea">
+<div class="sec-head reveal">
+<h2 class="sec-title" id="t-crea"><span class="sec-icon" aria-hidden="true">🥗</span>Crea il tuo Blend</h2>
+<p class="sec-sub">Componi la tua poké in tre passaggi</p>
+</div>
+<div class="builder-card">
+<div class="step reveal" data-step="1">
+<div class="step-head"><span class="step-num">1</span><h3 class="step-title" id="lbl-mode">Come la vuoi?</h3></div>
+<div class="pill-row" role="group" aria-labelledby="lbl-mode" id="builderModes"></div>
+<p class="mode-hint" id="builderModeHint" hidden></p>
+</div>
+<div class="step reveal" data-step="2">
+<div class="step-head"><span class="step-num">2</span><h3 class="step-title" id="lbl-size">Misura e posate</h3></div>
+<div class="size-grid" id="sizeGrid" role="group" aria-labelledby="lbl-size"></div>
+<div class="pill-row cutlery-row" role="group" aria-label="Posate">
+<button type="button" class="opt-pill" data-cutlery="Posate" aria-pressed="true"><span class="mode-icon" aria-hidden="true">🍴</span>Posate</button>
+<button type="button" class="opt-pill" data-cutlery="Bacchette" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🥢</span>Bacchette</button>
+<button type="button" class="opt-pill" data-cutlery="Nessuna" aria-pressed="false"><span class="mode-icon" aria-hidden="true">🚫</span>Niente, grazie</button>
+</div>
+</div>
+<div class="step reveal" data-step="3">
+<div class="step-head"><span class="step-num" id="step3Num">3</span><h3 class="step-title">Scegli gli ingredienti</h3></div>
+<p class="step-intro" id="builderIntro"></p>
+<div class="bowl-sentinel" id="bowlSentinel" aria-hidden="true"></div>
+<div class="bowl-row" id="bowlRow">
+<svg class="poke-bowl" id="pokeBowl" viewBox="0 0 120 92" aria-hidden="true" focusable="false">
+<defs><clipPath id="bowlBaseClip"><path d="M11 45 C17 28 40 19 60 19 C80 19 103 28 109 45 A49 11.5 0 0 1 11 45 Z"></path></clipPath></defs>
+<g class="bowl-scale">
+<ellipse class="bowl-shadow" cx="60" cy="87" rx="40" ry="3.5"></ellipse>
+<ellipse class="bowl-inner" cx="60" cy="44" rx="50" ry="12"></ellipse>
+<g class="bowl-base" id="bowlBase"></g>
+<g class="bowl-gloss" id="bowlGloss">
+<path class="bowl-base-shade" d="M14 47 C26 53 44 56.5 60 56.5 C76 56.5 94 53 106 47 L104 43 C93 48.5 76 51 60 51 C44 51 27 48.5 16 43 Z"></path>
+<path class="bowl-base-shine" d="M34 25.5 C44 21 52 20.5 58 20.5"></path>
+</g>
+<g id="bowlPieces"><g id="bowlVeg"></g><g id="bowlProt"></g></g>
+<g id="bowlSauce"></g>
+<g id="bowlTopping"></g>
+<path class="bowl-body" d="M10 44 A50 12 0 0 0 110 44 C108 68 88 84 60 84 C32 84 12 68 10 44 Z"></path>
+<path class="bowl-shine" d="M22 56 C27 67 36 74 46 78"></path>
+</g>
+</svg>
+<div class="bowl-live" aria-hidden="true"><span>La tua poké</span><strong id="bowlLivePrice">€ 12,00</strong><span class="bowl-live-sub" id="bowlLiveSub"></span></div>
+</div>
+<p class="builder-allergens">⚠️ Gli ingredienti della poké comprendono tutti i 14 allergeni principali: se hai allergie indicale nel carrello.</p>
+<div id="ingredientsContainer"></div>
+</div>
+<p class="form-error" id="pokeError" role="alert" hidden></p>
+<div class="builder-footer">
+<div class="poke-total-box">
+<span>Prezzo della tua poké</span>
+<strong id="pokeLivePrice" aria-live="polite">€ 12,00</strong>
+<span class="price-note" id="pokePriceNote" hidden></span>
+</div>
+<button type="button" class="btn-primary" id="addPokeBtn">+ Aggiungi al carrello</button>
+</div>
+</div>
+</section>
+<div id="menuContainer"></div>
+<section id="sec-allergeni" class="menu-section" aria-labelledby="t-allergeni">
+<div class="sec-head reveal">
+<h2 class="sec-title" id="t-allergeni"><span class="sec-icon" aria-hidden="true">⚠️</span>Allergeni</h2>
+</div>
+<div class="info-card reveal" id="allergenInfo"></div>
+</section>
+<section id="sec-contatti" class="menu-section" aria-labelledby="t-contatti">
+<div class="sec-head reveal">
+<h2 class="sec-title" id="t-contatti"><span class="sec-icon" aria-hidden="true">📍</span>Dove siamo</h2>
+</div>
+<div class="info-card reveal" id="contactInfo"></div>
+</section>
+</main>
+<footer class="site-footer reveal" id="siteFooter"></footer>
+<button type="button" class="cart-bar" id="cartBar" hidden>
+<span class="cart-bar-left">
+<span class="cart-bag" aria-hidden="true">🛍️<span class="cart-count" id="cartCount">0</span></span>
+<span>Vedi carrello e ordina</span>
+</span>
+<span class="cart-bar-total"><span id="cartBarTotal">€ 0,00</span><span class="cart-chev" aria-hidden="true">›</span></span>
+</button>
+<dialog class="sheet" id="cartDialog" aria-labelledby="cartTitle">
+<div class="sheet-inner">
+<div class="modal-head">
+<h3 id="cartTitle">Il tuo ordine</h3>
+<button type="button" class="close-btn" data-close aria-label="Chiudi il carrello">×</button>
+</div>
+<div class="form-block">
+<h4 class="block-title">🛒 Prodotti</h4>
+<div id="cartItemsList"></div>
+</div>
+<form id="checkoutForm" class="checkout-form" novalidate>
+<div class="form-block">
+<h4 class="block-title" id="lbl-cart-mode">📦 Modalità</h4>
+<div class="mode-switch" role="group" aria-labelledby="lbl-cart-mode" id="cartModes"></div>
+</div>
+<div class="form-block">
+<h4 class="block-title">👤 I tuoi dati</h4>
+<div class="field">
+<label for="custName">Nome e cognome *</label>
+<input type="text" id="custName" autocomplete="name" maxlength="60" placeholder="Es. Marco Rossi">
+</div>
+<div class="field" id="tableField" hidden>
+<label for="custTable" id="custTableLabel">N° tavolo (facoltativo)</label>
+<input type="text" id="custTable" inputmode="numeric" maxlength="10" placeholder="Es. 4">
+</div>
+<div id="deliveryFields" hidden>
+<div class="field" id="zoneField" hidden>
+<label for="custZone">Zona di consegna *</label>
+<select id="custZone"></select>
+</div>
+<div class="field">
+<label for="custAddress">Indirizzo di consegna *</label>
+<input type="text" id="custAddress" autocomplete="street-address" maxlength="120" placeholder="Via e numero civico">
+</div>
+<div class="field">
+<label for="custBell">Citofono, scala, piano (facoltativo)</label>
+<input type="text" id="custBell" maxlength="60">
+</div>
+<p class="field-hint" id="minOrderHint" hidden></p>
+</div>
+</div>
+<fieldset class="form-block">
+<legend class="block-title">🕒 Orario</legend>
+<label class="radio-row"><input type="radio" name="when" value="asap" checked> Prima possibile</label>
+<label class="radio-row"><input type="radio" name="when" value="time"> Scelgo un orario</label>
+<input type="time" id="custTime" step="900" aria-label="Orario richiesto" hidden>
+<p class="field-hint" id="hoursHint" hidden></p>
+</fieldset>
+<fieldset class="form-block" id="paymentBlock">
+<legend class="block-title">💳 Pagamento *</legend>
+<p class="field-hint pay-hint" id="paymentHint"></p>
+<div id="paymentOptions"></div>
+<div class="field" id="emailField" hidden>
+<label for="custEmail">Email per la ricevuta del pagamento *</label>
+<input type="email" id="custEmail" autocomplete="email" inputmode="email" maxlength="50" placeholder="nome@esempio.it">
+</div>
+<div class="field" id="cashField" hidden>
+<span class="cash-title" id="cashTitle">Con quale banconota paghi? *</span>
+<p class="field-hint cash-why">È necessario al rider per portarti il resto corretto.</p>
+<div class="ing-grid flat cash-picks" id="cashPicks" role="group" aria-labelledby="cashTitle" tabindex="-1"></div>
+<div id="cashOther" hidden>
+<label for="custCash">Con quanto paghi in tutto? *</label>
+<input type="text" id="custCash" inputmode="decimal" maxlength="8" placeholder="Es. 40, se hai due banconote da 20">
+</div>
+<p class="field-hint" id="cashChange" aria-live="polite" hidden></p>
+</div>
+</fieldset>
+<fieldset class="form-block" id="allergyBlock">
+<legend class="block-title">⚠️ Allergie o intolleranze *</legend>
+<label class="radio-row"><input type="radio" name="allergy" value="no"> Nessuna</label>
+<label class="radio-row"><input type="radio" name="allergy" value="yes"> Sì, le indico qui sotto</label>
+<div class="ing-grid flat allergy-picks" id="allergyPicks" role="group" aria-label="Allergie o intolleranze" hidden></div>
+<textarea id="custAllergies" rows="2" maxlength="200" aria-label="Allergie o intolleranze" placeholder="Es. frutta a guscio, glutine" hidden></textarea>
+<label class="check-row" id="healthConsentRow" hidden>
+<input type="checkbox" id="healthConsent">
+<span>Acconsento all'uso di queste informazioni sulla salute solo per preparare il mio ordine in sicurezza.</span>
+</label>
+</fieldset>
+<div class="form-block">
+<h4 class="block-title">📝 Note</h4>
+<div class="field">
+<label for="custNotes" class="visually-hidden">Note per il locale (facoltative)</label>
+<textarea id="custNotes" rows="2" maxlength="300" placeholder="Es. senza cipolla, liquore per il caffè corretto"></textarea>
+</div>
+</div>
+<div class="form-block">
+<label class="check-row" id="ageRow" hidden>
+<input type="checkbox" id="ageConfirm">
+<span>Confermo di essere maggiorenne. L'ordine contiene alcolici: al ritiro o alla consegna può essere chiesto un documento.</span>
+</label>
+<label class="check-row">
+<input type="checkbox" id="privacyConfirm">
+<span>Ho letto l'<button type="button" class="link-btn" data-open-privacy>informativa privacy</button> *</span>
+</label>
+</div>
+<div class="summary">
+<div class="summary-row"><span>Subtotale</span><span id="sumSubtotal">€ 0,00</span></div>
+<div class="summary-row" id="eatInRow" hidden><span id="eatInLabel">Consumo al tavolo</span><span id="sumEatIn">€ 0,00</span></div>
+<div class="summary-row" id="deliveryFeeRow" hidden><span>Consegna a domicilio</span><span id="sumDelivery">€ 0,00</span></div>
+<div class="summary-row" id="piccininoFeeRow" hidden><span>Servizio al Piccinino</span><span id="sumPiccinino">€ 0,00</span></div>
+<div class="summary-total"><span>Totale</span><span id="modalTotal">€ 0,00</span></div>
+<p class="summary-note">Il locale conferma importo e orario rispondendo al tuo messaggio su WhatsApp.</p>
+</div>
+<p class="form-error" id="checkoutError" role="alert" hidden></p>
+<button type="submit" class="wa-btn" id="submitBtn">Invia l'ordine su WhatsApp</button>
+</form>
+</div>
+</dialog>
+<dialog class="sheet" id="prodDialog" aria-labelledby="prodTitle">
+<div class="sheet-inner">
+<div class="modal-head">
+<h3 id="prodTitle"></h3>
+<button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
+</div>
+<div id="prodBody"></div>
+<div class="sheet-footer">
+<p class="custom-summary" id="prodSummary" aria-live="polite" hidden></p>
+<div class="prod-actions">
+<div class="qty-ctrl">
+<button type="button" class="qty-btn" id="prodMinus" aria-label="Uno in meno">−</button>
+<output id="prodQty" aria-live="polite">1</output>
+<button type="button" class="qty-btn" id="prodPlus" aria-label="Uno in più">+</button>
+</div>
+<button type="button" class="btn-primary" id="prodConfirm">Aggiungi</button>
+</div>
+</div>
+</div>
+</dialog>
+<dialog class="sheet" id="paidDialog" aria-labelledby="paidTitle">
+<div class="sheet-inner sent-inner">
+<div class="sent-icon" aria-hidden="true">✓</div>
+<h3 id="paidTitle">Pagamento riuscito!</h3>
+<p>Hai pagato <strong id="paidAmount"></strong> per l'ordine <strong id="paidCode"></strong>.</p>
+<p><strong>Ultimo passo:</strong> invia l'ordine al locale su WhatsApp, così iniziamo a prepararlo.</p>
+<button type="button" class="wa-btn" id="paidSend">Invia l'ordine su WhatsApp</button>
+</div>
+</dialog>
+<div class="guasto" id="guasto" role="alert" hidden>
+<p><strong>Il sito non si è aperto bene.</strong> Riprova, oppure scrivici l'ordine su WhatsApp.</p>
+<p lang="en">The site did not open properly. Try again, or send us your order on WhatsApp.</p>
+<a class="btn-primary" href="/?riprova=1">Riprova · Try again</a>
+<a class="btn-secondary" href="https://wa.me/393289429747">Ordina su WhatsApp</a>
+</div>
+<dialog class="sheet" id="picDialog" aria-labelledby="picTitle">
+<div class="sheet-inner sent-inner">
+<div class="sent-icon" aria-hidden="true">📍</div>
+<h3 id="picTitle">Ultimo passo: avvisa il Piccinino</h3>
+<p>Hai inviato al Blend l'ordine <strong id="picCode"></strong>? Ora manda il secondo messaggio al Piccinino, così sanno a che tavolo sei.</p>
+<button type="button" class="wa-btn" id="picSend">Avvisa il Piccinino su WhatsApp</button>
+<button type="button" class="btn-secondary btn-block" id="picBack">No, torna al carrello</button>
+</div>
+</dialog>
+<dialog class="sheet" id="sentDialog" aria-labelledby="sentTitle">
+<div class="sheet-inner sent-inner">
+<div class="sent-icon" aria-hidden="true">✓</div>
+<h3 id="sentTitle">Hai inviato il messaggio?</h3>
+<p>Abbiamo aperto WhatsApp con l'ordine <strong id="sentCode"></strong>. L'ordine è valido solo dopo che premi <strong>Invia</strong> su WhatsApp e il locale ti risponde.</p>
+<button type="button" class="btn-primary btn-block" id="sentYes">Sì, l'ho inviato: svuota il carrello</button>
+<button type="button" class="btn-secondary btn-block" id="sentNo">No, torna al carrello</button>
+</div>
+</dialog>
+<dialog class="sheet" id="installDialog" aria-labelledby="installTitle">
+<div class="sheet-inner">
+<div class="modal-head">
+<h3 id="installTitle">📲 Installa l'app BLEND</h3>
+<button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
+</div>
+<p class="muted">Aggiungi BLEND Marina di Pisa alla schermata Home per ordinare con un tocco.</p>
+<div class="install-step"><strong>iPhone, con Safari:</strong> tocca <strong>Condividi</strong> (il quadrato con la freccia), poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
+<div class="install-step"><strong>iPhone, con Chrome o Firefox:</strong> apri il menu del browser, tocca <strong>Condividi</strong>, poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
+<div class="install-step"><strong>Android, con Chrome:</strong> tocca i <strong>3 puntini ⋮</strong> in alto a destra, poi <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</div>
+<button type="button" class="btn-primary btn-block" data-close>Ho capito</button>
+</div>
+</dialog>
+<dialog class="sheet" id="privacyDialog" aria-labelledby="privacyTitle">
+<div class="sheet-inner">
+<div class="modal-head">
+<h3 id="privacyTitle">Informativa privacy</h3>
+<button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
+</div>
+<div id="privacyText" class="privacy-text"></div>
+<button type="button" class="btn-primary btn-block" data-close>Chiudi</button>
+</div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Per ordinare online attiva JavaScript nel browser.</p></noscript>
 </body>
 </html>

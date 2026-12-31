@@ -35,7 +35,7 @@ export function encode(str) {
     if (c === 9 || c === 13 || c === 0x202F || c === 0x2009) { out.push(32); continue; }
     const k = code1252(c);
     if (k) { out.push(k); continue; }
-    const base = ch.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const base = ch.normalize("NFD").replace(/[\u0300-\u036F]/g, "");
     if (base && base !== ch && [...base].every(x => code1252(x.codePointAt(0)))) { for (const x of base) out.push(code1252(x.codePointAt(0))); continue; }
     if (/[\p{L}\p{N}]/u.test(ch)) out.push(63);   // "?"
   }

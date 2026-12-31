@@ -16,15 +16,14 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS stat_scelte (giorno TEXT NOT NULL, gruppo TEXT NOT NULL, voce TEXT NOT NULL,
      volte INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (giorno, gruppo, voce))`
 ];
-let ready = false;
+let ready = null;                                  // archivio in cui le tabelle ci sono già
 async function schema(db) {
-  if (ready) return;
+  if (ready === db) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
-  ready = true;
+  ready = db;
 }
 
-const db = () => (ENV.DB && typeof ENV.DB.prepare === "function" ? ENV.DB : null);
-export const statsActive = () => !!db();
+const db = () => ENV.DB;
 
 // Giorno e ora in Italia
 function romeParts(date = new Date()) {
@@ -43,32 +42,33 @@ export async function recordOrder({ mode, items, total }) {
   if (!d) return false;
   await schema(d);
   const { giorno, ora } = romeParts();
-  const st = [];
-  st.push(d.prepare(`INSERT INTO stat_ordini (giorno, ora, modalita, ordini, incasso_cent) VALUES (?, ?, ?, 1, ?)
-    ON CONFLICT (giorno, ora, modalita) DO UPDATE SET ordini = ordini + 1, incasso_cent = incasso_cent + excluded.incasso_cent`)
-    .bind(giorno, ora, clip(mode), cents(total)));
-  const scelte = new Map();
-  const add = (gruppo, voce, n) => { const k = gruppo + "\u0000" + voce; scelte.set(k, (scelte.get(k) || 0) + n); };
+  const scelte = new Map(), prodotti = [];
+  const add = (gruppo, voce, n) => { const k = JSON.stringify([clip(gruppo), clip(voce)]); scelte.set(k, (scelte.get(k) || 0) + n); };
   for (const it of items) {
     const qty = Math.max(1, Math.min(50, Number(it.qty) || 1));
     const m = POKE.exec(it.title);
     const [nome, variante] = m ? ["Poké", m[1]] : String(it.title).split(" · ");
-    st.push(d.prepare(`INSERT INTO stat_prodotti (giorno, prodotto, variante, quantita, incasso_cent) VALUES (?, ?, ?, ?, ?)
-      ON CONFLICT (giorno, prodotto, variante) DO UPDATE SET quantita = quantita + excluded.quantita, incasso_cent = incasso_cent + excluded.incasso_cent`)
-      .bind(giorno, clip(nome), clip(variante), qty, cents(it.unit) * qty));
-    for (const g of it.groups || []) for (const v of g.items) add(clip(g.head), clip(v), qty);
+    prodotti.push([clip(nome), clip(variante), qty, cents(it.unit) * qty]);
+    for (const g of it.groups || []) for (const v of g.items) add(g.head, v, qty);
     for (const r of it.rows || []) {
-      if (r.label === "Posate") { add("POSATE", clip(r.value), qty); continue; }
       const many = r.label === "Senza" || r.label === "Aggiunte";
-      (many ? String(r.value).split(", ") : [r.value]).forEach(v => add(clip(r.label.toUpperCase()), clip(v), qty));
+      (many ? String(r.value).split(", ") : [r.value]).forEach(v => add(r.label.toUpperCase(), v, qty));
     }
   }
-  for (const [k, n] of scelte) {
-    const [gruppo, voce] = k.split("\u0000");
-    st.push(d.prepare(`INSERT INTO stat_scelte (giorno, gruppo, voce, volte) VALUES (?, ?, ?, ?)
-      ON CONFLICT (giorno, gruppo, voce) DO UPDATE SET volte = volte + excluded.volte`).bind(giorno, gruppo, voce, n));
-  }
-  await d.batch(st);
+  // Tre istruzioni in tutto, qualunque sia la grandezza dell'ordine (il piano gratuito ha un tetto di 50 per richiesta)
+  await d.batch([
+    d.prepare(`INSERT INTO stat_ordini (giorno, ora, modalita, ordini, incasso_cent) VALUES (?, ?, ?, 1, ?)
+      ON CONFLICT (giorno, ora, modalita) DO UPDATE SET ordini = ordini + 1, incasso_cent = incasso_cent + excluded.incasso_cent`)
+      .bind(giorno, ora, clip(mode), cents(total)),
+    d.prepare(`INSERT INTO stat_prodotti (giorno, prodotto, variante, quantita, incasso_cent)
+      SELECT ?1, json_extract(value, '$[0]'), json_extract(value, '$[1]'), json_extract(value, '$[2]'), json_extract(value, '$[3]') FROM json_each(?2) WHERE true
+      ON CONFLICT (giorno, prodotto, variante) DO UPDATE SET quantita = quantita + excluded.quantita, incasso_cent = incasso_cent + excluded.incasso_cent`)
+      .bind(giorno, JSON.stringify(prodotti)),
+    d.prepare(`INSERT INTO stat_scelte (giorno, gruppo, voce, volte)
+      SELECT ?1, json_extract(value, '$[0]'), json_extract(value, '$[1]'), json_extract(value, '$[2]') FROM json_each(?2) WHERE true
+      ON CONFLICT (giorno, gruppo, voce) DO UPDATE SET volte = volte + excluded.volte`)
+      .bind(giorno, JSON.stringify([...scelte].map(([k, n]) => [...JSON.parse(k), n])))
+  ]);
   return true;
 }
 

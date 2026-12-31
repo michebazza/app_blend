@@ -4,6 +4,9 @@
   "description": "Sito di ordini online di BLEND Marina di Pisa (Cloudflare Workers)",
   "type": "module",
   "scripts": {
+    "pubblica": "node strumenti/pubblica.mjs",
+    "sito": "node strumenti/sito-di-prova.mjs",
+    "prove": "bash prove/tutte.sh",
     "deploy": "wrangler deploy",
     "dev": "wrangler dev"
   },

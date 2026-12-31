@@ -1,5 +1,4 @@
-// FILE GENERATO AUTOMATICAMENTE da app.js: non modificarlo a mano.
-// Se cambiano i prezzi nel sito, va rigenerato (vedi LEGGIMI-PAGAMENTI.md).
+// FILE CREATO da strumenti/pubblica.mjs con i dati di sito/app.js: non modificarlo a mano.
 export const FEES = {
   deliveryFee: 2.50,
   eatInFeePerPoke: 1.00,
@@ -41,25 +40,25 @@ export const POKE_DATA = [
 
 export const MENU_SECTIONS = [
     { id: "poke-proposte", title: "🥣 Poké & Proposte", customAdd: true, removable: true, items: [
-      { name: "Manushi", price: 13.00, img: "manushi.jpg", desc: "Riso sushi, pomodorini, zucchine marinate, avocado, mango, Philadelphia, salmone crudo, salsa teriyaki, salsa di soia, granella di pistacchio, granella di mandorle." },
-      { name: "Venerade", price: 13.00, img: "venerade.jpg", desc: "Riso Venere, alghe, olive taggiasche, edamame, cipolla caramellata, tonno crudo, feta, proteina del giorno, salsa yogurt, maio-citronette, semi di sesamo, semi di zucca." },
-      { name: "Elicous", price: 12.00, img: "elicous.jpg", desc: "Cous cous, pomodorini, ceci, melanzane, carote, pollo, uovo, salsa agrodolce piccante, maio-vinaigrette, semi di girasole." },
-      { name: "Insaladario", price: 12.00, img: "insaladario.jpg", desc: "Insalata, pomodorini, mais, carote, cipolla, uovo, filetto di tonno sott'olio, maio-vegana, salsa yogurt, cipolla croccante, semi di sesamo." },
-      { name: "Vellutata di patate e porri", price: 13.00, img: "vellutata-patate-porri.jpg", desc: "Vellutata di patate e porri con Philadelphia e bacon.",
+      { name: "Manushi", price: 13.00, desc: "Riso sushi, pomodorini, zucchine marinate, avocado, mango, Philadelphia, salmone crudo, salsa teriyaki, salsa di soia, granella di pistacchio, granella di mandorle." },
+      { name: "Venerade", price: 13.00, desc: "Riso Venere, alghe, olive taggiasche, edamame, cipolla caramellata, tonno crudo, feta, proteina del giorno, salsa yogurt, maio-citronette, semi di sesamo, semi di zucca." },
+      { name: "Elicous", price: 12.00, desc: "Cous cous, pomodorini, ceci, melanzane, carote, pollo, uovo, salsa agrodolce piccante, maio-vinaigrette, semi di girasole." },
+      { name: "Insaladario", price: 12.00, desc: "Insalata, pomodorini, mais, carote, cipolla, uovo, filetto di tonno sott'olio, maio-vegana, salsa yogurt, cipolla croccante, semi di sesamo." },
+      { name: "Vellutata di patate e porri", price: 13.00, desc: "Vellutata di patate e porri con Philadelphia e bacon.",
         ing: ["Vellutata di patate e porri", "Philadelphia", "Bacon"] }
     ]},
     { id: "burgers-toast", title: "🍔 Burgers & Toast", removable: true, items: [
-      { name: "Salmon Lebon", price: 12.00, img: "salmon-lebon.jpg", desc: "Pomodorini, zucchine marinate, avocado, salmone crudo, maio-piccante, teriyaki, semi di sesamo." },
-      { name: "Ton Cruise", price: 12.00, img: "ton-cruise.jpg", desc: "Pomodorini, cipolle caramellate, avocado, tonno crudo, maio-citronette, salsa yogurt, semi di zucca." },
-      { name: "Veg Pitt", price: 12.00, img: "veg-pitt.jpg", desc: "Burrata, pomodori secchi, insalatina, uova sode, maio vegana, pistacchio." },
-      { name: "Chick Norris", price: 12.00, img: "chick-norris.jpg", desc: "Insalata, pollo c.b.t., bacon croccante, maionese al pepe, mandorle tostate." },
-      { name: "Tostone del Re Leone", price: 7.00, img: "tostone-del-re-leone.jpg", desc: "Toast con prosciutto cotto, fontina, uovo, patate lesse, maionese.",
+      { name: "Salmon Lebon", price: 12.00, desc: "Pomodorini, zucchine marinate, avocado, salmone crudo, maio-piccante, teriyaki, semi di sesamo." },
+      { name: "Ton Cruise", price: 12.00, desc: "Pomodorini, cipolle caramellate, avocado, tonno crudo, maio-citronette, salsa yogurt, semi di zucca." },
+      { name: "Veg Pitt", price: 12.00, desc: "Burrata, pomodori secchi, insalatina, uova sode, maio vegana, pistacchio." },
+      { name: "Chick Norris", price: 12.00, desc: "Insalata, pollo c.b.t., bacon croccante, maionese al pepe, mandorle tostate." },
+      { name: "Tostone del Re Leone", price: 7.00, desc: "Toast con prosciutto cotto, fontina, uovo, patate lesse, maionese.",
         ing: ["Prosciutto cotto", "Fontina", "Uovo", "Patate lesse", "Maionese"] }
     ]},
     { id: "brunch", title: "🥑 Brunch", removable: true, items: [
-      { name: "Club Sandwich", price: 12.00, img: "club-sandwich.jpg", desc: "Pollo c.b.t. con maio-citronette, pomodoro a fette, insalata iceberg, bacon croccante.",
+      { name: "Club Sandwich", price: 12.00, desc: "Pollo c.b.t. con maio-citronette, pomodoro a fette, insalata iceberg, bacon croccante.",
         ing: ["Pollo c.b.t.", "Maio-citronette", "Pomodoro a fette", "Insalata iceberg", "Bacon croccante"] },
-      { name: "Avocado Toast", price: 12.00, img: "avocado-toast.jpg", desc: "Salmone affumicato, Philadelphia, pomodorini, crema di avocado, maio-citronette." },
+      { name: "Avocado Toast", price: 12.00, desc: "Salmone affumicato, Philadelphia, pomodorini, crema di avocado, maio-citronette." },
       { name: "Crostone", desc: "Su pane multicereali, in cinque versioni.", options: [
         { name: "Vegano", price: 7.00, desc: "Maio-vegana, hummus di ceci, germogli di soia, avocado." },
         { name: "Vegetariano", price: 7.00, desc: "Crema di pomodori secchi, crema di avocado, uovo fritto." },

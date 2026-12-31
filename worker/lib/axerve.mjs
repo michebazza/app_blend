@@ -3,13 +3,13 @@
 //   AXERVE_SHOP_LOGIN   lo "shop login" del locale (back office Axerve)
 //   AXERVE_API_KEY      la ApiKey generata nel back office (sezione sicurezza)
 //   AXERVE_ENV          "test" per le prove, "live" per i pagamenti veri
+import { ENV } from "./sicurezza.mjs";
+
 const HOSTS = {
   test: { api: "https://sandbox.gestpay.net", page: "https://sandbox.gestpay.net" },
   live: { api: "https://ecomms2s.sella.it", page: "https://ecomm.sella.it" }
 };
 const TIMEOUT_MS = 8000; // oltre questo tempo la banca si considera non raggiungibile
-
-import { ENV } from "./sicurezza.mjs";
 
 export function axerveConfig() {
   const shopLogin = String(ENV.AXERVE_SHOP_LOGIN || "").trim();
@@ -47,7 +47,7 @@ export async function createPayment(cfg, { amount, orderCode, buyerName, buyerEm
     shopTransactionID: orderCode,
     buyerName,
     buyerEmail,
-    languageId: "1", // italiano
+    languageId: "1",                     // pagina della banca in italiano (da rivedere quando si accende il pagamento)
     responseURLs: {
       buyerOK: `${baseUrl}/?pagato=${orderCode}`,
       buyerKO: `${baseUrl}/?annullato=${orderCode}`

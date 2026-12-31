@@ -3,6 +3,29 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.18 – 1 gennaio 2027 (revisione completa del codice)
+Problemi corretti
+- Gestione: due telefoni insieme si cancellavano le modifiche a vicenda; dopo 8 prodotti segnati in un minuto smetteva di
+  salvare; una modifica fatta un attimo prima di spegnere lo schermo si perdeva. Ora si manda solo ciò che si tocca, si riprova
+  da soli se manca la rete e ogni telefono vede le modifiche degli altri. Il sito vede gli esauriti subito, non dopo un minuto.
+- Pagina di stampa: il resto da portare era tagliato ("paga con € 50,00…"). Ora il pagamento si legge per intero, e se il
+  cliente ha ordinato qualcosa appena segnato esaurito compare un avviso, anche sullo scontrino.
+- Ordine rimandato dopo "No, torna al carrello": tiene lo stesso codice (prima ne nasceva uno nuovo e sembravano due ordini) e
+  conta una volta sola nelle statistiche. Ordini molto grandi contati sempre nelle statistiche.
+- Il sito cercava 12 foto che non esistono: richieste a vuoto e 12 spazi vuoti nel menu che si chiudevano mentre si scorreva.
+- Modulo d'ordine: ogni errore si legge accanto al campo da sistemare, non solo in fondo. Pulsanti + e − più facili da prendere.
+- L'ombra della ciotola agganciata a volte non compariva o non spariva. L'avviso di guasto si toglie se il sito poi parte, e su un
+  browser troppo vecchio compare subito invece che dopo 20 secondi.
+Più veloce e leggero
+- Prima visita: da circa 350 a circa 85 KB scaricati. Codice e stile compattati, logo più leggero, niente file scaricati due volte.
+- Avvio più rapido e risposta ai tocchi più pronta (niente ricalcoli inutili della pagina). Dopo un aggiornamento anche chi
+  usa un'altra lingua riapre subito.
+Sicurezza
+- Il PIN della gestione viaggia una volta sola; limite sui tentativi anche contro chi cambia indirizzo; scontrini e menu
+  funzionano anche se uno dei due archivi è lento o guasto.
+Per chi ci lavora
+- Sorgenti in `sito/`, file pronti in `public/`; un solo comando controlla e prepara tutto; prove automatiche in `prove/`.
+
 ## 1.17 – 30 dicembre 2026
 - Consegna a domicilio con pagamento in contanti: è obbligatorio scegliere con quale banconota si paga ("È necessario al
   rider per portarti il resto corretto"). Si propongono solo i tagli che coprono il totale, più "Cifra esatta" e
