@@ -25,7 +25,7 @@ Solo `public/` si può scaricare dal sito: il resto non esce mai.
 2. `node strumenti/pubblica.mjs`: controlla e crea i file di `public/`. Se qualcosa non torna **non scrive niente** e dice cosa:
    elementi mancanti nella pagina, prezzi strani, foto che non ci sono, allergeni scritti per un piatto che non esiste,
    traduzioni sbagliate, numero di versione già usato. Aggiorna anche il listino del server, che nasce dagli stessi dati.
-3. `bash prove/tutte.sh`: tutte le prove (circa 10 minuti).
+3. `bash prove/tutte.sh`: tutte le prove (circa 12 minuti).
 4. Caricare su GitHub. Per tornare indietro: Cloudflare → Worker `app-blend` → Deployments → versione precedente → Rollback.
 
 Codice e stile vanno online compattati se nel computer c'è `esbuild`; senza funziona tutto uguale, pesa solo di più.
@@ -44,7 +44,14 @@ con "Riprova" e "Ordina su WhatsApp".
 ## Menu, prezzi, foto
 
 Tutto in `sito/app.js`, nella prima parte. I prezzi si scrivono una volta sola: il server usa gli stessi.
-Allergeni e indicazioni (vegano, piccante, surgelato) stanno in `MENU_INFO` e nelle righe seguenti.
+Indicazioni (vegano, piccante, surgelato) nelle righe dopo `MENU_INFO`.
+
+**Allergeni** (`MENU_INFO`, sempre in `sito/app.js`). Una riga per piatto o variante, con le sigle; **un `?` in fondo vuol dire elenco
+da completare**: il sito mostra gli allergeni evidenti dagli ingredienti, aggiunge "può contenerne altri: chiedi al personale" (con un
+tocco parte la domanda su WhatsApp) e non lo propone con i filtri "Senza glutine" e "Senza latte". Quando il locale conferma l'elenco
+completo si corregge la riga e si toglie il `?`. `node strumenti/pubblica.mjs --controlla` scrive quali mancano ancora. Gli ingredienti
+che si possono aggiungere a un piatto hanno le loro sigle in `ADD_INFO`: si sommano a quelle del piatto.
+
 Per una foto: mettere il file in `public/` e aggiungere al piatto `img: "nome.jpg"`.
 **Un piatto nuovo o una descrizione cambiata vogliono anche la loro riga in `traduzioni/menu.txt`**, altrimenti nelle altre
 lingue si vedono in italiano (il programma lo segnala).
@@ -58,7 +65,8 @@ Messaggio WhatsApp e scontrino sono sempre in italiano. Testi in `traduzioni/men
 ## Gestione: prodotti esauriti e servizi da fermare
 
 Il locale apre `blend.nologohub.com/gestione.html`, inserisce il PIN e tocca i prodotti (o le varianti, o gli ingredienti
-delle poké) finiti. Sul sito compaiono come "Esaurito" e non si possono ordinare; chi ha già la pagina aperta lo vede quando
+delle poké) finiti. Un ingrediente finito sparisce dalle poké e dalle aggiunte ai piatti; i piatti che lo contengono già (es. Manushi con
+il salmone) vanno segnati a parte. Sul sito compaiono come "Esaurito" e non si possono ordinare; chi ha già la pagina aperta lo vede quando
 ci torna, quando apre il carrello e comunque entro un minuto se ha qualcosa nel carrello.
 
 - Più telefoni possono lavorare insieme: si manda solo ciò che si tocca, e ognuno vede le modifiche degli altri entro un minuto.
@@ -81,6 +89,8 @@ metodo" e "Apri il PDF" restano per le emergenze.
   (pagina del cliente vecchia), lo scontrino lo scrive in un riquadro ATTENZIONE.
 - Lo scontrino resta su Cloudflare 48 ore, poi si cancella da solo. Il link ha un codice casuale di 20 caratteri: chi non ha il
   messaggio non può aprirlo. Il messaggio WhatsApp resta l'ordine completo: se il link non si apre, vale il messaggio.
+- Se il telefono del cliente è senza rete nel momento dell'invio, lo scontrino parte da solo appena torna (finché il sito resta
+  aperto): se il link dice "non disponibile" su un ordine appena arrivato, riaprirlo dopo un minuto.
 - Se il cliente torna indietro e rimanda lo stesso ordine entro 30 minuti, il **codice ordine resta uguale**: due messaggi con lo
   stesso codice sono lo stesso ordine, vale l'ultimo.
 
@@ -94,8 +104,9 @@ scadenza. Archivio D1 `blend-statistiche` (gratuito), tabelle create da sole. Se
 
 1. Inserire su Cloudflare, come *Secret*, `AXERVE_SHOP_LOGIN`, `AXERVE_API_KEY`, `AXERVE_ENV` (`test` per le prove, poi `live`) e
    `BLEND_SIGNING_KEY` (frase casuale di almeno 40 caratteri).
-2. Accendere: `onlinePayment.enabled: true` in `sito/app.js`. Da rivedere in quel momento: la lingua della pagina della banca
-   (`languageId` in `worker/lib/axerve.mjs`), ora sempre italiana.
+2. Accendere: `onlinePayment.enabled: true` in `sito/app.js`. La pagina della banca si apre in italiano, o in inglese per chi usa il
+   sito in un'altra lingua. Chi paga e chiude la pagina della banca senza tornare ritrova "Pagamento riuscito" riaprendo il sito
+   (entro 3 ore); chi annulla ritrova i dati già scritti.
 3. Prove con `AXERVE_ENV = test`: riuscito, annullato, carta rifiutata, Apple Pay e Google Pay. Nel messaggio compare
    "(PROVA, non valido)". Poi chiavi vere, `live`, un ordine piccolo vero rimborsato dal back office.
 
@@ -114,6 +125,8 @@ ordine e lo stesso importo.
 - Le funzioni accettano solo richieste dalle pagine del sito, in formato JSON e di dimensione limitata.
 - CSP con impronte e Trusted Types; niente codice inserito nella pagina; testo del cliente ripulito (anche da caratteri
   invisibili) e mai in grado di imitare le righe ufficiali del messaggio.
+- Registro di Cloudflare: solo gli errori (3 giorni), mai indirizzo IP o link degli scontrini (`invocation_logs: false` in
+  `wrangler.jsonc`). Le pagine aperte senza https passano da sole alla connessione protetta.
 - Sul telefono del cliente restano solo il carrello (12 ore, senza dati personali), i prodotti dell'ultimo ordine per "Riordina"
   (90 giorni) e, finché non finisce l'invio, l'ordine in attesa di pagamento (3 ore) o il secondo messaggio per il Piccinino (30 minuti).
 
@@ -128,7 +141,9 @@ ordine e lo stesso importo.
 Workers & Pages → Create → Import a repository → `michebazza/app_blend`, ramo `cloudflare`, comando `npx wrangler deploy`.
 Archivi KV `blend-esauriti` e D1 `blend-statistiche`: i loro ID sono in `wrangler.jsonc`. Worker → Settings → Variables and
 Secrets: `BLEND_GESTIONE_PIN` (almeno 8 cifre, non una data né una sequenza) e, per i pagamenti, quelli scritti sopra;
-facoltativo `SITE_URL`. **I segreti non vanno mai scritti nel codice, in chat o su WhatsApp.** Se cambia l'indirizzo del sito:
+facoltativo `SITE_URL`. **I segreti non vanno mai scritti nel codice, in chat o su WhatsApp.** Il
+repository è pubblico: chiunque può leggere il codice (segreti non ce ne sono, e il PIN delle prove è finto: quello vero deve essere diverso).
+Per renderlo privato: GitHub → Settings → General → Danger Zone → Change visibility; Cloudflare continua a pubblicare. Se cambia l'indirizzo del sito:
 righe `og:url`, `og:image` e `canonical` in `sito/index.html`, e `MAIN_ORIGIN` in `worker/index.mjs`.
 
 ## Dati ancora da inserire (in `sito/app.js`, sezione CONFIGURAZIONE)

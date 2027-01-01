@@ -39,7 +39,7 @@ async function call(cfg, path, body) {
 }
 
 // Crea il pagamento e restituisce l'indirizzo della pagina di pagamento di Banca Sella.
-export async function createPayment(cfg, { amount, orderCode, buyerName, buyerEmail, baseUrl }) {
+export async function createPayment(cfg, { amount, orderCode, buyerName, buyerEmail, baseUrl, italian = true }) {
   const payload = await call(cfg, "/api/v1/payment/create/", {
     shopLogin: cfg.shopLogin,
     amount: amount.toFixed(2),
@@ -47,7 +47,7 @@ export async function createPayment(cfg, { amount, orderCode, buyerName, buyerEm
     shopTransactionID: orderCode,
     buyerName,
     buyerEmail,
-    languageId: "1",                     // pagina della banca in italiano (da rivedere quando si accende il pagamento)
+    languageId: italian ? "1" : "2",     // pagina della banca: italiano, oppure inglese per chi usa il sito in un'altra lingua
     responseURLs: {
       buyerOK: `${baseUrl}/?pagato=${orderCode}`,
       buyerKO: `${baseUrl}/?annullato=${orderCode}`

@@ -1,6 +1,6 @@
 # Intestazioni di sicurezza delle pagine del sito (Cloudflare le applica a tutti i file di public/)
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ebxR72w2akfGhrbuLt0XZ8itDnK1kBnVmiJ6Pasw+nA=' 'sha256-WnhM+Sl16YSq7M5j7E0hTsW8Uyvgk+Roqf2ohomnexI='; style-src 'self' 'sha256-ec2ddsi9UdYoQgnaays/nWW9OyIqsAMe+hQW7USuTYs='; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types blend
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-XJN9vJrXFX5hshYC3h42LgB5/pMEpWO7XtXba+sPo5Q=' 'sha256-WnhM+Sl16YSq7M5j7E0hTsW8Uyvgk+Roqf2ohomnexI='; style-src 'self' 'sha256-KYTnT7FzRlUwoQqlX1jQzcY0OYAVveR5dRg+PrIQWgI='; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types blend
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

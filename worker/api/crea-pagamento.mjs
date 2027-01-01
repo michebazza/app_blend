@@ -41,7 +41,7 @@ export default async function creaPagamento(req) {
   const orderCode = newOrderCode();
   const cents = Math.round(order.total * 100);
   try {
-    const { url } = await createPayment(cfg, { amount: order.total, orderCode, buyerName, buyerEmail, baseUrl });
+    const { url } = await createPayment(cfg, { amount: order.total, orderCode, buyerName, buyerEmail, baseUrl, italian: !body.lang || body.lang === "it" });
     return json({ url, total: order.total, orderCode, receipt: await signReceipt(orderCode, cents), test: cfg.env === "test" });
   } catch (e) {
     console.error(e.message);

@@ -5,6 +5,8 @@
 // Niente innerHTML: il testo resta sempre testo.
 (function () {
   "use strict";
+  // Il PIN non deve mai viaggiare senza connessione protetta
+  if (location.protocol === "http:" && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) { location.replace("https:" + location.href.slice(5)); return; }
   // Vecchio indirizzo → nuovo indirizzo ufficiale (sul tablet va reinserito il PIN una volta)
   if (location.hostname === "app-blend.michebazza.workers.dev") {
     location.replace("https://blend.nologohub.com" + location.pathname + location.search + location.hash);

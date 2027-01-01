@@ -199,7 +199,7 @@ function blocksFor(m) {
     B.push({ t: "box", w: 1.8, gap: 6, children: [{ t: "text", text: [{ s: "ATTENZIONE: ", b: true }, { s: m.warn }], size: 10 }] });
   }
   B.push({ t: "rule", w: 0.8, pad: 6 });
-  B.push({ t: "text", text: (m.verified === false ? "" : "Totale ricalcolato dal listino del sito. ") + "Il locale conferma importo e orario rispondendo al cliente su WhatsApp.", size: 8.5, align: "center" });
+  B.push({ t: "text", text: (m.verified === false ? "" : "Totale ricalcolato dal listino del sito. ") + "Il locale conferma importo e orario rispondendo al cliente su WhatsApp. Promemoria dell'ordine, non è uno scontrino fiscale.", size: 8.5, align: "center" });
   return B;
 }
 
@@ -208,7 +208,7 @@ export function receiptFile(model) {
 }
 
 const notFound = () => notice("Scontrino non disponibile",
-  ["Lo scontrino non esiste o è scaduto: si può stampare per 48 ore dall'ordine.", "L'ordine completo resta comunque nel messaggio WhatsApp."], 404);
+  ["Se l'ordine è appena arrivato, riapri il link tra un minuto: forse il telefono del cliente era senza rete.", "Altrimenti lo scontrino è scaduto: si può stampare per 48 ore dall'ordine.", "L'ordine completo resta comunque nel messaggio WhatsApp."], 404);
 
 function base64(bytes) {
   let bin = "";

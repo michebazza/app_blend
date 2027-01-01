@@ -11,7 +11,7 @@
   }
 
   // Numero di versione del sito: si aumenta a ogni consegna (e si descrive in VERSIONI.md)
-  const APP_VERSION = "1.18";
+  const APP_VERSION = "1.19";
 
   // Ogni pagina usa il codice della sua versione (app-<versione>.js, vedi strumenti/pubblica.mjs). Questo stesso codice
   // risponde anche ad app.js, per le pagine salvate sui telefoni prima della 1.16.2: se la pagina è di un'altra versione si
@@ -151,7 +151,7 @@
   //  MENU
   //  Le voci che si ripetono sono raccolte in un unico prodotto con "options"
   //  (ognuna col suo prezzo). "choose" = scelta obbligatoria allo stesso prezzo
-  //  (gusto, sciroppo…). Sezioni "removable": si possono togliere ingredienti;
+  //  (gusto, sciroppo…). In "extras", ask: true = allergeni da chiedere. Sezioni "removable": si possono togliere ingredienti;
   //  "customAdd": si possono anche aggiungere ingredienti come nelle poké.
   //  Allergeni e indicazioni stanno più sotto, in MENU_INFO e seguenti.
   //  Foto (facoltativa): img: "nome.jpg", solo se il file è in public/.
@@ -227,7 +227,7 @@
         extras: [
           { label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] },
           { label: "Formato", values: [{ name: "Normale", add: 0 }, { name: "XL", add: 0.90 }] },
-          { label: "Sciroppo", values: [{ name: "Nessuno", add: 0 }, { name: "Panettone", add: 0.60 }, { name: "Cioccolato bianco", add: 0.60 }, { name: "Burro di arachidi", add: 0.60 }, { name: "Vaniglia", add: 0.60 }, { name: "Cookie al cioccolato", add: 0.60 }, { name: "Pumpkin spice", add: 0.60 }, { name: "Acero", add: 0.60 }, { name: "Cannella", add: 0.60 }, { name: "Caramello", add: 0.60 }, { name: "Caramello salato", add: 0.60 }, { name: "Macaron", add: 0.60 }, { name: "Nocciola", add: 0.60 }] }
+          { label: "Sciroppo", ask: true, values: [{ name: "Nessuno", add: 0 }, { name: "Panettone", add: 0.60 }, { name: "Cioccolato bianco", add: 0.60 }, { name: "Burro di arachidi", add: 0.60 }, { name: "Vaniglia", add: 0.60 }, { name: "Cookie al cioccolato", add: 0.60 }, { name: "Pumpkin spice", add: 0.60 }, { name: "Acero", add: 0.60 }, { name: "Cannella", add: 0.60 }, { name: "Caramello", add: 0.60 }, { name: "Caramello salato", add: 0.60 }, { name: "Macaron", add: 0.60 }, { name: "Nocciola", add: 0.60 }] }
         ],
         options: [
         { name: "Classico", price: 1.70 },
@@ -283,8 +283,8 @@
         { name: "Messina Cristalli di Sale 33cl", price: 4.00, desc: "Con cristalli di sale di Sicilia." },
         { name: "Blanc 33cl", price: 4.00, desc: "Blanche fresca e leggermente speziata." },
         { name: "Hell 33cl", price: 4.00, desc: "Birra chiara bavarese, bassa fermentazione." },
-        { name: "Kübacher Red 33cl", price: 5.00, desc: "Birra rossa doppelbock." },
-        { name: "Kübacher Weizen Hell 50cl", price: 6.00, desc: "Weizen speziata e fruttata." }
+        { name: "Kühbacher Red 33cl", price: 5.00, desc: "Birra rossa doppelbock." },
+        { name: "Kühbacher Weizen Hell 50cl", price: 6.00, desc: "Weizen speziata e fruttata." }
       ]},
       { name: "Birre artigianali", desc: "Del territorio.", alcol: true, options: [
         { name: "Wombat", price: 6.00, desc: "India Pale Ale (5,5% vol), note di pompelmo rosa." },
@@ -300,7 +300,10 @@
   //  Sigle: G glutine · L latte · F frutta a guscio · U uova · P pesce · A arachidi ·
   //  S soia · C crostacei · SE sedano · SN senape · SS sesamo · SO solfiti · LU lupini · M molluschi
   //  Chiave: "Piatto", "Piatto|Variante" oppure "Piatto::Scelta". Testo vuoto = nessuno dei 14 allergeni.
-  //  Un piatto che qui non compare mostra "chiedi al personale".
+  //  Un "?" in fondo = elenco NON completo: ci sono solo gli allergeni evidenti dagli ingredienti, perché il menu del locale non
+  //  dà l'elenco o la ricetta è cambiata. Il sito aggiunge "può contenerne altri: chiedi al personale" e i filtri "Senza…" non
+  //  lo propongono. Quando il locale conferma l'elenco completo si corregge la riga e si toglie il "?".
+  //  Un piatto che qui non compare mostra solo "chiedi al personale".
   // ===================================================================
   const AL = { G: "Cereali contenenti glutine", L: "Latte", F: "Frutta a guscio", U: "Uova", P: "Pesce", A: "Arachidi",
     S: "Soia", C: "Crostacei", SE: "Sedano", SN: "Senape", SS: "Semi di sesamo", SO: "Anidride solforosa e solfiti",
@@ -311,33 +314,54 @@
     "Venerade": "G L F U P S C SE SN SS M",
     "Elicous": "G F U P S SN SS SO",
     "Insaladario": "G L U P S SE SN SS",
-    "Vellutata di patate e porri": "L",
+    "Vellutata di patate e porri": "L ?",
     "Salmon Lebon": "G U P S SN SS",
-    "Ton Cruise": "G L F U P A S",
+    "Ton Cruise": "G L F U P A S ?",                       // nel menu del locale ha un'altra ricetta (salsa di soia al posto della maio-citronette)
+    "Veg Pitt": "G L F U ?", "Chick Norris": "G F U ?", "Tostone del Re Leone": "G L U ?",
+    "Club Sandwich": "G U ?", "Avocado Toast": "G L U P ?",
+    "Crostone|Vegano": "G S SS ?", "Crostone|Vegetariano": "G U ?", "Crostone|Francese": "G L U ?",
+    "Crostone|Alici": "G L P ?", "Crostone|Salmone": "G L P ?",
+    "Uova e bacon": "G U ?",
     "Focaccine mignon": "G L F U A S SE SN SS LU",
     "Mini panini colorati": "G L F U P S SN SS",
     "Toast classico": "G L",
     "Croissant salato": "G L U P",
     "Cornetti e pezzi dolci": "G L F U A S SE SN SS SO LU",
-    "Cornetti e pezzi dolci|Vegano": "G F A S SE SN SS SO LU",
+    "Cornetti e pezzi dolci|Vegano": "G F A S SE SN SS SO LU ?",   // senza latte e uova tra gli ingredienti, ma le tracce sono da confermare
     "Budino": "G L F U A S SE SN SS SO LU",
     "Muffin": "G L F U",
     "Pasticciotto pugliese::Crema": "G L F U A S SS LU",
     "Pasticciotto pugliese::Ricotta e cioccolato": "G L F U A S SN SS",
-    "Pancake (1 pz)": "G L U",
+    "Pancake (1 pz)": "G L U", "Pancake (1 pz)::Nutella": "G L F U S",
     "Fetta di torta del giorno": "G L F U A",
     "Caffè|Espresso Pasticceri": "", "Caffè|Decaffeinato": "", "Caffè|Macchiato": "L", "Caffè|Macchiatone": "L",
-    "Caffè|Corretto": "", "Caffè|Americano": "",
+    "Caffè|Corretto": "?", "Caffè|Americano": "",           // corretto: dipende dal liquore scelto
     "Cappuccino|Classico": "L", "Cappuccino|Freddo": "L",
     "Cappuccino|D'orzo": "G L U S", "Cappuccino|Al ginseng": "G L U S",
     "Latte e caffè|Latte macchiato": "L", "Latte e caffè|Caffè e latte": "L", "Latte e caffè|Marocchino": "G L F U",
-    "Specialty|Caffè shakerato": "", "Specialty|Flat White": "L",
-    "Latte colorati|Green Matcha Latte": "", "Latte colorati|Beetroot Cacao Latte": "", "Latte colorati|Golden Turmeric Latte": "",
+    "Specialty|Caffè shakerato": "", "Specialty|Flat White": "L", "Specialty|White Kiss": "L F ?",
+    // vegani: dipende dal latte vegetale usato (soia, avena, mandorla…)
+    "Latte colorati|Green Matcha Latte": "?", "Latte colorati|Beetroot Cacao Latte": "?", "Latte colorati|Golden Turmeric Latte": "?",
+    "Latte colorati|Ube Latte": "L ?", "Latte colorati|Acai Latte": "L ?",
+    "Cioccolata|Calda con panna": "L ?", "Cioccolata|Bianca": "L ?",
     "Orzo e ginseng|Orzo": "G L", "Orzo e ginseng|Ginseng": "G L F U",
     "Tè caldo o tisana": "",
     "Ponce": "",
     "Acqua": "", "Fuze Tea": "", "Succhi": "", "Bibite Acheo": "",
     "Birre": "G", "Birre artigianali": "G"
+  };
+  // Ingredienti che si possono aggiungere a un piatto, con le stesse sigle: si sommano agli allergeni del piatto.
+  // Chi qui non compare (proteina del giorno, salse pronte, verdure condite…) vale come "?".
+  const ADD_INFO = {
+    "Salmone crudo": "P", "Tonno crudo": "P", "Filetto di tonno sott'olio": "P", "Mozzarelline": "L", "Feta": "L", "Philadelphia": "L",
+    "Uovo": "U", "Hummus di ceci": "SS ?",
+    "Pomodorini": "", "Ceci": "", "Edamame": "S", "Mais": "", "Germogli di soia": "S", "Carote": "", "Cetrioli": "", "Olive nere": "",
+    "Olive verdi": "", "Olive taggiasche": "", "Cipolla": "", "Patate lesse": "", "Avocado": "", "Mango": "",
+    "Cipolla croccante": "G ?", "Noci": "F", "Granella di mandorle": "F", "Granella di pistacchio": "F", "Nocciole": "F",
+    "Semi di sesamo": "SS", "Semi di girasole": "", "Semi di zucca": "",
+    "Maio - citronette": "U ?", "Maio - vinaigrette": "U ?", "Maionese": "U ?", "Maionese piccante": "U ?", "Yogurt greco": "L ?",
+    "Teriyaki": "G S ?", "Salsa di soia": "G S", "Soia senza glutine": "S",
+    "Olio": "", "Sale": "", "Pepe": "", "Peperoncino": "", "Paprika": "", "Curcuma": ""
   };
   const SURGELATI = new Set(["Venerade", "Mini panini colorati", "Croissant salato", "Cornetti e pezzi dolci", "Budino",
     "Muffin", "Pasticciotto pugliese", "Pancake (1 pz)"]);
@@ -488,13 +512,17 @@
     replays.push([el, cls]);
   }
 
+  // Avviso rapido in alto. Con una finestra aperta entra dentro di lei, altrimenti resterebbe dietro, oscurato.
+  // I testi lunghi restano di più.
   let toastTimer = null;
   function showToast(msg) {
-    const t = $("toast");
-    t.textContent = tr(msg);
+    const t = $("toast"), text = tr(msg);
+    const host = [...document.querySelectorAll("dialog[open]:not(.closing)")].pop() || document.body;
+    if (t.parentNode !== host) host.append(t);
+    t.textContent = text;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    toastTimer = setTimeout(() => t.classList.remove("show"), Math.min(7000, Math.max(2000, 800 + text.length * 50)));
   }
 
   // Indice del menu per ritrovare i piatti (anche dal carrello salvato)
@@ -513,8 +541,11 @@
 
   // Aggiunte possibili sulle proposte poké: stessi prezzi degli extra del "Crea il tuo Blend"
   const ADDITION_GROUPS = POKE_DATA.filter(g => g.key !== "base");
-  const ADDITION_COST = new Map();
-  ADDITION_GROUPS.forEach(g => g.items.forEach(i => ADDITION_COST.set(i, round2(g.extraCost + ((g.premium && g.premium[i]) || 0)))));
+  const ADDITION_COST = new Map(), ADDITION_GROUP = new Map();
+  ADDITION_GROUPS.forEach(g => g.items.forEach(i => {
+    ADDITION_COST.set(i, round2(g.extraCost + ((g.premium && g.premium[i]) || 0)));
+    ADDITION_GROUP.set(i, g.key);
+  }));
   const additionCost = (name) => ADDITION_COST.get(name) || 0;
 
   // ===================================================================
@@ -530,15 +561,31 @@
 
   // ----- Salvataggio del carrello sul telefono -----
   const STORE_KEY = "blend-ordine-v3";
+  let savedAt = 0;                       // ultimo salvataggio fatto o letto da questa pagina
 
   function saveState() {
+    const now = Date.now();
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ savedAt: Date.now(), mode: state.mode, cart: state.cart }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({ savedAt: now, mode: state.mode, cart: state.cart }));
+      savedAt = now;
     } catch (e) { /* archivio pieno o non disponibile: si continua senza salvare */ }
   }
 
   function clearSaved() {
-    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* niente da fare */ }
+    try { localStorage.removeItem(STORE_KEY); savedAt = 0; } catch (e) { /* niente da fare */ }
+  }
+
+  // Il sito può essere aperto due volte (es. il QR inquadrato di nuovo): tornando su una pagina vale il carrello salvato
+  // per ultimo, così non si rimanda un ordine già inviato dall'altra
+  function syncCart() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return; }
+    if ((d && typeof d.savedAt === "number" ? d.savedAt : 0) === savedAt) return;
+    state.cart = [];
+    savedAt = 0;
+    loadState();
+    lastItems = undefined;
+    setMode(state.mode);
   }
 
   function validQty(q) { return Number.isInteger(q) && q >= 1 && q <= MAX_QTY; }
@@ -586,6 +633,7 @@
         clearSaved();
         return;
       }
+      savedAt = data.savedAt;
       if (availableModes().includes(data.mode)) state.mode = data.mode;
       if (Array.isArray(data.cart)) state.cart = data.cart.map(normalizeCartItem).filter(Boolean);
     } catch (e) {
@@ -1243,8 +1291,8 @@
   const FILTERS = [
     { id: "vegetariano", label: "🥕 Vegetariano", ok: v => v.dieta === "vegano" || v.dieta === "vegetariano" },
     { id: "vegano", label: "🌱 Vegano", ok: v => v.dieta === "vegano" },
-    { id: "glutine", label: "🌾 Senza glutine", ok: v => !!v.allergens && !v.allergens.includes(AL.G) },
-    { id: "latte", label: "🥛 Senza latte", ok: v => !!v.allergens && !v.allergens.includes(AL.L) }
+    { id: "glutine", label: "🌾 Senza glutine", ok: v => !v.partial && !v.allergens.includes(AL.G) },
+    { id: "latte", label: "🥛 Senza latte", ok: v => !v.partial && !v.allergens.includes(AL.L) }
   ];
   const activeFilters = new Set();
   const itemPasses = (item) => !activeFilters.size ||
@@ -1374,7 +1422,7 @@
           item.alcol ? h("span", { class: "tag tag-18", text: "18+ alcolico" }) : null,
           infoTags(sm)
         ),
-        allergenLine(sm, "dish-allergens"),
+        allergenLine(sm, "dish-allergens", item.name),
         actions
       )
     );
@@ -1420,15 +1468,34 @@
   // ----- Allergeni e indicazioni di un prodotto -----
   const alShort = (a) => AL_SHORT[a] || a;                     // nome breve in italiano
   const alName = (a) => tr(alShort(a));
-  // Latte di soia al posto del latte: cambia gli allergeni mostrati
+  // "G L ?" → i due allergeni, e l'elenco non è completo; senza riga non si sa niente
+  function alRead(line) {
+    if (line === undefined) return { allergens: null, partial: true };
+    const codes = line.split(/\s+/).filter(Boolean);
+    return { allergens: codes.filter(c => c !== "?").map(c => AL[c]), partial: codes.includes("?") };
+  }
+  // Scelte combinabili: il latte di soia al posto del latte cambia gli allergeni, di uno sciroppo non si conoscono
   function withSwaps(info, spec, extras) {
     if (!spec || !info.allergens) return info;
-    let al = info.allergens.slice();
+    let al = info.allergens.slice(), partial = info.partial;
     spec.forEach((g, i) => {
       const v = g.values.find(x => x.name === extras[i]);
       if (v && v.swap) { al = al.filter(a => a !== AL[v.swap[0]]); if (!al.includes(AL[v.swap[1]])) al.push(AL[v.swap[1]]); }
+      if (v && g.ask && v !== g.values[0]) partial = true;
     });
-    return Object.assign({}, info, { allergens: al });
+    return Object.assign({}, info, { allergens: al, partial });
+  }
+  // Ingredienti aggiunti: gli allergeni si sommano. Togliere un ingrediente invece non ne toglie mai: in cucina restano le tracce
+  function withAdded(info, added) {
+    if (!added.size) return info;
+    const al = (info.allergens || []).slice();
+    let partial = info.partial;
+    added.forEach(i => {
+      const x = alRead(ADD_INFO[i]);
+      (x.allergens || []).forEach(a => { if (!al.includes(a)) al.push(a); });
+      partial = partial || x.partial;
+    });
+    return Object.assign({}, info, { allergens: al, partial });
   }
 
   function infoFor(item, opt, choice) {
@@ -1439,12 +1506,11 @@
     keys.push(item.name);
     const k = keys.find(x => hasOwn(MENU_INFO, x));
     const dk = keys.find(x => hasOwn(DIETA, x));
-    return {
-      allergens: k === undefined ? null : (MENU_INFO[k].trim() ? MENU_INFO[k].trim().split(/\s+/).map(c => AL[c]) : []),
+    return Object.assign(alRead(MENU_INFO[k]), {
       surgelato: keys.some(x => SURGELATI.has(x)),
       piccante: keys.some(x => PICCANTI.has(x)),
       dieta: dk === undefined ? null : DIETA[dk]
-    };
+    });
   }
   // Tutte le combinazioni ordinabili di un prodotto (varianti × scelte)
   function variantsOf(item) {
@@ -1459,20 +1525,27 @@
     const known = list.filter(v => v.allergens);
     const union = EU_ALLERGENS.filter(a => known.some(v => v.allergens.includes(a)));
     return {
-      known: known.length, total: list.length, union,
-      same: known.length > 0 && known.every(v => v.allergens.join() === known[0].allergens.join()),
+      full: known.filter(v => !v.partial).length, total: list.length, union,      // full: quante varianti hanno l'elenco completo
+      same: known.every(v => v.allergens.join() === known[0].allergens.join()),
       surgelato: list.some(v => v.surgelato), piccante: list.some(v => v.piccante),
       allVegan: list.every(v => v.dieta === "vegano"), someVegan: list.some(v => v.dieta === "vegano"),
       allVeg: list.every(v => v.dieta), someVeg: list.some(v => v.dieta)
     };
   }
+  // Tocco su "chiedi al personale": WhatsApp con la domanda già scritta (in italiano: la legge il locale)
+  function askLink(name, text) {
+    const q = "Ciao! Vorrei sapere quali allergeni ci sono in: " + name + (LINGUE_IT[LANG] ? ` (lingua: ${LINGUE_IT[LANG]})` : "");
+    return h("a", { class: "al-ask", target: "_blank", rel: "noopener noreferrer",
+      href: `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(q)}` }, text);
+  }
   // Riga "Allergeni" con le icone, per schede e finestra prodotto
-  function allergenLine(sm, cls) {
-    if (!sm.known) return h("p", { class: cls, text: "Allergeni: chiedi al personale prima di ordinare" });
-    const label = tr(sm.same || sm.known < 2 ? "Allergeni" : "Allergeni, secondo la scelta");
-    const tail = sm.known < sm.total ? h("span", { class: "al-note", text: " · " + tr("per alcune varianti chiedi al personale") }) : null;
+  function allergenLine(sm, cls, name) {
+    if (!sm.full && !sm.union.length) return h("p", { class: cls }, askLink(name, "Allergeni: chiedi al personale prima di ordinare"));
+    const label = tr(sm.same ? "Allergeni" : "Allergeni, secondo la scelta");
+    const tail = sm.full === sm.total ? null
+      : h("span", { class: "al-note" }, askLink(name, sm.full ? "per alcune varianti chiedi al personale" : "può contenerne altri: chiedi al personale"));
     if (!sm.union.length) return h("p", { class: cls }, h("span", { class: "al-label", text: tr("Allergeni") + ": " }), "nessuno dei 14 principali", tail);
-    return h("p", { class: cls, "aria-label": label + ": " + sm.union.map(alName).join(", ") },
+    return h("p", { class: cls },
       h("span", { class: "al-label", text: label + ": " }),
       sm.union.map(a => h("span", { class: "al-chip" }, h("span", { "aria-hidden": "true", text: ALLERGEN_ICONS[a] || "•" }), alName(a))),
       tail);
@@ -1626,13 +1699,13 @@
           h("details", { class: "ing-group" },
             h("summary", null, h("h4", { text: g.label })),
             h("div", { class: "ing-grid" }, g.items.map(i =>
-              h("button", { type: "button", class: "ing-chip", "aria-pressed": String(prod.added.has(i)),
+              h("button", { type: "button", class: "ing-chip" + (additionSoldOut(i) ? " is-soldout" : ""), "aria-pressed": String(prod.added.has(i)), disabled: additionSoldOut(i),
                 onclick: (e) => {
                   const b = e.currentTarget;
                   if (prod.added.has(i)) prod.added.delete(i); else prod.added.add(i);
                   b.setAttribute("aria-pressed", String(prod.added.has(i)));
                   updateProductFooter();
-                } }, i, h("span", { class: "sup", text: additionCost(i) ? "(+" + eur(additionCost(i)).slice(2) + "€)" : "(gratis)" }))
+                } }, i, h("span", { class: "sup", text: additionSoldOut(i) ? "(esaurito)" : additionCost(i) ? "(+" + eur(additionCost(i)).slice(2) + "€)" : "(gratis)" }))
             ))
           )
         )
@@ -1674,10 +1747,10 @@
     if (!box) return;
     const { item, opt, choice } = prod;
     const spec = choiceSpec(item, opt);
-    const list = (spec && !choice ? spec.values : [choice]).map(c => Object.assign({ opt, choice: c }, withSwaps(infoFor(item, opt, c), extrasSpec(item, opt), prod.extras)));
+    const list = (spec && !choice ? spec.values : [choice]).map(c => Object.assign({ opt, choice: c }, withAdded(withSwaps(infoFor(item, opt, c), extrasSpec(item, opt), prod.extras), prod.added)));
     const sm = summaryOf(list);
     const tags = infoTags(sm).filter(Boolean);
-    box.replaceChildren(...[allergenLine(sm, "dish-allergens"), tags.length ? h("p", { class: "dish-meta" }, tags) : null].filter(Boolean));
+    box.replaceChildren(...[allergenLine(sm, "dish-allergens", item.name + (opt ? " · " + opt.name : "")), tags.length ? h("p", { class: "dish-meta" }, tags) : null].filter(Boolean));
   }
 
   function updateProductFooter(errorMsg) {
@@ -1711,7 +1784,7 @@
   function confirmProduct() {
     if (optSoldOut(prod.sec.id, prod.item, prod.opt)) { updateProductFooter("Questa scelta oggi è esaurita."); return; }
     const xsc = extrasSpec(prod.item, prod.opt);
-    if (xsc && prod.extras.some((n, i) => extraSoldOut(xsc[i], n))) { updateProductFooter("Una delle scelte oggi è esaurita."); return; }
+    if ((xsc && prod.extras.some((n, i) => extraSoldOut(xsc[i], n))) || [...prod.added].some(additionSoldOut)) { updateProductFooter("Una delle scelte oggi è esaurita."); return; }
     const spec = choiceSpec(prod.item, prod.opt);
     if (spec && !prod.choice) {
       updateProductFooter(tr("Scegli: {x}.", { x: low(trLabel(spec.label)) }));
@@ -1744,8 +1817,9 @@
     $("allergenInfo").replaceChildren(
       h("p", null, "I nostri piatti possono contenere questi allergeni (Reg. UE 1169/2011):"),
       h("ul", { class: "allergen-list" }, EU_ALLERGENS.map((a, i) => h("li", null, h("span", { class: "al-ico", "aria-hidden": "true", text: ALLERGEN_ICONS[a] || "•" }), a))),
-      h("p", null, "Ogni prodotto riporta i suoi allergeni, presi dal menu del locale. Le poké di \"Crea il tuo Blend\" possono contenere tutti i 14 allergeni. Se un prodotto dice \"chiedi al personale\", o se hai un'allergia grave, contattaci prima di ordinare. Nel carrello puoi sempre indicare allergie e intolleranze."),
-      h("p", { class: "al-legend" }, "❄️ Alcuni prodotti possono essere surgelati o abbattuti all'origine.")
+      h("p", null, "Gli allergeni di ogni prodotto vengono dal menu del locale. Dove leggi \"può contenerne altri\" l'elenco non è completo: vedi solo quelli evidenti dagli ingredienti. Le poké di \"Crea il tuo Blend\" possono contenere tutti i 14 allergeni. Se un prodotto dice \"chiedi al personale\", o se hai un'allergia grave, contattaci prima di ordinare. Nel carrello puoi sempre indicare allergie e intolleranze."),
+      h("p", { class: "al-legend" }, "❄️ Alcuni prodotti possono essere surgelati o abbattuti all'origine."),
+      h("div", { class: "contact-actions" }, h("a", { class: "contact-btn", href: "https://wa.me/" + CONFIG.whatsappNumber, target: "_blank", rel: "noopener noreferrer" }, "💬 Scrivici su WhatsApp"))
     );
   }
 
@@ -1945,10 +2019,16 @@
   }
 
   function finishChangeQty(it, delta) {
+    const rowOf = (id) => [...$("cartItemsList").children].find(el => el.dataset.id === id);
+    const focused = rowOf(it.id) && rowOf(it.id).contains(document.activeElement);
     it.qty = Math.min(MAX_QTY, it.qty + delta);
     if (it.qty <= 0) state.cart = state.cart.filter(c => c !== it);
     renderCart();
     saveState();
+    if (focused && rowOf(it.id)) {                        // l'elenco si ridisegna: chi usa la tastiera resta sullo stesso tasto
+      const [less, more] = rowOf(it.id).querySelectorAll(".qty-btn");
+      (delta > 0 && !more.disabled ? more : less).focus({ preventScroll: true });
+    }
     if (!state.cart.length) {
       closeDialog($("cartDialog"));
       showToast("Carrello svuotato");
@@ -1980,12 +2060,14 @@
     setTimeout(() => { if (dlg.classList.contains("closing")) closeDialogNow(dlg); }, DIALOG_OUT_MS);   // se intanto è stata riaperta, resta aperta
   }
   const DIALOG_OUT_MS = 260;
+  const isLeaving = (dlg) => !dlg.open || dlg.classList.contains("closing");      // un doppio tocco non apre WhatsApp due volte
 
   function setupDialogs() {
     document.querySelectorAll("dialog").forEach(dlg => {
       dlg.addEventListener("click", e => { if (e.target === dlg) closeDialog(dlg); }); // tocco sullo sfondo
       dlg.addEventListener("cancel", e => { e.preventDefault(); closeDialog(dlg); });      // tasto Esc
       dlg.addEventListener("close", () => {
+        if (dlg.contains($("toast"))) document.body.append($("toast"));
         const back = dlg._opener;
         if (back && document.contains(back) && typeof back.focus === "function") back.focus();
       });
@@ -2379,6 +2461,7 @@
   }
   function setupPicDialog() {
     $("picSend").addEventListener("click", () => {
+      if (isLeaving($("picDialog"))) return;
       const p = loadPic();
       closeDialog($("picDialog"));
       if (!p) return;
@@ -2429,19 +2512,41 @@
       cart: cartForServer(true)
     };
   }
-  // Invia lo scontrino al server senza aspettare la risposta; restituisce il codice del link, o null
+  // Invia lo scontrino al server senza aspettare la risposta; restituisce il codice del link, o null.
+  // Se in quel momento manca la rete si riprova da soli, finché la pagina resta aperta: il link è già nel messaggio, e
+  // senza scontrino il locale troverebbe "non disponibile".
+  const RECEIPT_RETRY_MS = [1500, 4000, 10000, 30000, 60000, 120000];      // poi solo quando torna la rete o si riapre la pagina
+  const RECEIPT_GIVE_UP_MS = 30 * 60000;
   function sendReceipt(body) {
     if (CONFIG.demo || location.protocol === "file:") return null;
     const token = receiptToken();
     if (!token) return null;
     const data = JSON.stringify(Object.assign({}, body, { token }));
     if (data.length > 60000) return null;                     // ordine enorme: resta solo il messaggio
-    try {
-      fetch("/api/scontrino", {
-        method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-        keepalive: true, body: data                             // arriva anche se il telefono passa subito a WhatsApp
-      }).catch(() => {});
-    } catch (e) { return null; }
+    const start = Date.now();
+    let tries = 0, busy = false, done = false, timer = 0;
+    const back = () => { if (!document.hidden) send(); };
+    async function send() {
+      if (busy || done) return;
+      busy = true;
+      clearTimeout(timer);
+      try {
+        const r = await fetch("/api/scontrino", {
+          method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+          keepalive: true, body: data                           // arriva anche se il telefono passa subito a WhatsApp
+        });
+        done = r.ok || (r.status < 500 && r.status !== 429);    // 409: era già arrivato; gli altri rifiuti non cambiano riprovando
+      } catch (e) { /* senza rete */ }
+      busy = false;
+      if (done || Date.now() - start > RECEIPT_GIVE_UP_MS) {
+        done = true;
+        window.removeEventListener("online", send);
+        document.removeEventListener("visibilitychange", back);
+      } else if (tries < RECEIPT_RETRY_MS.length) timer = setTimeout(send, RECEIPT_RETRY_MS[tries++]);
+    }
+    window.addEventListener("online", send);
+    document.addEventListener("visibilitychange", back);
+    send();
     return token;
   }
   const withReceiptLink = (msg, token) => token
@@ -2451,6 +2556,7 @@
   let lastSent = null;                  // ultimo ordine aperto su WhatsApp e non ancora confermato dal cliente
   function submitOrder(e) {
     e.preventDefault();
+    if (isLeaving($("cartDialog"))) return;
     const box = $("checkoutError");
     const errors = validateCheckout();
     showFieldErrors(errors);
@@ -2508,6 +2614,25 @@
     } catch (e) { return null; }
   }
 
+  // Dati scritti nel carrello: accompagnano il pagamento in sospeso, così chi torna dalla banca senza aver pagato li ritrova.
+  // I consensi no: si danno di nuovo.
+  const FORM_FIELDS = ["custName", "custTable", "custAddress", "custBell", "custTime", "custAllergies", "custNotes", "custEmail"];
+  const formData = () => ({
+    text: Object.fromEntries(FORM_FIELDS.map(id => [id, $(id).value])), zone: $("custZone").value,
+    when: radioValue("when"), allergy: radioValue("allergy"), payment: radioValue("payment"), picks: [...allergyPicks]
+  });
+  function refillForm(f) {
+    if (!f || typeof f !== "object" || !f.text) return;
+    FORM_FIELDS.forEach(id => { if (typeof f.text[id] === "string" && !$(id).value) $(id).value = f.text[id]; });
+    if (CONFIG.deliveryZones.includes(f.zone)) $("custZone").value = f.zone;
+    ["when", "allergy", "payment"].forEach(name => document.querySelectorAll(`input[name="${name}"]`).forEach(r => { if (r.value === f[name]) r.checked = true; }));
+    (Array.isArray(f.picks) ? f.picks : []).filter(a => EU_ALLERGENS.includes(a)).forEach(a => allergyPicks.add(a));
+    document.querySelectorAll("#allergyPicks [data-allergen]").forEach(b => b.setAttribute("aria-pressed", String(allergyPicks.has(b.dataset.allergen))));
+    updateTimeUI();
+    updateAllergyUI();
+    updatePaymentUI();
+  }
+
   function setPayBusy(busy, text) {
     const btn = $("submitBtn");
     btn.disabled = busy;
@@ -2528,9 +2653,10 @@
           mode: state.mode,
           name: clean($("custName").value, 50),
           email: $("custEmail").value.trim().slice(0, 50),
+          lang: LANG,                      // lingua della pagina della banca
           cart: cartForServer()
         })
-      });
+      }).catch(() => { throw new Error("Non c'è connessione: controlla la rete e riprova."); });
       if (res.status === 429) throw new Error("Troppi tentativi in poco tempo: aspetta un minuto e riprova.");
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Il pagamento online non è disponibile in questo momento. Scegli un altro metodo.");
@@ -2543,7 +2669,7 @@
       }
       savePending({
         code: data.orderCode, receipt: data.receipt, total: data.total,
-        msg: buildMessage(data.orderCode, PAY_PLACEHOLDER), print: receiptBody(data.orderCode), savedAt: Date.now(), paid: false
+        msg: buildMessage(data.orderCode, PAY_PLACEHOLDER), print: receiptBody(data.orderCode), form: formData(), savedAt: Date.now(), paid: false
       });
       saveState();
       location.href = data.url;          // pagina di pagamento di Banca Sella
@@ -2555,7 +2681,8 @@
     }
   }
 
-  // Al ritorno dalla pagina della banca: verifica e ultimo passo su WhatsApp
+  // Al ritorno dalla pagina della banca: verifica e ultimo passo su WhatsApp.
+  // Anche chi ha pagato e ha chiuso la pagina della banca senza tornare: alla riapertura del sito si ricontrolla da soli.
   async function handlePaymentReturn() {
     // La banca potrebbe aggiungere parametri suoi: il codice si cerca nell'indirizzo, non si dà per scontata la forma
     const href = location.href;
@@ -2564,20 +2691,25 @@
     if (paidMatch || cancelled || location.search) history.replaceState(null, "", location.pathname + location.hash);
 
     const pending = loadPending();
-    if (cancelled) {
-      showToast("Pagamento annullato: il carrello è ancora qui");
-      if (state.cart.length) setTimeout(openCart, 600);
-      return;
-    }
     if (!pending) return;
     if (pending.paid) { showPaidDialog(pending); return; }   // pagato ma messaggio non ancora inviato
-    if (!paidMatch || paidMatch[1] !== pending.code) return;
+    const back = cancelled || (!!paidMatch && paidMatch[1] === pending.code);      // arriva adesso dalla banca
+    // Non pagato: si riapre il carrello con i dati già scritti e il motivo bene in vista
+    const retry = (text) => {
+      if (!state.cart.length) { showToast(text); return; }
+      refillForm(pending.form);
+      openCart();
+      $("checkoutError").textContent = tr(text);
+      $("checkoutError").hidden = false;
+      $("checkoutError").scrollIntoView({ block: "center" });
+    };
+    if (cancelled) { afterSplash(() => retry("Pagamento annullato: puoi riprovare o scegliere un altro metodo.")); return; }
 
-    showToast("Verifico il pagamento con la banca…");
+    if (back) showToast("Verifico il pagamento con la banca…");
     try {
       const cents = Math.round(pending.total * 100);
       const res = await fetch(`${API.verifica}?ordine=${encodeURIComponent(pending.code)}&importo=${cents}&r=${encodeURIComponent(pending.receipt || "")}`, { credentials: "same-origin" });
-      if (res.status === 429) throw new Error("troppi tentativi");
+      if (!res.ok) throw new Error("verifica non riuscita: " + res.status);
       const d = await res.json();
       if (d.paid === true) {
         pending.paid = true;
@@ -2585,15 +2717,12 @@
         pending.msg = pending.msg.replace(PAY_PLACEHOLDER,
           `✅ PAGATO ONLINE ${eur(d.amount)} con Banca Sella${d.test ? " (PROVA, non valido)" : ""} – da verificare nel pannello della banca col codice ordine`);
         savePending(pending);
-        showPaidDialog(pending);
-      } else if (d.pending) {
-        showToast("Il pagamento è ancora in verifica: riprova tra qualche minuto ricaricando la pagina");
-      } else {
-        showToast("Il pagamento non risulta completato. Puoi riprovare o scegliere un altro metodo");
-        if (state.cart.length) setTimeout(openCart, 600);
-      }
+        afterSplash(() => showPaidDialog(pending));
+      } else if (!back) { /* niente pagamento da segnalare */ }
+      else if (d.pending) afterSplash(() => showToast("Il pagamento è ancora in verifica: riprova tra qualche minuto ricaricando la pagina"));
+      else afterSplash(() => retry("Il pagamento non risulta completato. Puoi riprovare o scegliere un altro metodo."));
     } catch (e) {
-      showToast("Non riesco a verificare il pagamento ora: ricarica la pagina tra poco");
+      if (back) afterSplash(() => showToast("Non riesco a verificare il pagamento ora: ricarica la pagina tra poco"));
     }
   }
 
@@ -2605,6 +2734,7 @@
 
   function setupPaidDialog() {
     $("paidSend").addEventListener("click", () => {
+      if (isLeaving($("paidDialog"))) return;
       const p = loadPending();
       if (!p) { closeDialog($("paidDialog")); return; }
       saveLastOrder();
@@ -2674,10 +2804,11 @@
   const optSoldOut = (secId, item, opt) => soldOut.has(menuKey(secId, item.name, opt ? opt.name : ""));
   const itemAllSoldOut = (sec, item) => item.options ? item.options.every(o => optSoldOut(sec.id, item, o)) : optSoldOut(sec.id, item, null);
   const ingSoldOut = (group, i) => soldOut.has(`p|${group}|${i}`);
+  const additionSoldOut = (i) => ingSoldOut(ADDITION_GROUP.get(i), i);      // ingrediente delle poké aggiunto a un piatto
   const extraSoldOut = (g, name) => name !== g.values[0].name && soldOut.has(`x|${g.label}|${name}`);
   function isSoldOut(it) {
     if (it.type === "menu") {
-      if (soldOut.has(menuKey(it.sec, it.name, it.option))) return true;
+      if (soldOut.has(menuKey(it.sec, it.name, it.option)) || (it.added || []).some(additionSoldOut)) return true;
       const item = findMenuItem(it.sec, it.name);
       const spec = item ? extrasSpec(item, optionOf(item, it.option)) : null;
       return !!(spec && Array.isArray(it.extras) && it.extras.some((n, i) => spec[i] && extraSoldOut(spec[i], n)));
@@ -2705,7 +2836,7 @@
 
   // La pagina può restare aperta a lungo: si ricontrolla quando il cliente ci torna e, se ha qualcosa nel carrello, ogni minuto
   function setupRefresh() {
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) { updateOpenStatus(); refreshSoldOut(30000); } });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncCart(); updateOpenStatus(); refreshSoldOut(30000); } });
     setInterval(() => {
       if (document.hidden) return;
       updateOpenStatus();
@@ -2832,19 +2963,21 @@
       h("p", null, tr("Titolare del trattamento:") + " ", fill(b.company || ""), ", ", fill(b.address), ". " + tr("Contatti:") + " ", fill(b.email), "."),
       h("h4", { text: "Quali dati e perché" }),
       h("ul", null,
-        h("li", null, "Nome, modalità di ritiro, indirizzo e orario: servono per preparare e consegnare l'ordine (esecuzione del contratto)."),
+        h("li", null, "Nome, modalità (ritiro, tavolo o consegna), indirizzo, orario e note: servono per preparare e consegnare l'ordine (esecuzione del contratto)."),
         h("li", null, "Allergie e intolleranze: sono dati sulla salute. Li usiamo solo con il tuo consenso esplicito e solo per preparare l'ordine in sicurezza."),
         h("li", null, "Numero di telefono: lo riceviamo da WhatsApp quando invii il messaggio, per risponderti sull'ordine."),
         PICCININO_READY ? h("li", null, "Se scegli \"Sono al Piccinino\", nome, tavolo, prodotti e totale li invii tu anche al Piccinino su WhatsApp, per ricevere l'ordine al tavolo e pagare lì. Allergie e note arrivano solo al Blend.") : null,
+        h("li", null, "Indirizzo IP: come in ogni sito, il server lo vede quando si apre una pagina. Serve a farla arrivare e a fermare gli abusi (legittimo interesse): non lo conserviamo e non lo colleghiamo agli ordini."),
         CONFIG.onlinePayment.enabled ? h("li", null, "Pagamento online: nome ed email vengono inviati a Banca Sella (Axerve) per gestire il pagamento e la ricevuta. I dati della carta li tratta solo la banca: noi non li vediamo e non li conserviamo.") : null
       ),
       h("h4", { text: "Come avviene l'invio" }),
       h("p", null, "Il sito compone un messaggio che invii tu su WhatsApp (servizio di Meta). Per la stampa in cucina, una copia dell'ordine (lo scontrino, con nome, modalità, indirizzo, allergie e note) resta sul server del sito (Cloudflare) per al massimo 48 ore: si apre solo con il link segreto in fondo al messaggio e poi si cancella da sola."),
       h("p", null, tr("Il carrello resta solo sul tuo telefono per al massimo {h} ore; con il pagamento online, i dati dell'ordine in attesa al massimo 3 ore. Dopo l'invio, per il tasto \"Riordina\" il telefono ricorda solo i prodotti dell'ultimo ordine (mai nome, indirizzo o allergie) per al massimo {g} giorni: puoi cancellarli con la ✕. Se cambi lingua, il telefono ricorda anche quella scelta.",
         { h: CONFIG.cartMaxAgeHours, g: LAST_MAX_DAYS }) + (PICCININO_READY ? " " + tr("Con \"Sono al Piccinino\", finché non mandi anche il secondo messaggio il suo testo (nome, tavolo, prodotti) resta sul telefono, al massimo per 30 minuti.") : "")),
+      h("p", null, "Meta e Cloudflare possono trattare i dati anche fuori dall'Unione Europea (per esempio negli Stati Uniti), con le garanzie previste dal GDPR, come le clausole contrattuali tipo della Commissione europea."),
       h("h4", { text: "Per quanto tempo" }),
-      h("p", null, "Sul server del sito lo scontrino resta al massimo 48 ore e i registri tecnici (pagina richiesta, orario, errori) al massimo 3 giorni. Le chat WhatsApp degli ordini si cancellano automaticamente dopo 90 giorni, grazie ai messaggi temporanei attivi sul nostro numero."),
-      h("p", null, "Per statistiche interne contiamo, in forma anonima, i prodotti ordinati, le scelte (es. ingredienti), il giorno e la fascia oraria: senza nome, telefono, indirizzo, note o allergie. Da questi numeri non si può risalire a nessuno, quindi non sono dati personali e restano senza scadenza."),
+      h("p", null, "Sul server del sito lo scontrino resta al massimo 48 ore e i registri tecnici (solo errori e orario) al massimo 3 giorni. Le chat WhatsApp degli ordini si cancellano automaticamente dopo 90 giorni, grazie ai messaggi temporanei attivi sul nostro numero."),
+      h("p", null, "Per statistiche interne contiamo, in forma anonima, gli ordini con importo e modalità, i prodotti, le scelte (es. ingredienti), il giorno e la fascia oraria: senza nome, telefono, indirizzo, note o allergie. Da questi numeri non si può risalire a nessuno, quindi non sono dati personali e restano senza scadenza."),
       h("h4", { text: "I tuoi diritti" }),
       h("p", null, tr("Puoi chiedere accesso, rettifica o cancellazione dei dati e revocare il consenso scrivendo a") + " ", fill(b.email), ". " + tr("Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).")),
       LANG === "it" ? "" : h("p", null, tr("Traduzione di cortesia: in caso di dubbio vale il testo italiano."))
@@ -2883,6 +3016,7 @@
     lines.push(h("p", null, h("strong", { text: b.company || b.name })));
     if (b.address) lines.push(h("p", { text: b.address }));
     if (b.vat) lines.push(h("p", { text: tr("P.IVA") + " " + b.vat }));
+    if (b.email) lines.push(h("p", null, h("a", { href: "mailto:" + b.email }, b.email)));
     if (b.phone) lines.push(h("p", null, tr("Tel.") + " ", h("a", { href: "tel:" + b.phone.replace(/[^\d+]/g, ""), text: b.phone })));
     if (CONFIG.hours.enabled) {
       const days = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
@@ -2909,6 +3043,11 @@
   // ===================================================================
   //  SCHERMATA DI BENVENUTO
   // ===================================================================
+  // Avvisi e finestre dell'avvio aspettano che la schermata di benvenuto sia finita
+  const afterSplash = (fn) => {
+    if ($("splash")) document.addEventListener("blend:splash-finita", () => setTimeout(fn, 250), { once: true });
+    else fn();
+  };
   function setupSplash() {
     // L'anello e l'uscita li gestisce il piccolo script dentro index.html, che segue il caricamento vero.
     const splash = $("splash");
@@ -2924,6 +3063,9 @@
     const btn = $("installAppBtn");
     const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (standalone) btn.hidden = true;
+
+    // Dal browser interno di Instagram, Facebook… non si può installare niente: prima si passa a quello del telefono
+    $("installInApp").hidden = !/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat/i.test(navigator.userAgent);
 
     window.addEventListener("appinstalled", () => { btn.hidden = true; showToast("App installata 🎉"); });
 
@@ -3003,9 +3145,12 @@
     updateOpenStatus();
     setupRefresh();
     setupReveal();
+    const fromBank = /[?&](pagato|annullato)=/.test(location.search);
     handlePaymentReturn();
+    // Tornando indietro dalla pagina della banca il browser può riaprire la pagina com'era, con il tasto ancora fermo
+    window.addEventListener("pageshow", e => { if (e.persisted) { setPayBusy(false); syncCart(); handlePaymentReturn(); } });
     const pic = loadPic();                   // secondo messaggio rimasto in sospeso
-    if (pic) setTimeout(() => showPicDialog(pic), $("splash") ? 1800 : 300);
+    if (pic) afterSplash(() => showPicDialog(pic));
     const top = $("stickyTop");
     let ticking = false, scrolled = null;
     const onScroll = () => {
@@ -3020,11 +3165,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    if (state.cart.length) {
-      const show = () => showToast("Abbiamo ritrovato il tuo carrello 🛒");
-      if ($("splash")) document.addEventListener("blend:splash-finita", () => setTimeout(show, 250), { once: true });
-      else show();
-    }
+    if (state.cart.length && !fromBank && !loadPending()) afterSplash(() => showToast("Abbiamo ritrovato il tuo carrello 🛒"));
     // Menu pronto: l'anello della schermata di benvenuto può arrivare al 100%
     requestAnimationFrame(() => { if (typeof window.blendSplashReady === "function") window.blendSplashReady(); });
   }

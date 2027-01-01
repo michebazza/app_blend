@@ -132,6 +132,15 @@ test("scontrino: pagina di stampa con il pagamento per intero, PDF, avvisi", asy
   const q = (await chiama("/scontrino/" + t.token)).testo;
   assert.ok(q.includes("Segnato come esaurito: Pollo.")); assert.ok(q.includes("totale diverso (€ 11,00)"));
 });
+test("ingrediente esaurito aggiunto a un piatto: avviso sullo scontrino e niente pagamento online", async () => {
+  const { chiama } = sito(), piatto = { type: "menu", sec: "poke-proposte", name: "Manushi", added: ["Feta"], qty: 1 };
+  const { d: { pass } } = await chiama("/api/gestione", { pin: PIN, ricorda: true, v: 2 }); await chiama("/api/gestione", { pass, on: ["p|protein|Feta"] });
+  const s = scontrino({ cart: [piatto] }); await chiama("/api/scontrino", s);
+  assert.ok((await chiama("/scontrino/" + s.token)).testo.includes("Segnato come esaurito: Feta."));
+  const paga = (cart) => chiama("/api/crea-pagamento", { mode: "asporto", name: "Mario Rossi", email: "mario@esempio.it", cart });
+  const r = await paga([piatto]); assert.equal(r.status, 409); assert.ok(r.d.error.includes("Feta"));
+  assert.equal((await paga([{ ...piatto, added: [] }])).status, 200);
+});
 test("scontrino: errori leggibili da una persona", async () => {
   const { chiama } = sito(), T = "/scontrino/" + "a".repeat(20);
   const n = await chiama(T); assert.equal(n.status, 404); assert.match(n.headers.get("content-type"), /text\/html/);

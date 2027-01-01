@@ -3,6 +3,35 @@
 Ogni consegna ha un numero. Il numero è scritto anche in fondo al sito ("Versione …"),
 così si vede subito quale versione è online.
 
+## 1.19 – 2 gennaio 2027 (seconda revisione: contenuti, imprevisti, accessibilità, regole)
+Allergeni (più prudenti)
+- Aggiungendo un ingrediente a un piatto si aggiornano anche gli allergeni (es. Elicous con la feta: ora compare Latte).
+- Pancake con la Nutella: mancavano frutta a guscio e soia. Cappuccino con sciroppo: ora rimanda al personale.
+- Dove il menu del locale non dà l'elenco, o la ricetta è cambiata, si vedono gli allergeni evidenti dagli ingredienti e la frase
+  "può contenerne altri: chiedi al personale": un tocco apre WhatsApp con la domanda pronta. Prima la Vellutata, i tre latti
+  colorati vegani e il cornetto vegano sembravano avere l'elenco completo, e uscivano con i filtri "Senza glutine" o "Senza latte".
+- Un ingrediente segnato esaurito non si può più aggiungere nemmeno ai piatti del menu; lo scontrino lo segnala.
+Imprevisti di tutti i giorni
+- Il numerino sul carrello era bianco su bianco: non si leggeva su nessun telefono.
+- Doppio tocco su "Invia": WhatsApp si apriva due volte e partivano due scontrini.
+- Senza rete al momento dell'invio, o con tanti clienti insieme sul Wi-Fi del locale, lo scontrino si perdeva: ora riparte da solo.
+- Sito aperto due volte (QR inquadrato di nuovo): vale il carrello più recente, e se l'ordine è già partito si svuota anche l'altro.
+- Android con "Scurisci i siti" acceso: il sito diventava nero e il logo spariva. Ora tiene i suoi colori.
+- Gli avvisi compaiono davanti alle finestre aperte (restavano dietro) e, se lunghi, restano il tempo di leggerli.
+- Testo del telefono ingrandito al massimo, tastiera e lettori di schermo: barra del carrello, titolo della pagina e quantità a posto.
+- Spazi irregolari sistemati: sotto i filtri del menu, sopra "Orario" nel carrello, tra indirizzo e pulsanti in "Dove siamo".
+- Istruzioni per installare l'app aggiornate ai nuovi iPhone e a chi arriva da Instagram o Facebook.
+Regole e riservatezza
+- Informativa precisa su indirizzo IP, statistiche (importo e modalità) e dati trattati anche fuori dall'Unione Europea. Nel registro
+  del server restano solo gli errori: niente indirizzi IP né link degli scontrini. Email del locale anche in fondo alla pagina.
+- Scontrino: "Promemoria dell'ordine, non è uno scontrino fiscale". Chi arriva senza https passa da solo alla connessione protetta.
+Pagamento online (ancora spento)
+- Chi paga e chiude la pagina della banca senza tornare ritrova il pagamento riaprendo il sito (prima il carrello restava pieno e
+  poteva pagare due volte). Chi annulla ritrova i dati già scritti. Pagina della banca in inglese per gli stranieri.
+Per chi ci lavora
+- `strumenti/pubblica.mjs` controlla che gli allergeni tornino con gli ingredienti ed elenca quelli da completare; tre nuove prove
+  automatiche (allergeni, imprevisti, pagamento). Nome corretto della birra: Kühbacher.
+
 ## 1.18 – 1 gennaio 2027 (revisione completa del codice)
 Problemi corretti
 - Gestione: due telefoni insieme si cancellavano le modifiche a vicenda; dopo 8 prodotti segnati in un minuto smetteva di

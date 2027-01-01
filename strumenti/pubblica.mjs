@@ -31,7 +31,7 @@ if (!V) throw new Error('Manca APP_VERSION = "…" in sito/app.js');
 // ---------- Dati del menu (la prima parte di sito/app.js: solo dati, niente pagina) ----------
 const taglia = (da, a) => { const i = src.app.indexOf(da), j = src.app.indexOf(a, i); if (i < 0 || j < 0) throw new Error("Non trovo in sito/app.js: " + da); return src.app.slice(i, j + a.length).trim(); };
 const inizio = src.app.indexOf("const CONFIG = {"), fine = src.app.indexOf("//  STRUMENTI");
-const dati = new Function(src.app.slice(inizio, src.app.lastIndexOf("\n  // ====", fine)) + "\nreturn { CONFIG, POKE_SIZES, POKE_DATA, MENU_SECTIONS, MENU_INFO, SURGELATI, PICCANTI, DIETA, AL };")();
+const dati = new Function(src.app.slice(inizio, src.app.lastIndexOf("\n  // ====", fine)) + "\nreturn { CONFIG, POKE_SIZES, POKE_DATA, MENU_SECTIONS, MENU_INFO, ADD_INFO, SURGELATI, PICCANTI, DIETA, AL };")();
 
 // ---------- Controlli ----------
 // 1. Ogni elemento della pagina usato dal codice deve esistere (altrimenti il sito si blocca all'avvio)
@@ -65,7 +65,27 @@ for (const sec of dati.MENU_SECTIONS) {
 }
 for (const [nome, elenco] of [["allergeni (MENU_INFO)", Object.keys(dati.MENU_INFO)], ["surgelati", [...dati.SURGELATI]], ["piccanti", [...dati.PICCANTI]], ["diete", Object.keys(dati.DIETA)]])
   elenco.filter(k => !chiavi.has(k)).forEach(k => errori.push(`${nome}: "${k}" non corrisponde a nessun prodotto`));
-for (const [k, v] of Object.entries(dati.MENU_INFO)) v.trim().split(/\s+/).filter(Boolean).filter(c => !dati.AL[c]).forEach(c => errori.push(`allergeni di "${k}": sigla sconosciuta "${c}"`));
+const aggiunte = new Set(dati.POKE_DATA.filter(g => g.key !== "base").flatMap(g => g.items));
+Object.keys(dati.ADD_INFO).filter(k => !aggiunte.has(k)).forEach(k => errori.push(`allergeni delle aggiunte (ADD_INFO): "${k}" non è un ingrediente delle poké`));
+// "?" in fondo = elenco da completare; ogni altra sigla deve esistere
+const daCompletare = [];
+for (const [k, v] of [...Object.entries(dati.MENU_INFO), ...Object.entries(dati.ADD_INFO)]) {
+  const sigle = v.split(/\s+/).filter(Boolean), aperto = sigle.at(-1) === "?";
+  (aperto ? sigle.slice(0, -1) : sigle).filter(c => !dati.AL[c]).forEach(c => errori.push(`allergeni di "${k}": sigla sconosciuta "${c}"`));
+  if (new Set(sigle).size !== sigle.length) errori.push(`allergeni di "${k}": una sigla è scritta due volte`);
+  if (aperto && Object.hasOwn(dati.MENU_INFO, k)) daCompletare.push(k);
+}
+// Un piatto con un'aggiunta tra i suoi ingredienti non può dichiarare meno allergeni di quell'ingrediente da solo
+for (const sec of dati.MENU_SECTIONS) for (const it of sec.items) for (const o of it.options || [null]) {
+  const nome = o ? `${it.name}|${o.name}` : it.name, riga = dati.MENU_INFO[nome] ?? dati.MENU_INFO[it.name], testo = (o || it).ing || ((o || it).desc || "").split(/,\s*|\.$/);
+  if (riga === undefined && !((o && o.choose) || it.choose)) daCompletare.push(nome);
+  if (riga === undefined || !sec.removable) continue;
+  for (const x of testo.map(t => t.trim().toLowerCase()).filter(Boolean)) {
+    const ing = Object.keys(dati.ADD_INFO).find(k => k.toLowerCase() === x);
+    if (ing) dati.ADD_INFO[ing].split(/\s+/).filter(c => c && c !== "?" && !riga.split(/\s+/).includes(c)).forEach(c => errori.push(`allergeni di "${it.name}${o ? " · " + o.name : ""}": c'è ${ing} ma manca ${dati.AL[c]}`));
+  }
+}
+if (SOLO_CONTROLLI && daCompletare.length) console.log(`Allergeni da completare con il locale: ${daCompletare.join(", ")}.`);
 // 3. Il numero WhatsApp dell'avviso di guasto (scritto nella pagina, perché serve quando il codice non parte)
 const numeri = [...src.html.matchAll(/wa\.me\/(\d+)/g)].map(m => m[1]);
 if (!numeri.length || numeri.some(n => n !== dati.CONFIG.whatsappNumber)) errori.push("Il numero WhatsApp in sito/index.html (avviso di guasto) è diverso da quello in sito/app.js");

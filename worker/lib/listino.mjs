@@ -108,7 +108,7 @@ export const MENU_SECTIONS = [
         extras: [
           { label: "Latte", values: [{ name: "Normale", add: 0 }, { name: "Senza lattosio", add: 0.10 }, { name: "Di soia", add: 0.10, swap: ["L", "S"] }] },
           { label: "Formato", values: [{ name: "Normale", add: 0 }, { name: "XL", add: 0.90 }] },
-          { label: "Sciroppo", values: [{ name: "Nessuno", add: 0 }, { name: "Panettone", add: 0.60 }, { name: "Cioccolato bianco", add: 0.60 }, { name: "Burro di arachidi", add: 0.60 }, { name: "Vaniglia", add: 0.60 }, { name: "Cookie al cioccolato", add: 0.60 }, { name: "Pumpkin spice", add: 0.60 }, { name: "Acero", add: 0.60 }, { name: "Cannella", add: 0.60 }, { name: "Caramello", add: 0.60 }, { name: "Caramello salato", add: 0.60 }, { name: "Macaron", add: 0.60 }, { name: "Nocciola", add: 0.60 }] }
+          { label: "Sciroppo", ask: true, values: [{ name: "Nessuno", add: 0 }, { name: "Panettone", add: 0.60 }, { name: "Cioccolato bianco", add: 0.60 }, { name: "Burro di arachidi", add: 0.60 }, { name: "Vaniglia", add: 0.60 }, { name: "Cookie al cioccolato", add: 0.60 }, { name: "Pumpkin spice", add: 0.60 }, { name: "Acero", add: 0.60 }, { name: "Cannella", add: 0.60 }, { name: "Caramello", add: 0.60 }, { name: "Caramello salato", add: 0.60 }, { name: "Macaron", add: 0.60 }, { name: "Nocciola", add: 0.60 }] }
         ],
         options: [
         { name: "Classico", price: 1.70 },
@@ -164,8 +164,8 @@ export const MENU_SECTIONS = [
         { name: "Messina Cristalli di Sale 33cl", price: 4.00, desc: "Con cristalli di sale di Sicilia." },
         { name: "Blanc 33cl", price: 4.00, desc: "Blanche fresca e leggermente speziata." },
         { name: "Hell 33cl", price: 4.00, desc: "Birra chiara bavarese, bassa fermentazione." },
-        { name: "Kübacher Red 33cl", price: 5.00, desc: "Birra rossa doppelbock." },
-        { name: "Kübacher Weizen Hell 50cl", price: 6.00, desc: "Weizen speziata e fruttata." }
+        { name: "Kühbacher Red 33cl", price: 5.00, desc: "Birra rossa doppelbock." },
+        { name: "Kühbacher Weizen Hell 50cl", price: 6.00, desc: "Weizen speziata e fruttata." }
       ]},
       { name: "Birre artigianali", desc: "Del territorio.", alcol: true, options: [
         { name: "Wombat", price: 6.00, desc: "India Pale Ale (5,5% vol), note di pompelmo rosa." },

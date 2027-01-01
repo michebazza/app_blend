@@ -4,9 +4,12 @@
 import asyncio, glob, json, os, re, shutil, subprocess, sys, tempfile, time
 from playwright.async_api import async_playwright
 QUI = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); TMP = tempfile.mkdtemp(prefix="blend-"); LIVE = TMP + "/live"
-VECCHIE = {"1.14.3": "1.14.3", "1.15": "1.15", "1.16": "1.16", "1.16.1": "1.16.1", "1.16.2": "1.16.2", "1.17": "1.17"}
 PORT = 8861; B = f"http://127.0.0.1:{PORT}/"; srv = [None]; bad = []
 V = re.search(r'APP_VERSION = "([\d.]+)"', open(QUI + "/sito/app.js", encoding="utf8").read()).group(1)
+# Da quali versioni si aggiorna: quelle di prima dei file con il numero di versione, e le ultime quattro consegnate
+VECCHIE = ["1.14.3", "1.15", "1.16", "1.16.1"]
+consegnate = re.findall(r"^Versione (\d+(?:\.\d+)+):", subprocess.run(["git", "log", "--format=%s"], cwd=QUI, capture_output=True, text=True).stdout, re.M)
+VECCHIE += [v for v in reversed([v for v in consegnate if v != V][:4]) if v not in VECCHIE]
 for v in VECCHIE:
     h = subprocess.run(["git", "log", "--format=%H", f"--grep=^Versione {v}:", "-1"], cwd=QUI, capture_output=True, text=True).stdout.strip()
     if not h: raise SystemExit("commit non trovato: " + v)

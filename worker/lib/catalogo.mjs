@@ -40,6 +40,8 @@ export function cartIds(cart) {
       const opt = item && (item.options || []).find(o => o.name === it.option);
       const spec = item ? extrasSpec(item, opt) : null;
       if (spec && Array.isArray(it.extras)) it.extras.forEach((n, i) => { if (spec[i] && n !== spec[i].values[0].name) ids.push(`x|${spec[i].label}|${n}`); });
+      // ingredienti delle poké aggiunti al piatto
+      if (Array.isArray(it.added)) for (const n of it.added) for (const g of POKE_DATA) if (g.key !== "base" && g.items.includes(n)) ids.push(`p|${g.key}|${n}`);
     }
     else if (it.type === "poke") for (const g of POKE_DATA) for (const i of (it.selected[g.key] || [])) ids.push(`p|${g.key}|${i}`);
   }

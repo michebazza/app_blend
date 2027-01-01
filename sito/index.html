@@ -22,6 +22,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#255946">
+  <!-- Il sito ha i suoi colori: i telefoni con "Scurisci i siti" acceso non devono rifarli (il logo sparirebbe) -->
+  <meta name="color-scheme" content="only light">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -42,7 +44,7 @@
   <link rel="apple-touch-startup-image" href="avvio/avvio-420x912@3.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
   <!-- Schermata di benvenuto: il suo stile sta qui, così appare subito, prima di tutto il resto -->
   <style>
-html{background:#faf8f5;color-scheme:light;-webkit-text-size-adjust:100%}
+html{background:#faf8f5;color-scheme:light;color-scheme:only light;-webkit-text-size-adjust:100%}
 body{margin:0}
 .splash,.splash *{box-sizing:border-box;margin:0;padding:0}
 .splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
@@ -74,6 +76,8 @@ line-height:1.5;letter-spacing:.005em;color:#1f2a26;-webkit-font-smoothing:antia
 @media (prefers-reduced-motion:reduce){.splash-ring,.splash-title,.splash-text,.splash-loading{animation:none}.splash.is-leaving{animation-duration:.01s}}
   </style>
   <script>
+// Mai senza connessione protetta (chi scrive l'indirizzo a mano con un browser vecchio)
+if (location.protocol === "http:" && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) location.replace("https:" + location.href.slice(5));
 try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.classList.add("no-splash")}catch(e){}
 // Rete di sicurezza: se il codice del sito non parte, prima si ripara la copia salvata sul telefono (una volta),
 // poi si mostra un avviso con il pulsante per riprovare e quello per ordinare su WhatsApp.
@@ -218,6 +222,7 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
   <div class="closed-banner" id="closedBanner" role="status" hidden></div>
 
   <main id="main">
+    <h1 class="visually-hidden">BLEND Marina di Pisa – Ordina Online</h1>
 
     <!-- RIORDINA L'ULTIMO ORDINE (compare solo se c'è) -->
     <div id="reorderBox" hidden></div>
@@ -514,7 +519,8 @@ try{if(sessionStorage.getItem("blend-splash-visto"))document.documentElement.cla
         <button type="button" class="close-btn" data-close aria-label="Chiudi">×</button>
       </div>
       <p class="muted">Aggiungi BLEND Marina di Pisa alla schermata Home per ordinare con un tocco.</p>
-      <div class="install-step"><strong>iPhone, con Safari:</strong> tocca <strong>Condividi</strong> (il quadrato con la freccia), poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
+      <div class="install-step" id="installInApp" hidden><strong>Hai aperto il sito da Instagram o Facebook:</strong> tocca i tre puntini in alto a destra, scegli <strong>"Apri nel browser"</strong> e continua da lì.</div>
+      <div class="install-step"><strong>iPhone, con Safari:</strong> tocca <strong>Condividi</strong> (il quadrato con la freccia: se non lo vedi, è nei tre puntini ••• accanto all'indirizzo), poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
       <div class="install-step"><strong>iPhone, con Chrome o Firefox:</strong> apri il menu del browser, tocca <strong>Condividi</strong>, poi <strong>"Aggiungi alla schermata Home"</strong>.</div>
       <div class="install-step"><strong>Android, con Chrome:</strong> tocca i <strong>3 puntini ⋮</strong> in alto a destra, poi <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</div>
       <button type="button" class="btn-primary btn-block" data-close>Ho capito</button>

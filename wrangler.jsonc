@@ -43,5 +43,7 @@
   // I segreti (chiavi della banca, PIN) NON vanno qui: si inseriscono nel pannello di Cloudflare,
   // Settings → Variables and Secrets: AXERVE_SHOP_LOGIN, AXERVE_API_KEY, AXERVE_ENV,
   // BLEND_SIGNING_KEY, BLEND_GESTIONE_PIN, e facoltativo SITE_URL (dominio proprio).
-  "observability": { "enabled": true }
+  // Registro degli errori: 3 giorni con il piano gratuito. Senza la riga per ogni visita ("invocation_logs"), che
+  // conterrebbe indirizzo IP e link segreto dello scontrino.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }
